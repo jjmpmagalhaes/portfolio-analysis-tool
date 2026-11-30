@@ -3,13 +3,16 @@
 ## 1. Objetivo e estado
 
 - Modelo de referência: Modelo_Diagnostico_Carteira_v11.3.xlsx.
-- Revisão do plano: 2026-11-27.
+- Revisão do plano: 2026-11-30.
 - Primeiro âmbito: valor, liquidez, pesos e concentração.
-- Estado inicial de todos os testes: NÃO EXECUTADO.
+- Estado TC01–TC11: APROVADO nas execuções e versões registadas.
+- Aplicação de execução: Microsoft Excel de ambiente de trabalho.
+- Resultados: [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 
-Os resultados esperados são referências calculadas
-independentemente. Ainda não representam resultados
-verificados no Excel.
+Os resultados esperados são referências calculadas independentemente.
+As execuções de 2026-11-30 foram comparadas com essas referências
+após recálculo e gravação no Excel. A evidência identifica o ficheiro
+e a versão utilizados em cada caso.
 
 Cada teste deve partir de uma nova cópia da carteira-base.
 
@@ -62,9 +65,9 @@ Referências explícitas do extrato fictício:
 - Liquidez: 10000 EUR.
 - Carteira: 100000 EUR.
 
-## 4. Critérios de concentração a confirmar
+## 4. Critérios de concentração
 
-Para estes testes, o critério de aceitação proposto é:
+Critérios verificados nos cenários TC01–TC03:
 
 - Agregar lotes pelo mesmo ISIN no ranking.
 - Preservar os lotes na informação de origem.
@@ -73,8 +76,9 @@ Para estes testes, o critério de aceitação proposto é:
 - Usar o valor total da carteira, incluindo liquidez,
   como denominador dos pesos.
 
-Este critério deve ser confirmado face às fórmulas
-e aos rótulos do modelo.
+A agregação e os denominadores foram confirmados nos ficheiros
+recalculados. A nota visual de ranking na folha Indicadores
+continua por alinhar com a agregação por ISIN.
 
 Se existir uma decisão de negócio diferente,
 documentá-la e rever os resultados esperados
@@ -202,7 +206,10 @@ Esperado:
 - Ausência de apresentação destes resultados
   como diagnóstico completo da carteira.
 
-O mapeamento exato das suspensões deve ser confirmado.
+Na execução, o relatório identificou o total como parcial e o ranking,
+o peso da liquidez e o stress global ficaram indisponíveis.
+Os pesos individuais das posições valorizadas usaram o total parcial,
+conforme registado em RESULTADOS_VALIDACAO.md.
 
 ### TC06 — Liquidez não fornecida
 
@@ -271,6 +278,10 @@ Partir da carteira-base.
 
 Alterar o valor atual de E para -8000 EUR.
 
+Na execução de 2026-11-30, ajustar as referências fictícias dos títulos
+para 74000 EUR e da carteira para 84000 EUR, mantendo 10000 EUR
+de liquidez. Esta parametrização isola o efeito da posição negativa.
+
 Esperado:
 
 - Deteção do valor negativo.
@@ -298,8 +309,10 @@ Esperado:
 - Ausência de atribuição automática de uma identidade
   ou classificação sem evidência.
 
-O efeito no ranking deve respeitar o critério
-que vier a ser confirmado para posições sem ISIN.
+Na execução, o cálculo interno preservou uma chave por linha para
+a posição sem ISIN. A pendência crítica suspendeu o ranking apresentado.
+A regra de publicação do ranking para outros casos sem ISIN
+continua por definir.
 
 ## 7. Comparação numérica
 
@@ -335,11 +348,10 @@ Estados permitidos neste plano:
 - REPROVADO.
 - BLOQUEADO por falta de dados, acesso ou decisão.
 
-Exemplo de registo inicial:
-
-| Teste | Resultado observado | Estado | Evidência |
-|---|---|---|---|
-| TC01 | Por preencher | NÃO EXECUTADO | Por preencher |
+Execuções de 2026-11-30 registadas em
+[RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md), com as entradas
+e comparações em
+[EVIDENCIA_NUCLEO_2026-11-30.json](../TESTES/EVIDENCIA_NUCLEO_2026-11-30.json).
 
 Um resultado esperado calculado corretamente
 não significa que o teste tenha sido aprovado no Excel.
@@ -375,8 +387,9 @@ Após o núcleo, preparar testes específicos para:
 - Limites de capacidade.
 - Coerência do relatório após alterações e recálculo.
 
-## 11. Primeira tarefa de execução
+## 11. Próxima execução
 
-Executar apenas TC01 inicialmente.
+Preparar a carteira fictícia mista indicada na secção 10.
 
-Rever os resultados antes de avançar para os restantes casos.
+Repetir os casos relevantes do núcleo após alterações aos módulos
+e registar a versão exata do modelo em cada execução.

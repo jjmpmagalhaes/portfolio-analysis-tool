@@ -149,9 +149,8 @@ continuam como possibilidades futuras.
 A escolha tecnológica deve acompanhar as necessidades
 e prioridades do produto.
 
-O exercício inicial de leitura de CSV descrito no README
-é uma possibilidade de aprendizagem, sujeita a alinhamento
-com a prioridade atual de consolidação do Excel.
+Poderão ser preparados exercícios de aprendizagem em Python
+numa fase posterior, de acordo com as prioridades do projeto.
 
 ## 11. Medição de utilidade
 

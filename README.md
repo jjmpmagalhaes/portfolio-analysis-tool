@@ -11,8 +11,12 @@ the extended executive report.
 Excel v11.3 is the documented functional reference.
 Existing functionality must be distinguished from verified functionality.
 
-The repository contains initial documentation.
-Formula audits and functional tests remain pending.
+Core scenarios TC01–TC11 were executed in desktop Microsoft Excel on
+2026-11-30. Results cover portfolio value, cash, weights, concentration
+and selected data-quality controls. Each execution records its workbook revision.
+
+The cash display correction was checked in repeated TC04 and TC06 tests
+and in the three TC07 reconciliation cases.
 
 ## Existing Excel Functionality
 
@@ -26,13 +30,12 @@ Formula audits and functional tests remain pending.
 
 ## Next Milestone
 
-Prepare and execute TC01 from the validation plan using
-a clean reference workbook and fictional portfolio data.
+Prepare an integrated fictional portfolio containing direct equities,
+bonds, funds, ETFs and cash. Verify economic exposures, payment flows,
+stress scenarios and consistency with the A4 report.
 
-Record the expected and observed results, recalculation method,
-evidence and any discrepancies.
-
-Then validate the remaining core calculations progressively.
+Resolve the documented ranking-label and partial-value presentation issues
+as the relevant blocks are reviewed.
 
 ## Development Direction
 
@@ -62,11 +65,16 @@ Then validate the remaining core calculations progressively.
 - [Product definition](DOCS/PRODUTO.md)
 - [Data dictionary](DOCS/DICIONARIO_DADOS.md)
 - [Validation plan](DOCS/PLANO_VALIDACAO.md)
+- [Core validation results](DOCS/RESULTADOS_VALIDACAO.md)
+- [Cash display revision](DOCS/REVISAO_LIQUIDEZ.md)
+- [Recorded test inputs and results](TESTES/EVIDENCIA_NUCLEO_2026-11-30.json)
+- [Reference workbook with the cash revision](MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevLiquidez.xlsx)
 
 ## Technical Documentation
 
-Initial documentation based on Excel v11.3.
-Implementation checks and functional validation remain pending.
+Documentation is based on Excel v11.3 and the recorded cash revision.
+Core test results are linked above. Further validation covers bonds,
+fund composition, exposures, stress details and the report.
 
 - [Methodology](DOCS/METODOLOGIA.md)
 - [Metrics](DOCS/METRICAS.md)

@@ -2,6 +2,39 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-11-30 — Validação do núcleo e revisão da liquidez
+
+### Adicionado
+
+- Registo dos resultados TC01–TC11 e das versões efetivamente utilizadas.
+- Evidência em JSON com entradas fictícias, resultados esperados e observados,
+  aplicação, data de gravação e SHA-256 dos ficheiros conferidos.
+- Modelo limpo com a revisão da liquidez na pasta MODELOS.
+- Nota da revisão com as nove alterações às fórmulas e os testes repetidos.
+
+### Corrigido
+
+- A revisão apresenta «Por confirmar» em Indicadores e Pendências
+  quando a liquidez é desconhecida.
+- O zero explicitamente confirmado conserva a apresentação numérica.
+- A evolução tecnológica em PRODUTO.md passou a referir exercícios futuros
+  de aprendizagem em Python.
+
+### Validado
+
+- Totais, pesos, concentração por ISIN, reordenação e reconciliação do núcleo.
+- Tratamento dos casos de dados em falta, carteira de valor zero,
+  perda numa posição comprada, posição negativa e instrumento por identificar.
+- Repetição do TC06 após a correção, do TC04 para zero explícito
+  e dos três cenários de tolerância do TC07.
+
+### Pendente
+
+- Nota de ranking na folha Indicadores e identificação do denominador parcial
+  na vista de posições.
+- Regra de publicação do ranking para outros casos sem ISIN.
+- Validação integrada de obrigações, fundos, ETF, exposições e relatório.
+
 ## 2026-11-27 — Organização e definição do produto
 
 ### Adicionado

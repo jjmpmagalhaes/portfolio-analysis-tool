@@ -4,8 +4,11 @@
 
 - Modelo de referência: Modelo_Diagnostico_Carteira_v11.3.xlsx.
 - Versão do modelo: 11.3.
-- Data desta revisão documental: 2026-11-27.
-- Estado: documentação inicial do procedimento existente no Excel.
+- Data desta revisão documental: 2026-11-30.
+- Estado: procedimento com cenários do núcleo executados.
+- Referência com a revisão da liquidez em
+  [MODELOS](../MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevLiquidez.xlsx).
+- Resultados e âmbito em [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 
 Este documento descreve o processo de utilização, incluindo
 tarefas manuais ou assistidas por IA. A descrição de uma etapa

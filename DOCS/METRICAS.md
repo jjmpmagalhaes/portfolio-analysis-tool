@@ -3,15 +3,27 @@
 ## 1. Referência e estado
 
 - Modelo de referência: Modelo_Diagnostico_Carteira_v11.3.xlsx.
-- Revisão documental: 2026-11-27.
+- Revisão documental: 2026-11-30.
 - Fontes consultadas: Instruções, Indicadores, Relatorio
   e cabeçalhos das bases técnicas.
-- Estado: definições de referência; auditoria integral
-  das fórmulas e recálculo pendentes.
+- Estado: cenários do núcleo executados no Excel em 2026-11-30;
+  validação das métricas obrigacionistas e das exposições em curso.
+- Resultados e versões em [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 
 As expressões abaixo explicam os indicadores.
 A correspondência exata com as fórmulas do Excel deve
 ser confirmada antes de declarar uma funcionalidade validada.
+
+## Liquidez na revisão de 2026-11-30
+
+O modelo RevLiquidez apresenta «Por confirmar» em Indicadores!G9
+e Pendências!C8 quando os saldos estão por confirmar, incompletos
+ou excedem a capacidade. A soma técnica dos saldos conhecidos
+mantém o seu papel nos cálculos e na reconciliação.
+
+O zero explicitamente confirmado é apresentado como 0 €.
+O TC04 e a repetição do TC06 verificaram estes comportamentos.
+Consulte [REVISAO_LIQUIDEZ.md](REVISAO_LIQUIDEZ.md).
 
 ## 2. Convenções gerais
 
@@ -81,12 +93,15 @@ Top 3 = soma dos três maiores valores elegíveis / valor total
 
 Top 5 = soma dos cinco maiores valores elegíveis / valor total
 
-O universo elegível e os bloqueios do ranking devem
-ser confirmados nas fórmulas.
+Nos TC01–TC03, o ranking agregou lotes por ISIN, excluiu a linha
+de saldo e usou o total da carteira, incluindo liquidez, no denominador.
+Nos TC05, TC06, TC07C, TC10 e TC11, os controlos suspenderam
+o ranking apresentado. No TC11, a posição sem ISIN conservou
+uma chave interna por linha. Outros casos sem ISIN exigem regra própria.
 
 Existe uma nota de “ranking por linha de investimento”
 junto de indicadores identificados como “por ISIN”.
-Esta diferença de redação exige verificação.
+A agregação foi confirmada no Excel. A nota visual continua por corrigir.
 
 ### Emitente direto e gestora ou promotor
 

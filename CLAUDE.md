@@ -76,3 +76,14 @@
 - Regista os resultados observados e a confirmação do recálculo.
 - Um plano escrito ou uma conta de referência conferida
   não equivale a um teste executado no Excel.
+
+## Estado verificado em 2026-11-30
+
+- Consulta DOCS/RESULTADOS_VALIDACAO.md e DOCS/REVISAO_LIQUIDEZ.md.
+- A referência limpa com a correção da liquidez está em
+  MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevLiquidez.xlsx.
+- As entradas e os resultados registados estão em
+  TESTES/EVIDENCIA_NUCLEO_2026-11-30.json.
+- TC01–TC11 passaram nos cenários e versões identificados.
+- A próxima fase é a validação de uma carteira fictícia mista,
+  com ações, obrigações, fundos, ETF e liquidez.

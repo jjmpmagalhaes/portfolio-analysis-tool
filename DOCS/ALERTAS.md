@@ -3,11 +3,12 @@
 ## 1. Referência e estado
 
 - Modelo de referência: Modelo_Diagnostico_Carteira_v11.3.xlsx.
-- Revisão documental: 2026-11-27.
+- Revisão documental: 2026-11-30.
 - Fontes consultadas: Instruções, Pendências, Indicadores,
   Relatorio e Distribuições técnicas.
-- Estado: catálogo inicial das condições documentadas
-  e observadas; auditoria das fórmulas pendente.
+- Estado: catálogo com os cenários de controlo do núcleo executados
+  e as restantes combinações por validar. Resultados em
+  [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 
 Este documento distingue os avisos apresentados ao utilizador
 dos controlos que condicionam o cálculo dos indicadores.
@@ -105,6 +106,16 @@ As diferenças devem ser investigadas sem ajustamentos
 artificiais destinados apenas a fechar os totais.
 
 ## 6. Zeros, dados ausentes e âmbito
+
+Na revisão RevLiquidez, saldos desconhecidos ou incompletos
+aparecem como «Por confirmar» em Indicadores e Pendências.
+O relatório assinala a incompletude do total. O TC06 confirmou
+a correção da apresentação após a execução inicial.
+
+O TC07 confirmou a tolerância inclusiva de 0,05 EUR. A diferença
+de 0,06 EUR acionou o aviso de divergência e suspendeu o ranking
+e o stress global.
+
 
 Um saldo explicitamente igual a zero deve ser preservado
 como zero confirmado. As instruções indicam que esse saldo

@@ -1,0 +1,4191 @@
+{
+  "data_execucao": "2026-11-30",
+  "ambito": "Cenários do núcleo TC01–TC11",
+  "recalculo": "Ficheiros abertos, recalculados e guardados pelo utilizador no Microsoft Excel.",
+  "modelo_rev_liquidez": "Modelo_Diagnostico_Carteira_v11.3_RevLiquidez.xlsx",
+  "modelo_rev_liquidez_sha256": "77d890dd5c1736d850f7398543e4cf67854b650797da42231fe2a5fa5f2bf37e",
+  "execucoes": [
+    {
+      "teste": "TC01",
+      "revisao": "v11.3",
+      "ficheiro": "Teste_TC01_v11.3_Preenchido.xlsx",
+      "sha256": "c72afe8aead6df746f00984072ed88bec3b8ddb578eeaddeff2bfd1587515662",
+      "bytes": 7468029,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T10:56:41.789136+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC01",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC01 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC01",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor dos títulos",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Pendências · títulos"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor total da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Instrumentos no ranking",
+          "esperado": 5.0,
+          "observado": 5.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · ISIN"
+        },
+        {
+          "indicador": "Linhas de saldo",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Linhas dos dois lotes de A",
+          "esperado": 2.0,
+          "observado": 2.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · ISIN"
+        },
+        {
+          "indicador": "Maior posição por ISIN",
+          "esperado": 30000.0,
+          "observado": 30000.0,
+          "estado": "OK",
+          "origem": "Indicadores · posição A"
+        },
+        {
+          "indicador": "Peso da maior posição por ISIN",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3 em euros",
+          "esperado": 70000.0,
+          "observado": 70000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5 em euros",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Soma dos pesos",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Títulos · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Títulos · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Relatório · valor total",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · títulos e saldos",
+          "esperado": "6 + 1",
+          "observado": "6 + 1",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · liquidez",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · peso da liquidez",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · maior posição",
+          "esperado": "EDP, S.A.",
+          "observado": "EDP, S.A.",
+          "estado": "OK",
+          "origem": "Relatorio · posição A"
+        },
+        {
+          "indicador": "Relatório · peso da maior posição",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Peso do lote A1",
+          "esperado": 0.24,
+          "observado": 0.24,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote A2",
+          "esperado": 0.06,
+          "observado": 0.06,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote B",
+          "esperado": 0.25,
+          "observado": 0.25,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote C",
+          "esperado": 0.15,
+          "observado": 0.15,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote D",
+          "esperado": 0.12,
+          "observado": 0.12,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote E",
+          "esperado": 0.08,
+          "observado": 0.08,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso da linha de saldo",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "ISIN do segundo lote de A",
+          "esperado": "PTEDP0AM0009",
+          "observado": "PTEDP0AM0009",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 1,
+          "O7": 0.3,
+          "O8": 0.7,
+          "O9": 0.9,
+          "G25": -11502
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    },
+    {
+      "teste": "TC02",
+      "revisao": "v11.3",
+      "ficheiro": "Teste_TC02_v11.3_Preenchido.xlsx",
+      "sha256": "859b16d4a937992296354f7bfe188022454e25613dcd7130ca3cbf4623afc52c",
+      "bytes": 7507674,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:06:30.498041+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC02",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC02 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC02",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor dos títulos",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Pendências · títulos"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor total da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Instrumentos no ranking",
+          "esperado": 5.0,
+          "observado": 5.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · ISIN"
+        },
+        {
+          "indicador": "Linhas de saldo",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Linhas do instrumento A",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · ISIN"
+        },
+        {
+          "indicador": "Maior posição por ISIN",
+          "esperado": 31000.0,
+          "observado": 31000.0,
+          "estado": "OK",
+          "origem": "Indicadores · posição B"
+        },
+        {
+          "indicador": "Peso da maior posição por ISIN",
+          "esperado": 0.31,
+          "observado": 0.31,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3 em euros",
+          "esperado": 70000.0,
+          "observado": 70000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5 em euros",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Soma dos pesos",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Títulos · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Títulos · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Relatório · valor total",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · títulos e saldos",
+          "esperado": "6 + 1",
+          "observado": "6 + 1",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · liquidez",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · peso da liquidez",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · maior posição",
+          "esperado": "Sonae SGPS SA",
+          "observado": "Sonae SGPS SA",
+          "estado": "OK",
+          "origem": "Relatorio · posição B"
+        },
+        {
+          "indicador": "Relatório · peso da maior posição",
+          "esperado": 0.31,
+          "observado": 0.31,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Peso do lote A1",
+          "esperado": 0.24,
+          "observado": 0.24,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote B2",
+          "esperado": 0.06,
+          "observado": 0.06,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote B",
+          "esperado": 0.25,
+          "observado": 0.25,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote C",
+          "esperado": 0.15,
+          "observado": 0.15,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote D",
+          "esperado": 0.12,
+          "observado": 0.12,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote E",
+          "esperado": 0.08,
+          "observado": 0.08,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso da linha de saldo",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "ISIN do lote de 6 000 €",
+          "esperado": "PTSON0AM0001",
+          "observado": "PTSON0AM0001",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Linhas do instrumento B",
+          "esperado": 2.0,
+          "observado": 2.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · ISIN"
+        },
+        {
+          "indicador": "Valor agregado de A",
+          "esperado": 24000.0,
+          "observado": 24000.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · ranking"
+        },
+        {
+          "indicador": "Valor agregado de B",
+          "esperado": 31000.0,
+          "observado": 31000.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · ranking"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 1,
+          "O7": 0.31,
+          "O8": 0.7,
+          "O9": 0.9,
+          "G25": -11502
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    },
+    {
+      "teste": "TC03",
+      "revisao": "v11.3",
+      "ficheiro": "Teste_TC03_v11.3_Preenchido.xlsx",
+      "sha256": "d6271403d49929f0a143a18ec26066b09311c0d86814290fb3d2a0424716f702",
+      "bytes": 7469020,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:14:38.452708+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC03",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC03 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC03",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor dos títulos",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Pendências · títulos"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor total da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Instrumentos no ranking",
+          "esperado": 5.0,
+          "observado": 5.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · ISIN"
+        },
+        {
+          "indicador": "Linhas de saldo",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Linhas do instrumento A",
+          "esperado": 2.0,
+          "observado": 2.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · ISIN"
+        },
+        {
+          "indicador": "Maior posição por ISIN",
+          "esperado": 30000.0,
+          "observado": 30000.0,
+          "estado": "OK",
+          "origem": "Indicadores · posição A"
+        },
+        {
+          "indicador": "Peso da maior posição por ISIN",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3 em euros",
+          "esperado": 70000.0,
+          "observado": 70000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5 em euros",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Soma dos pesos",
+          "esperado": 1.0,
+          "observado": 0.9999999999999999,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Títulos · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Títulos · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Relatório · valor total",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · títulos e saldos",
+          "esperado": "6 + 1",
+          "observado": "6 + 1",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · liquidez",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · peso da liquidez",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · maior posição",
+          "esperado": "EDP, S.A.",
+          "observado": "EDP, S.A.",
+          "estado": "OK",
+          "origem": "Relatorio · posição A"
+        },
+        {
+          "indicador": "Relatório · peso da maior posição",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Peso do lote D",
+          "esperado": 0.12,
+          "observado": 0.12,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote A2",
+          "esperado": 0.06,
+          "observado": 0.06,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote C",
+          "esperado": 0.15,
+          "observado": 0.15,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote E",
+          "esperado": 0.08,
+          "observado": 0.08,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote A1",
+          "esperado": 0.24,
+          "observado": 0.24,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote B",
+          "esperado": 0.25,
+          "observado": 0.25,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso da linha de saldo",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "ISIN do lote de 6 000 €",
+          "esperado": "PTEDP0AM0009",
+          "observado": "PTEDP0AM0009",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Títulos com uma correspondência na base",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · Base ativos"
+        },
+        {
+          "indicador": "Sonae SGPS SA · 25 000 €",
+          "esperado": 13.0,
+          "observado": 13.0,
+          "estado": "OK",
+          "origem": "Posições da carteira · linha 8 · 13 campos"
+        },
+        {
+          "indicador": "EDP, S.A. · 24 000 €",
+          "esperado": 13.0,
+          "observado": 13.0,
+          "estado": "OK",
+          "origem": "Posições da carteira · linha 9 · 13 campos"
+        },
+        {
+          "indicador": "Mota-Engil, SGPS, S.A. · 15 000 €",
+          "esperado": 13.0,
+          "observado": 13.0,
+          "estado": "OK",
+          "origem": "Posições da carteira · linha 10 · 13 campos"
+        },
+        {
+          "indicador": "Microsoft Corporation · 12 000 €",
+          "esperado": 13.0,
+          "observado": 13.0,
+          "estado": "OK",
+          "origem": "Posições da carteira · linha 11 · 13 campos"
+        },
+        {
+          "indicador": "Saldo fictício em EUR · 10 000 €",
+          "esperado": 13.0,
+          "observado": 13.0,
+          "estado": "OK",
+          "origem": "Posições da carteira · linha 12 · 13 campos"
+        },
+        {
+          "indicador": "Alphabet Inc Class A · 8 000 €",
+          "esperado": 13.0,
+          "observado": 13.0,
+          "estado": "OK",
+          "origem": "Posições da carteira · linha 13 · 13 campos"
+        },
+        {
+          "indicador": "EDP, S.A. · 6 000 €",
+          "esperado": 13.0,
+          "observado": 13.0,
+          "estado": "OK",
+          "origem": "Posições da carteira · linha 14 · 13 campos"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 0.9999999999999999,
+          "O7": 0.3,
+          "O8": 0.7,
+          "O9": 0.9,
+          "G25": -11502
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    },
+    {
+      "teste": "TC04",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC04_v11.3_RevLiquidez.xlsx",
+      "sha256": "34c970c7fb5e60dee154c66ba27a5f6fa1c39071f256f554096919503f9aade9",
+      "bytes": 7486611,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:50:03.558297+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC04",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC04 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 90000,
+        "D9": 0
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 0,
+          "D": null,
+          "E": null,
+          "F": null,
+          "I": 0
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor dos títulos",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Pendências · títulos"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor total da carteira",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Instrumentos no ranking",
+          "esperado": 5.0,
+          "observado": 5.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · ISIN"
+        },
+        {
+          "indicador": "Linhas de saldo",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Linhas do instrumento A",
+          "esperado": 2.0,
+          "observado": 2.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · ISIN"
+        },
+        {
+          "indicador": "Maior posição por ISIN",
+          "esperado": 30000.0,
+          "observado": 30000.0,
+          "estado": "OK",
+          "origem": "Indicadores · posição A"
+        },
+        {
+          "indicador": "Peso da maior posição por ISIN",
+          "esperado": 0.3333333333333333,
+          "observado": 0.3333333333333333,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3 em euros",
+          "esperado": 70000.0,
+          "observado": 70000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 3",
+          "esperado": 0.7777777777777778,
+          "observado": 0.7777777777777778,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5 em euros",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 5",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Soma dos pesos",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Títulos · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · diferença",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Títulos · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Liquidez · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Carteira · estado",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · reconciliação"
+        },
+        {
+          "indicador": "Relatório · valor total",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · títulos e saldos",
+          "esperado": "6 + 1",
+          "observado": "6 + 1",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · liquidez",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · peso da liquidez",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · maior posição",
+          "esperado": "EDP, S.A.",
+          "observado": "EDP, S.A.",
+          "estado": "OK",
+          "origem": "Relatorio · posição A"
+        },
+        {
+          "indicador": "Relatório · peso da maior posição",
+          "esperado": 0.3333333333333333,
+          "observado": 0.3333333333333333,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 3",
+          "esperado": 0.7777777777777778,
+          "observado": 0.7777777777777778,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Relatório · Top 5",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Peso do lote A1",
+          "esperado": 0.26666666666666666,
+          "observado": 0.26666666666666666,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote A2",
+          "esperado": 0.06666666666666667,
+          "observado": 0.06666666666666667,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote B",
+          "esperado": 0.2777777777777778,
+          "observado": 0.2777777777777778,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote C",
+          "esperado": 0.16666666666666666,
+          "observado": 0.16666666666666666,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote D",
+          "esperado": 0.13333333333333333,
+          "observado": 0.13333333333333333,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso do lote E",
+          "esperado": 0.08888888888888889,
+          "observado": 0.08888888888888889,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso da linha de saldo",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "ISIN do lote de 6 000 €",
+          "esperado": "PTEDP0AM0009",
+          "observado": "PTEDP0AM0009",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Estado do saldo de 0 €",
+          "esperado": "ZERO EXPLÍCITO",
+          "observado": "ZERO EXPLÍCITO",
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Montante EUR apurado na linha de saldo",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Campos de câmbio em branco",
+          "esperado": 3.0,
+          "observado": 3.0,
+          "estado": "OK",
+          "origem": "Liquidez · taxa, data e fonte"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 90000,
+          "G9": 0,
+          "G10": 0,
+          "G12": 1,
+          "O7": 0.3333333333333333,
+          "O8": 0.7777777777777778,
+          "O9": 1,
+          "G25": -11502
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 90000,
+          "I6": 0,
+          "I7": 0
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 0,
+          "C9": 90000,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    },
+    {
+      "teste": "TC05",
+      "revisao": "v11.3",
+      "ficheiro": "Teste_TC05_v11.3_Preenchido.xlsx",
+      "sha256": "8ce31ecff37db1e737e53296c09ff00ebcaaa3d5c3deb69000fb0df1b9a6191e",
+      "bytes": 7472706,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:33:09.725593+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC05",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC05 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": null,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC05",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor conhecido dos títulos",
+          "esperado": 82000.0,
+          "observado": 82000.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Valor parcial da carteira",
+          "esperado": 92000.0,
+          "observado": 92000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Total no relatório",
+          "esperado": 92000.0,
+          "observado": 92000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Rótulo do total no relatório",
+          "esperado": "VALOR PARCIAL APURADO",
+          "observado": "VALOR PARCIAL APURADO",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Aviso no topo do relatório",
+          "esperado": "DADOS INCOMPLETOS",
+          "observado": "DADOS INCOMPLETOS",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Posições na importação",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Peso da liquidez indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Maior posição indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3 indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5 indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Stress global indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 3 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 5 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "ISIN de E preservado",
+          "esperado": "US02079K3059",
+          "observado": "US02079K3059",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Valor atual de E continua em branco",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · valores numéricos"
+        },
+        {
+          "indicador": "Aviso de valorização em falta",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Importação · presença do aviso"
+        },
+        {
+          "indicador": "Títulos sem valor em euros",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Pendências · controlo"
+        },
+        {
+          "indicador": "Liquidez conhecida",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Liquidez no relatório",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Referência dos títulos preservada",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Referência da carteira preservada",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Reconciliação dos títulos",
+          "esperado": "Apuramento incompleto",
+          "observado": "Apuramento incompleto",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Reconciliação da carteira",
+          "esperado": "Apuramento incompleto",
+          "observado": "Apuramento incompleto",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Reconciliação da liquidez",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 92000,
+          "G9": 10000,
+          "G10": "n.d.",
+          "G12": 1,
+          "O7": "n.d.",
+          "O8": "n.d.",
+          "O9": "n.d.",
+          "G25": "n.d."
+        },
+        "Relatorio": {
+          "A3": "DADOS INCOMPLETOS · confira os valores, a data e as pendências.",
+          "A5": "VALOR PARCIAL APURADO",
+          "A6": 92000,
+          "I6": 10000,
+          "I7": "—"
+        },
+        "Pendências": {
+          "A3": "1 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "1 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 82000,
+          "C8": 10000,
+          "C9": 92000,
+          "E7": -8000,
+          "E8": 0,
+          "E9": -8000
+        }
+      }
+    },
+    {
+      "teste": "TC06",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC06_v11.3_RevLiquidez.xlsx",
+      "sha256": "315a50db7d6d104e226ff070250e8d495b79bdf015f4633d3bd78120a6c1278e",
+      "bytes": 7471508,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:50:03.766675+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC06",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC06 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Por confirmar",
+        "J8": null,
+        "D9": null
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": null,
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": null,
+          "F": null,
+          "I": null
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor conhecido dos títulos",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Valor parcial da carteira",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Total no relatório",
+          "esperado": 90000.0,
+          "observado": 90000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Rótulo do total no relatório",
+          "esperado": "VALOR PARCIAL APURADO",
+          "observado": "VALOR PARCIAL APURADO",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Aviso no topo do relatório",
+          "esperado": "DADOS INCOMPLETOS",
+          "observado": "DADOS INCOMPLETOS",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Posições na importação",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Peso da liquidez indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Maior posição indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3 indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5 indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Stress global indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 3 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 5 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Estado dos saldos",
+          "esperado": "Por confirmar",
+          "observado": "Por confirmar",
+          "estado": "OK",
+          "origem": "Instruções"
+        },
+        {
+          "indicador": "Linhas de saldo fornecidas",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Saldos reconhecidos como zero explícito",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Aviso de saldo por confirmar",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Pendências · presença do aviso"
+        },
+        {
+          "indicador": "Liquidez no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Liquidez no resumo de indicadores",
+          "esperado": "Por confirmar",
+          "observado": "Por confirmar",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Liquidez apurada nas pendências",
+          "esperado": "Por confirmar",
+          "observado": "Por confirmar",
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Referência de liquidez ausente",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Referência de carteira ausente",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Reconciliação de liquidez",
+          "esperado": "Sem referência comparável",
+          "observado": "Sem referência comparável",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Reconciliação dos títulos",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 90000,
+          "G9": "Por confirmar",
+          "G10": "n.d.",
+          "G12": 1,
+          "O7": "n.d.",
+          "O8": "n.d.",
+          "O9": "n.d.",
+          "G25": "n.d."
+        },
+        "Relatorio": {
+          "A3": "DADOS INCOMPLETOS · confira os valores, a data e as pendências.",
+          "A5": "VALOR PARCIAL APURADO",
+          "A6": 90000,
+          "I6": "—",
+          "I7": "—"
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "Confirme se foram fornecidos todos os saldos. 0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": "Por confirmar",
+          "C9": 90000,
+          "E7": 0,
+          "E8": "—",
+          "E9": "—"
+        }
+      }
+    },
+    {
+      "teste": "TC07A",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC07A_v11.3_RevLiquidez.xlsx",
+      "sha256": "5cdc95d7080b87a297424aef3e32c7d23e0395abcee0104c48ae8002edf2173e",
+      "bytes": 7472032,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:50:03.946172+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC07A",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC07A — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000.04,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC07A",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor apurado da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor apurado no relatório",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Referência explícita da carteira",
+          "esperado": 100000.04,
+          "observado": 100000.04,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Diferença em euros",
+          "esperado": -0.04,
+          "observado": -0.04,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Tolerância em euros",
+          "esperado": 0.05,
+          "observado": 0.05,
+          "estado": "OK",
+          "origem": "Pendências · controlo"
+        },
+        {
+          "indicador": "Estado da reconciliação",
+          "esperado": "Reconciliado · arredondamento",
+          "observado": "Reconciliado · arredondamento",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Componentes a rever por divergência",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · controlo"
+        },
+        {
+          "indicador": "Reconciliação dos títulos",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Reconciliação da liquidez",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Diferença nos títulos",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Diferença na liquidez",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Saldo conhecido nos indicadores",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Saldo conhecido nas pendências",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Saldo conhecido no relatório",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Rótulo do valor apurado",
+          "esperado": "VALOR APURADO",
+          "observado": "VALOR APURADO",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Aviso de divergência no relatório",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Relatorio · presença do aviso"
+        },
+        {
+          "indicador": "Peso da maior posição",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Impacto global de stress disponível",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Indicadores · resultado numérico"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 1,
+          "O7": 0.3,
+          "O8": 0.7,
+          "O9": 0.9,
+          "G25": -11502
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": -0.04
+        }
+      }
+    },
+    {
+      "teste": "TC07B",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC07B_v11.3_RevLiquidez.xlsx",
+      "sha256": "6f13dc3e340e652bc3c5aa2235c864da5478c03051cdf3fd70ab1645030e6ac5",
+      "bytes": 7508227,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:50:04.138163+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC07B",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC07B — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000.05,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC07B",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor apurado da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor apurado no relatório",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Referência explícita da carteira",
+          "esperado": 100000.05,
+          "observado": 100000.05,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Diferença em euros",
+          "esperado": -0.05,
+          "observado": -0.05,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Tolerância em euros",
+          "esperado": 0.05,
+          "observado": 0.05,
+          "estado": "OK",
+          "origem": "Pendências · controlo"
+        },
+        {
+          "indicador": "Estado da reconciliação",
+          "esperado": "Reconciliado · arredondamento",
+          "observado": "Reconciliado · arredondamento",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Componentes a rever por divergência",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências · controlo"
+        },
+        {
+          "indicador": "Reconciliação dos títulos",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Reconciliação da liquidez",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Diferença nos títulos",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Diferença na liquidez",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Saldo conhecido nos indicadores",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Saldo conhecido nas pendências",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Saldo conhecido no relatório",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Rótulo do valor apurado",
+          "esperado": "VALOR APURADO",
+          "observado": "VALOR APURADO",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Aviso de divergência no relatório",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Relatorio · presença do aviso"
+        },
+        {
+          "indicador": "Peso da maior posição",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Impacto global de stress disponível",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Indicadores · resultado numérico"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 1,
+          "O7": 0.3,
+          "O8": 0.7,
+          "O9": 0.9,
+          "G25": -11502
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": -0.05
+        }
+      }
+    },
+    {
+      "teste": "TC07C",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC07C_v11.3_RevLiquidez.xlsx",
+      "sha256": "83a1254609a1fdeb3309d88d4779e9a5c570f7086fb3565c56c32c2782d366d1",
+      "bytes": 7468132,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T11:50:04.345532+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC07C",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC07C — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000.06,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC07C",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor apurado da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor apurado no relatório",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Referência explícita da carteira",
+          "esperado": 100000.06,
+          "observado": 100000.06,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Diferença em euros",
+          "esperado": -0.06,
+          "observado": -0.06,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Tolerância em euros",
+          "esperado": 0.05,
+          "observado": 0.05,
+          "estado": "OK",
+          "origem": "Pendências · controlo"
+        },
+        {
+          "indicador": "Estado da reconciliação",
+          "esperado": "Rever divergência",
+          "observado": "Rever divergência",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Componentes a rever por divergência",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Pendências · controlo"
+        },
+        {
+          "indicador": "Reconciliação dos títulos",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Reconciliação da liquidez",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Diferença nos títulos",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Diferença na liquidez",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Saldo conhecido nos indicadores",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Saldo conhecido nas pendências",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Saldo conhecido no relatório",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Rótulo do valor apurado",
+          "esperado": "VALOR POR RECONCILIAR",
+          "observado": "VALOR POR RECONCILIAR",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Aviso de divergência no relatório",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Relatorio · presença do aviso"
+        },
+        {
+          "indicador": "Peso da maior posição",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 3",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso do Top 5",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Impacto global de stress disponível",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Indicadores · resultado numérico"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 1,
+          "O7": "n.d.",
+          "O8": "n.d.",
+          "O9": "n.d.",
+          "G25": "n.d."
+        },
+        "Relatorio": {
+          "A3": "DIVERGÊNCIA NO EXTRATO · reconcilie os valores antes de usar os indicadores.",
+          "A5": "VALOR POR RECONCILIAR",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": -0.06
+        }
+      }
+    },
+    {
+      "teste": "TC08",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC08_v11.3_RevLiquidez.xlsx",
+      "sha256": "0ed1b71600894715dbede9d38d829aef9eb1c864f09107d6f3436232ce60fee2",
+      "bytes": 7508111,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T12:11:04.696277+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC08",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC08 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 0,
+        "D9": 0
+      },
+      "subtotal_titulos_eur": 0,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 0,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 0,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 0,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 0,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 0,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 0,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 0,
+          "D": null,
+          "E": null,
+          "F": null,
+          "I": 0
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor apurado da carteira",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor apurado no relatório",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos importadas",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Reconciliação da carteira",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Peso da liquidez",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da maior posição",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Maior posição no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 3 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 5 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Soma dos pesos indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Pesos individuais numéricos",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · seis lotes e saldo"
+        },
+        {
+          "indicador": "Erros nos pesos individuais",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · seis lotes e saldo"
+        },
+        {
+          "indicador": "Estado do saldo confirmado",
+          "esperado": "ZERO EXPLÍCITO",
+          "observado": "ZERO EXPLÍCITO",
+          "estado": "OK",
+          "origem": "Liquidez"
+        },
+        {
+          "indicador": "Valor apurado dos títulos",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Pendências"
+        },
+        {
+          "indicador": "Maior posição em euros indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 0,
+          "G9": 0,
+          "G10": "n.d.",
+          "G12": "n.d.",
+          "O7": "n.d.",
+          "O8": "n.d.",
+          "O9": "n.d.",
+          "G25": 0
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 0,
+          "I6": 0,
+          "I7": "—"
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 0,
+          "C8": 0,
+          "C9": 0,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    },
+    {
+      "teste": "TC09",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC09_v11.3_RevLiquidez.xlsx",
+      "sha256": "84cd8d3547f62ff1c8e156e1c734e2a9266420552f3186576b02e3500fbd41ad",
+      "bytes": 7471492,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T12:11:04.964422+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC09",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC09 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": -0.2,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC09",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor apurado da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor apurado no relatório",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos importadas",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Reconciliação da carteira",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Variação percentual de E",
+          "esperado": -0.2,
+          "observado": -0.2,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Quantidade positiva de E",
+          "esperado": 80.0,
+          "observado": 80.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Valor atual positivo de E",
+          "esperado": 8000.0,
+          "observado": 8000.0,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso de E",
+          "esperado": 0.08,
+          "observado": 0.08,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Classe económica de E",
+          "esperado": "Ações",
+          "observado": "Ações",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Soma dos pesos",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da maior posição",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Alerta de posição ou saldo negativo",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · controlo"
+        },
+        {
+          "indicador": "Aviso de fora do âmbito no relatório",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Relatorio · presença do aviso"
+        },
+        {
+          "indicador": "P/L estimado de E neste exemplo",
+          "esperado": -2000.0,
+          "observado": -2000.0,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "P/L estimado da carteira neste exemplo",
+          "esperado": -2000.0,
+          "observado": -2000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 1,
+          "O7": 0.3,
+          "O8": 0.7,
+          "O9": 0.9,
+          "G25": -11502
+        },
+        "Relatorio": {
+          "A3": "DADOS A REVER · consulte Pendências e as limitações.",
+          "A5": "VALOR APURADO",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    },
+    {
+      "teste": "TC10",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC10_v11.3_RevLiquidez.xlsx",
+      "sha256": "40c9f0f5aaf4f202743de6c0d53494c3dc37280b29bc6b53a59cb7622e038dfb",
+      "bytes": 7487873,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T12:11:05.229137+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC10",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC10 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 84000,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 74000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Alphabet Inc Class A",
+          "ISIN": "US02079K3059",
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": -8000,
+          "Variação %": 0,
+          "Código original": "GOOGL",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC10",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor apurado da carteira",
+          "esperado": 84000.0,
+          "observado": 84000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor apurado no relatório",
+          "esperado": 84000.0,
+          "observado": 84000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos importadas",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Reconciliação da carteira",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Peso da liquidez",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da maior posição",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 3",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Top 5",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Peso da liquidez no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Maior posição no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 3 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Top 5 no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Valor negativo de E preservado",
+          "esperado": -8000.0,
+          "observado": -8000.0,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Quantidade positiva de E",
+          "esperado": 80.0,
+          "observado": 80.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Alerta de posição ou saldo negativo",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Distribuições técnicas · controlo"
+        },
+        {
+          "indicador": "Aviso de fora do âmbito no relatório",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Relatorio · presença do aviso"
+        },
+        {
+          "indicador": "Rótulo do total no relatório",
+          "esperado": "VALOR LÍQUIDO APURADO",
+          "observado": "VALOR LÍQUIDO APURADO",
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Stress global indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "origem": "Indicadores"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 84000,
+          "G9": 10000,
+          "G10": "n.d.",
+          "G12": 0.9999999999999999,
+          "O7": "n.d.",
+          "O8": "n.d.",
+          "O9": "n.d.",
+          "G25": "n.d."
+        },
+        "Relatorio": {
+          "A3": "FORA DO ÂMBITO · posição ou saldo negativo. Indicadores de risco suspensos.",
+          "A5": "VALOR LÍQUIDO APURADO",
+          "A6": 84000,
+          "I6": 10000,
+          "I7": "—"
+        },
+        "Pendências": {
+          "A3": "1 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 74000,
+          "C8": 10000,
+          "C9": 84000,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    },
+    {
+      "teste": "TC11",
+      "revisao": "v11.3 RevLiquidez",
+      "ficheiro": "Teste_TC11_v11.3_RevLiquidez.xlsx",
+      "sha256": "83e5f9fc2e78f5609f28f1c5df04dd0b513c29b89823751657efd73a29a9ca61",
+      "bytes": 7469017,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "ficheiro_evidencia_mtime_utc": "2026-11-30T12:11:05.495372+00:00",
+      "estado": "APROVADO",
+      "folha_validacao": "Validação TC11",
+      "contexto_instrucoes_por_celula": {
+        "D5": "TESTE TC11 — carteira fictícia",
+        "J5": "2026-11-30T00:00:00",
+        "D7": "2026-11-30T00:00:00",
+        "D8": "Saldos fornecidos",
+        "J8": 100000,
+        "D9": 10000
+      },
+      "subtotal_titulos_eur": 90000,
+      "titulos": [
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 240,
+          "Custo médio": 100,
+          "Valor atual EUR": 24000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "EDP, S.A.",
+          "ISIN": "PTEDP0AM0009",
+          "Moeda": "EUR",
+          "Quantidade": 60,
+          "Custo médio": 100,
+          "Valor atual EUR": 6000,
+          "Variação %": 0,
+          "Código original": "EDP AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Sonae SGPS SA",
+          "ISIN": "PTSON0AM0001",
+          "Moeda": "EUR",
+          "Quantidade": 250,
+          "Custo médio": 100,
+          "Valor atual EUR": 25000,
+          "Variação %": 0,
+          "Código original": "SON AM",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Mota-Engil, SGPS, S.A.",
+          "ISIN": "PTMEN0AE0005",
+          "Moeda": "EUR",
+          "Quantidade": 150,
+          "Custo médio": 100,
+          "Valor atual EUR": 15000,
+          "Variação %": 0,
+          "Código original": "EGL AE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Microsoft Corporation",
+          "ISIN": "US5949181045",
+          "Moeda": "USD",
+          "Quantidade": 120,
+          "Custo médio": 125,
+          "Valor atual EUR": 12000,
+          "Variação %": 0,
+          "Código original": "MSFT",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        },
+        {
+          "Nome": "Instrumento fictício sem correspondência",
+          "ISIN": null,
+          "Moeda": "USD",
+          "Quantidade": 80,
+          "Custo médio": 125,
+          "Valor atual EUR": 8000,
+          "Variação %": 0,
+          "Código original": "ZZ_TC11_SEM_BASE",
+          "Tipo de linha": null,
+          "Nota de revisão": null
+        }
+      ],
+      "liquidez_por_coluna": [
+        {
+          "A": "Saldo fictício em EUR",
+          "B": "EUR",
+          "C": 10000,
+          "D": null,
+          "E": "2026-11-30T00:00:00",
+          "F": "Extrato fictício TC11",
+          "I": 10000
+        }
+      ],
+      "comparacoes": [
+        {
+          "indicador": "Valor apurado da carteira",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Valor apurado no relatório",
+          "esperado": 100000.0,
+          "observado": 100000.0,
+          "estado": "OK",
+          "origem": "Relatorio"
+        },
+        {
+          "indicador": "Liquidez em euros",
+          "esperado": 10000.0,
+          "observado": 10000.0,
+          "estado": "OK",
+          "origem": "Indicadores"
+        },
+        {
+          "indicador": "Linhas de títulos importadas",
+          "esperado": 6.0,
+          "observado": 6.0,
+          "estado": "OK",
+          "origem": "Importação"
+        },
+        {
+          "indicador": "Reconciliação da carteira",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "origem": "Pendências · estado"
+        },
+        {
+          "indicador": "Nome de origem preservado",
+          "esperado": "Instrumento fictício sem correspondência",
+          "observado": "Instrumento fictício sem correspondência",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Valor de E preservado",
+          "esperado": 8000.0,
+          "observado": 8000.0,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Peso de E no total",
+          "esperado": 0.08,
+          "observado": 0.08,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Correspondências na base",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Comprimento do ISIN atribuído",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · vazio"
+        },
+        {
+          "indicador": "Comprimento do emitente atribuído",
+          "esperado": 0.0,
+          "observado": 0.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · vazio"
+        },
+        {
+          "indicador": "Grupo do instrumento",
+          "esperado": "Por classificar",
+          "observado": "Por classificar",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Classe económica",
+          "esperado": "Não classificado",
+          "observado": "Não classificado",
+          "estado": "OK",
+          "origem": "Carteira tratada"
+        },
+        {
+          "indicador": "Aviso de correspondência em falta",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Carteira tratada · presença do aviso"
+        },
+        {
+          "indicador": "Código de E consta das pendências",
+          "esperado": 1.0,
+          "observado": 1.0,
+          "estado": "OK",
+          "origem": "Pendências · presença do código"
+        }
+      ],
+      "resultados_do_modelo": {
+        "Indicadores": {
+          "G6": 100000,
+          "G9": 10000,
+          "G10": 0.1,
+          "G12": 1,
+          "O7": "n.d.",
+          "O8": "n.d.",
+          "O9": "n.d.",
+          "G25": "n.d."
+        },
+        "Relatorio": {
+          "A3": "PENDÊNCIAS CRÍTICAS · indicadores de risco suspensos até revisão.",
+          "A5": "VALOR APURADO",
+          "A6": 100000,
+          "I6": 10000,
+          "I7": 0.1
+        },
+        "Pendências": {
+          "A3": "1 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "A5": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "C7": 90000,
+          "C8": 10000,
+          "C9": 100000,
+          "E7": 0,
+          "E8": 0,
+          "E9": 0
+        }
+      }
+    }
+  ]
+}

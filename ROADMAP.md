@@ -30,19 +30,28 @@ As marcações seguintes referem-se à preparação dos documentos.
 - [x] Preparar o dicionário inicial de dados.
 - [x] Preparar o plano de validação do núcleo.
 
-Os testes do plano continuam por executar.
+TC01–TC11 executados em 2026-11-30, nas versões indicadas em
+[RESULTADOS_VALIDACAO.md](DOCS/RESULTADOS_VALIDACAO.md).
 
-## Próxima fase — Consolidar o Excel
+## Consolidação do núcleo — resultados de 2026-11-30
 
-- [ ] Disponibilizar e identificar o modelo limpo de referência.
-- [ ] Confirmar as regras do ranking por ISIN e da liquidez.
-- [ ] Mapear as células e fórmulas dos indicadores do TC01.
-- [ ] Preparar a carteira fictícia de teste.
-- [ ] Executar TC01 e registar resultados e evidência.
-- [ ] Investigar divergências e repetir os testes afetados.
-- [ ] Executar progressivamente os restantes testes do núcleo.
-- [ ] Consolidar problemas conhecidos e prioridades de correção.
-- [ ] Atualizar a documentação com o comportamento verificado.
+- [x] Disponibilizar e identificar o modelo limpo de referência.
+- [x] Verificar agregação por ISIN, denominador dos pesos e liquidez nos cenários testados.
+- [ ] Definir a publicação do ranking para outros casos sem ISIN.
+- [x] Mapear as células e fórmulas dos indicadores do TC01.
+- [x] Preparar a carteira fictícia de teste.
+- [x] Executar TC01 e registar resultados e evidência.
+- [x] Investigar divergências e repetir os testes afetados.
+- [x] Executar progressivamente os restantes testes do núcleo.
+- [x] Consolidar problemas conhecidos e prioridades de correção.
+- [x] Atualizar a documentação com o comportamento verificado.
+
+## Próxima fase — carteira mista e integração
+
+- [ ] Preparar carteira fictícia com ações, obrigações, fundos, ETF e liquidez.
+- [ ] Corrigir a nota de ranking na folha Indicadores.
+- [ ] Identificar o denominador parcial na vista de posições quando faltam valores.
+- [ ] Repetir os testes relevantes após alterações aos módulos.
 
 ## Validação dos restantes blocos
 
