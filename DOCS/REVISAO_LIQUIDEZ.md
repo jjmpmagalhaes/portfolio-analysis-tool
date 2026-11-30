@@ -47,6 +47,7 @@ e as alterações às fórmulas foram comparadas com a origem.
 
 ## Questões em acompanhamento
 
-- Atualizar a nota de ranking por linha na folha Indicadores.
-- Tornar explícito o denominador parcial na vista de posições.
+- A revisão posterior RevApresentacao corrigiu a nota de ranking e
+  identificou a base parcial dos pesos. As repetições estão em
+  [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 - Definir a apresentação do ranking para outros casos sem ISIN.

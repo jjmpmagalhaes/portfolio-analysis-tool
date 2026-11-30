@@ -2,6 +2,24 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-11-30 — Carteira mista e apresentação de pesos
+
+### Corrigido
+
+- Nota de ranking por ISIN em Indicadores e identificação da base parcial
+  dos pesos na vista de posições.
+
+### Adicionado
+
+- Modelo limpo RevApresentacao disponibilizado como referência.
+
+### Validado
+
+- TM01–TM04 com 134 verificações no Excel, abrangendo carteira mista,
+  composição incompleta, choque em falta e ausência de maturidade.
+- TC01, TC05 e TC06 repetidos na nova revisão com 87 verificações
+  das folhas aprovadas. Registo em [evidência](TESTES/EVIDENCIA_CARTEIRA_MISTA_2026-11-30.json).
+
 ## 2026-11-30 — Validação do núcleo e revisão da liquidez
 
 ### Adicionado
@@ -28,12 +46,9 @@ Histórico resumido das alterações ao projeto.
 - Repetição do TC06 após a correção, do TC04 para zero explícito
   e dos três cenários de tolerância do TC07.
 
-### Pendente
+### Em acompanhamento
 
-- Nota de ranking na folha Indicadores e identificação do denominador parcial
-  na vista de posições.
 - Regra de publicação do ranking para outros casos sem ISIN.
-- Validação integrada de obrigações, fundos, ETF, exposições e relatório.
 
 ## 2026-11-27 — Organização e definição do produto
 

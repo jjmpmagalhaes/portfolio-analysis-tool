@@ -99,9 +99,10 @@ Nos TC05, TC06, TC07C, TC10 e TC11, os controlos suspenderam
 o ranking apresentado. No TC11, a posição sem ISIN conservou
 uma chave interna por linha. Outros casos sem ISIN exigem regra própria.
 
-Existe uma nota de “ranking por linha de investimento”
-junto de indicadores identificados como “por ISIN”.
-A agregação foi confirmada no Excel. A nota visual continua por corrigir.
+RevApresentacao identifica em Indicadores!J15 a agregação por ISIN
+e o total da carteira como base dos pesos. Em Posições da carteira!C2,
+a nota identifica o valor parcial usado se existirem pesos calculáveis
+e o valor da carteira estiver incompleto.
 
 ### Emitente direto e gestora ou promotor
 

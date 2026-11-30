@@ -1,0 +1,1897 @@
+{
+  "data": "2026-11-30",
+  "motor": "Microsoft Excel de ambiente de trabalho",
+  "versao": "v11.3 RevLiquidez",
+  "carteira": "Fictícia",
+  "modelo_sha256": "77d890dd5c1736d850f7398543e4cf67854b650797da42231fe2a5fa5f2bf37e",
+  "cenarios": [
+    {
+      "teste": "TM01",
+      "caso": "Carteira fictícia de 100 000 EUR com ações, obrigação, fundo, ETF e liquidez.",
+      "ficheiro_recalculado": "Teste_TM01_Carteira_Mista_v11.3.xlsx",
+      "sha256": "a37ef52a8764882b34abd11a3345776fd96c32bac9d5906ecf7a2e121e7dc6f4",
+      "total_verificacoes": 52,
+      "verificacoes": [
+        {
+          "criterio": "Total da carteira",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK",
+          "referencia": "Indicadores!G6"
+        },
+        {
+          "criterio": "Liquidez em conta",
+          "esperado": 10000,
+          "observado": 10000,
+          "estado": "OK",
+          "referencia": "Indicadores!G9"
+        },
+        {
+          "criterio": "Peso da liquidez em conta",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "referencia": "Indicadores!G10"
+        },
+        {
+          "criterio": "Títulos na importação",
+          "esperado": 4,
+          "observado": 4,
+          "estado": "OK",
+          "referencia": "Importação!V2"
+        },
+        {
+          "criterio": "Diferença dos títulos",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E7"
+        },
+        {
+          "criterio": "Diferença da liquidez",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E8"
+        },
+        {
+          "criterio": "Diferença da carteira",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E9"
+        },
+        {
+          "criterio": "Estado da reconciliação",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK",
+          "referencia": "'Distribuições técnicas'!AP4"
+        },
+        {
+          "criterio": "Maior posição por ISIN",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "referencia": "Indicadores!O7"
+        },
+        {
+          "criterio": "Top 3 por ISIN",
+          "esperado": 0.75,
+          "observado": 0.75,
+          "estado": "OK",
+          "referencia": "Indicadores!O8"
+        },
+        {
+          "criterio": "Top 5 por ISIN",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK",
+          "referencia": "Indicadores!O9"
+        },
+        {
+          "criterio": "Fundo e ETF identificados como veículos",
+          "esperado": 2,
+          "observado": 2,
+          "estado": "OK",
+          "referencia": "SUM('Carteira tratada'!W4:W5)"
+        },
+        {
+          "criterio": "Modo do fundo misto",
+          "esperado": "DETALHADO",
+          "observado": "DETALHADO",
+          "estado": "OK",
+          "referencia": "'Base Fundos ETF'!N16"
+        },
+        {
+          "criterio": "Modo do ETF",
+          "esperado": "DETALHADO",
+          "observado": "DETALHADO",
+          "estado": "OK",
+          "referencia": "'Base Fundos ETF'!N10"
+        },
+        {
+          "criterio": "Composição do fundo em ações",
+          "esperado": 12000,
+          "observado": 12000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AA4"
+        },
+        {
+          "criterio": "Composição do fundo em obrigações",
+          "esperado": 6000,
+          "observado": 6000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AB4"
+        },
+        {
+          "criterio": "Composição do fundo em liquidez",
+          "esperado": 2000,
+          "observado": 2000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AC4"
+        },
+        {
+          "criterio": "Parcela do fundo por classificar",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AF4"
+        },
+        {
+          "criterio": "Exposição acionista do ETF",
+          "esperado": 15000,
+          "observado": 15000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AA5"
+        },
+        {
+          "criterio": "Retrato antigo excluído",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "COUNT('Exposição Fundos e ETF'!H52:H53)"
+        },
+        {
+          "criterio": "Retrato futuro excluído",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "COUNT('Exposição Fundos e ETF'!H58)"
+        },
+        {
+          "criterio": "Ações na exposição económica",
+          "esperado": 0.57,
+          "observado": 0.57,
+          "estado": "OK",
+          "referencia": "Relatorio!K11"
+        },
+        {
+          "criterio": "Obrigações na exposição económica",
+          "esperado": 0.31,
+          "observado": 0.31,
+          "estado": "OK",
+          "referencia": "Relatorio!K12"
+        },
+        {
+          "criterio": "Liquidez na exposição económica",
+          "esperado": 0.12,
+          "observado": 0.12,
+          "estado": "OK",
+          "referencia": "Relatorio!K13"
+        },
+        {
+          "criterio": "Soma das classes económicas",
+          "esperado": 1,
+          "observado": 0.9999999999999999,
+          "estado": "OK",
+          "referencia": "SUM(Relatorio!K11:K18)"
+        },
+        {
+          "criterio": "Ações diretas no relatório",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "referencia": "Relatorio!E11"
+        },
+        {
+          "criterio": "Obrigações diretas no relatório",
+          "esperado": 0.25,
+          "observado": 0.25,
+          "estado": "OK",
+          "referencia": "Relatorio!E12"
+        },
+        {
+          "criterio": "Fundos no relatório",
+          "esperado": 0.2,
+          "observado": 0.2,
+          "estado": "OK",
+          "referencia": "Relatorio!E13"
+        },
+        {
+          "criterio": "ETF no relatório",
+          "esperado": 0.15,
+          "observado": 0.15,
+          "estado": "OK",
+          "referencia": "Relatorio!E14"
+        },
+        {
+          "criterio": "Liquidez em conta no relatório",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "referencia": "Relatorio!E15"
+        },
+        {
+          "criterio": "Soma dos instrumentos no relatório",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "SUM(Relatorio!E11:E18)"
+        },
+        {
+          "criterio": "Nominal detido da obrigação",
+          "esperado": 25000,
+          "observado": 25000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AQ3"
+        },
+        {
+          "criterio": "Preço limpo de teste selecionado",
+          "esperado": 100,
+          "observado": 100,
+          "estado": "OK",
+          "referencia": "'Base Obrigações'!BJ5"
+        },
+        {
+          "criterio": "Origem do preço selecionado",
+          "esperado": "MANUAL",
+          "observado": "MANUAL",
+          "estado": "OK",
+          "referencia": "'Base Obrigações'!BM5"
+        },
+        {
+          "criterio": "Current Yield ao preço 100",
+          "esperado": 0.02,
+          "observado": 0.02,
+          "estado": "OK",
+          "referencia": "'Base Obrigações'!CF5"
+        },
+        {
+          "criterio": "Número de pagamentos",
+          "esperado": 3,
+          "observado": 3,
+          "estado": "OK",
+          "referencia": "'Fluxos Obrigações'!F2"
+        },
+        {
+          "criterio": "Cupão de 22/03/2027 · 500 EUR",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        },
+        {
+          "criterio": "Cupão de 22/03/2028 · 500 EUR",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        },
+        {
+          "criterio": "Reembolso de 22/03/2028 · 25 000 EUR",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        },
+        {
+          "criterio": "Total bruto da agenda em EUR",
+          "esperado": 26000,
+          "observado": 26000,
+          "estado": "OK",
+          "referencia": "SUM(tblFluxosObrigacoes[Valor bruto])"
+        },
+        {
+          "criterio": "Primeiro pagamento no relatório",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        },
+        {
+          "criterio": "Ações fora dos ETF para stress",
+          "esperado": 42000,
+          "observado": 42000,
+          "estado": "OK",
+          "referencia": "Indicadores!D18"
+        },
+        {
+          "criterio": "Obrigações fora dos ETF para stress",
+          "esperado": 31000,
+          "observado": 31000,
+          "estado": "OK",
+          "referencia": "Indicadores!D19"
+        },
+        {
+          "criterio": "Ações em ETF para stress",
+          "esperado": 15000,
+          "observado": 15000,
+          "estado": "OK",
+          "referencia": "Indicadores!D20"
+        },
+        {
+          "criterio": "Liquidez económica para stress",
+          "esperado": 12000,
+          "observado": 12000,
+          "estado": "OK",
+          "referencia": "Indicadores!D23"
+        },
+        {
+          "criterio": "Choque específico do ETF",
+          "esperado": -0.2,
+          "observado": -0.2,
+          "estado": "OK",
+          "referencia": "Indicadores!F20"
+        },
+        {
+          "criterio": "Impacto estimado do stress",
+          "esperado": -13690.3,
+          "observado": -13690.3,
+          "estado": "OK",
+          "referencia": "Indicadores!G25"
+        },
+        {
+          "criterio": "Impacto percentual do stress",
+          "esperado": -0.136903,
+          "observado": -0.136903,
+          "estado": "OK",
+          "referencia": "Indicadores!G26"
+        },
+        {
+          "criterio": "Impacto do stress no relatório",
+          "esperado": -13690.3,
+          "observado": -13690.3,
+          "estado": "OK",
+          "referencia": "Relatorio!G37"
+        },
+        {
+          "criterio": "Impacto percentual no relatório",
+          "esperado": -0.136903,
+          "observado": -0.136903,
+          "estado": "OK",
+          "referencia": "Relatorio!J37"
+        },
+        {
+          "criterio": "Total no relatório",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK",
+          "referencia": "Relatorio!A6"
+        },
+        {
+          "criterio": "Casos críticos",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "'Distribuições técnicas'!JS5"
+        }
+      ]
+    },
+    {
+      "teste": "TM02",
+      "caso": "Remover A56:F56 em Exposição Fundos e ETF.",
+      "ficheiro_recalculado": "Teste_TM02_Fundo_Composicao_Incompleta_v11.3.xlsx",
+      "sha256": "d0382a04cdc96fc203eb32318f43788544c046f9e9d246af72d9d9ee817a859f",
+      "total_verificacoes": 32,
+      "verificacoes": [
+        {
+          "criterio": "Total da carteira",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK",
+          "referencia": "Indicadores!G6"
+        },
+        {
+          "criterio": "Liquidez em conta",
+          "esperado": 10000,
+          "observado": 10000,
+          "estado": "OK",
+          "referencia": "Indicadores!G9"
+        },
+        {
+          "criterio": "Posições na importação",
+          "esperado": 4,
+          "observado": 4,
+          "estado": "OK",
+          "referencia": "Importação!V2"
+        },
+        {
+          "criterio": "Diferença dos títulos",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E7"
+        },
+        {
+          "criterio": "Diferença da liquidez",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E8"
+        },
+        {
+          "criterio": "Diferença da carteira",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E9"
+        },
+        {
+          "criterio": "Maior posição por ISIN",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "referencia": "Indicadores!O7"
+        },
+        {
+          "criterio": "Top 3 por ISIN",
+          "esperado": 0.75,
+          "observado": 0.75,
+          "estado": "OK",
+          "referencia": "Indicadores!O8"
+        },
+        {
+          "criterio": "Valor total da posição no fundo",
+          "esperado": 20000,
+          "observado": 20000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!K4"
+        },
+        {
+          "criterio": "Peso original em ações do fundo",
+          "esperado": 0.6,
+          "observado": 0.6,
+          "estado": "OK",
+          "referencia": "'Exposição Fundos e ETF'!H54"
+        },
+        {
+          "criterio": "Peso original em obrigações do fundo",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "referencia": "'Exposição Fundos e ETF'!H55"
+        },
+        {
+          "criterio": "Cobertura do retrato selecionado",
+          "esperado": 0.9,
+          "observado": 0.8999999999999999,
+          "estado": "OK",
+          "referencia": "'Exposição Fundos e ETF'!J54"
+        },
+        {
+          "criterio": "Peso em falta no retrato selecionado",
+          "esperado": 0.1,
+          "observado": 0.10000000000000009,
+          "estado": "OK",
+          "referencia": "'Exposição Fundos e ETF'!K54"
+        },
+        {
+          "criterio": "Nota sobre o peso em falta",
+          "esperado": "Diferença em Não classificado",
+          "observado": "Diferença em Não classificado",
+          "estado": "OK",
+          "referencia": "'Exposição Fundos e ETF'!M54"
+        },
+        {
+          "criterio": "Estado da composição do fundo",
+          "esperado": "PARCIAL",
+          "observado": "PARCIAL",
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!Z4"
+        },
+        {
+          "criterio": "Ações do fundo em EUR",
+          "esperado": 12000,
+          "observado": 12000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AA4"
+        },
+        {
+          "criterio": "Obrigações do fundo em EUR",
+          "esperado": 6000,
+          "observado": 6000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AB4"
+        },
+        {
+          "criterio": "Liquidez identificada no fundo",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AC4"
+        },
+        {
+          "criterio": "Parcela do fundo por classificar",
+          "esperado": 2000,
+          "observado": 2000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AF4"
+        },
+        {
+          "criterio": "Ações na exposição económica",
+          "esperado": 0.57,
+          "observado": 0.57,
+          "estado": "OK",
+          "referencia": "Relatorio!K11"
+        },
+        {
+          "criterio": "Obrigações na exposição económica",
+          "esperado": 0.31,
+          "observado": 0.31,
+          "estado": "OK",
+          "referencia": "Relatorio!K12"
+        },
+        {
+          "criterio": "Liquidez na exposição económica",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK",
+          "referencia": "Relatorio!K13"
+        },
+        {
+          "criterio": "Parcela não classificada no relatório",
+          "esperado": 0.02,
+          "observado": 0.02,
+          "estado": "OK",
+          "referencia": "Relatorio!K18"
+        },
+        {
+          "criterio": "Soma das classes económicas",
+          "esperado": 1,
+          "observado": 0.9999999999999999,
+          "estado": "OK",
+          "referencia": "SUM(Relatorio!K11:K18)"
+        },
+        {
+          "criterio": "Exposição do fundo sem classe no stress",
+          "esperado": 2000,
+          "observado": 2000,
+          "estado": "OK",
+          "referencia": "Indicadores!D22"
+        },
+        {
+          "criterio": "Impacto da parcela sem classe",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "referencia": "Indicadores!G22"
+        },
+        {
+          "criterio": "Total bruto da agenda em EUR",
+          "esperado": 26000,
+          "observado": 26000,
+          "estado": "OK",
+          "referencia": "SUM(tblFluxosObrigacoes[Valor bruto])"
+        },
+        {
+          "criterio": "Impacto global em EUR indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "referencia": "Indicadores!G25"
+        },
+        {
+          "criterio": "Impacto global em % indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "referencia": "Indicadores!G26"
+        },
+        {
+          "criterio": "Stress em EUR no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "referencia": "Relatorio!G37"
+        },
+        {
+          "criterio": "Stress em % no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "referencia": "Relatorio!J37"
+        },
+        {
+          "criterio": "Relatório identifica choque em falta",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        }
+      ]
+    },
+    {
+      "teste": "TM03",
+      "caso": "Limpar F20 em Indicadores.",
+      "ficheiro_recalculado": "Teste_TM03_Stress_Choque_Em_Falta_v11.3.xlsx",
+      "sha256": "de3daa18c7861d82bba5dc22d64cb21e49ccc78addf5e0ce35b24fb449ad3e0e",
+      "total_verificacoes": 25,
+      "verificacoes": [
+        {
+          "criterio": "Total da carteira",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK",
+          "referencia": "Indicadores!G6"
+        },
+        {
+          "criterio": "Liquidez em conta",
+          "esperado": 10000,
+          "observado": 10000,
+          "estado": "OK",
+          "referencia": "Indicadores!G9"
+        },
+        {
+          "criterio": "Posições na importação",
+          "esperado": 4,
+          "observado": 4,
+          "estado": "OK",
+          "referencia": "Importação!V2"
+        },
+        {
+          "criterio": "Diferença dos títulos",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E7"
+        },
+        {
+          "criterio": "Diferença da liquidez",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E8"
+        },
+        {
+          "criterio": "Diferença da carteira",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E9"
+        },
+        {
+          "criterio": "Maior posição por ISIN",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "referencia": "Indicadores!O7"
+        },
+        {
+          "criterio": "Top 3 por ISIN",
+          "esperado": 0.75,
+          "observado": 0.75,
+          "estado": "OK",
+          "referencia": "Indicadores!O8"
+        },
+        {
+          "criterio": "Choque do ETF está em branco",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "N(ISBLANK(Indicadores!F20))"
+        },
+        {
+          "criterio": "Ações fora dos ETF para stress",
+          "esperado": 42000,
+          "observado": 42000,
+          "estado": "OK",
+          "referencia": "Indicadores!D18"
+        },
+        {
+          "criterio": "Obrigações fora dos ETF para stress",
+          "esperado": 31000,
+          "observado": 31000,
+          "estado": "OK",
+          "referencia": "Indicadores!D19"
+        },
+        {
+          "criterio": "Exposição do ETF ao stress",
+          "esperado": 15000,
+          "observado": 15000,
+          "estado": "OK",
+          "referencia": "Indicadores!D20"
+        },
+        {
+          "criterio": "Impacto das ações fora dos ETF",
+          "esperado": -5367.6,
+          "observado": -5367.599999999999,
+          "estado": "OK",
+          "referencia": "Indicadores!G18"
+        },
+        {
+          "criterio": "Impacto das obrigações fora dos ETF",
+          "esperado": -5322.7,
+          "observado": -5322.7,
+          "estado": "OK",
+          "referencia": "Indicadores!G19"
+        },
+        {
+          "criterio": "Impacto do ETF indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "referencia": "Indicadores!G20"
+        },
+        {
+          "criterio": "Impacto da liquidez com choque de 0%",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Indicadores!G23"
+        },
+        {
+          "criterio": "Ações na exposição económica",
+          "esperado": 0.57,
+          "observado": 0.57,
+          "estado": "OK",
+          "referencia": "Relatorio!K11"
+        },
+        {
+          "criterio": "Obrigações na exposição económica",
+          "esperado": 0.31,
+          "observado": 0.31,
+          "estado": "OK",
+          "referencia": "Relatorio!K12"
+        },
+        {
+          "criterio": "Liquidez na exposição económica",
+          "esperado": 0.12,
+          "observado": 0.12,
+          "estado": "OK",
+          "referencia": "Relatorio!K13"
+        },
+        {
+          "criterio": "Total bruto da agenda em EUR",
+          "esperado": 26000,
+          "observado": 26000,
+          "estado": "OK",
+          "referencia": "SUM(tblFluxosObrigacoes[Valor bruto])"
+        },
+        {
+          "criterio": "Impacto global em EUR indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "referencia": "Indicadores!G25"
+        },
+        {
+          "criterio": "Impacto global em % indisponível",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK",
+          "referencia": "Indicadores!G26"
+        },
+        {
+          "criterio": "Stress em EUR no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "referencia": "Relatorio!G37"
+        },
+        {
+          "criterio": "Stress em % no relatório",
+          "esperado": "—",
+          "observado": "—",
+          "estado": "OK",
+          "referencia": "Relatorio!J37"
+        },
+        {
+          "criterio": "Relatório identifica choque em falta",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        }
+      ]
+    },
+    {
+      "teste": "TM04",
+      "caso": "Limpar E5 em Base Obrigações.",
+      "ficheiro_recalculado": "Teste_TM04_Obrigacao_Sem_Maturidade_v11.3.xlsx",
+      "sha256": "d1928257a63ebd6c57b892cca6b5d0d6b4ed3d4eadac497c6d53bdecfa50cea7",
+      "total_verificacoes": 25,
+      "verificacoes": [
+        {
+          "criterio": "Total da carteira",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK",
+          "referencia": "Indicadores!G6"
+        },
+        {
+          "criterio": "Liquidez em conta",
+          "esperado": 10000,
+          "observado": 10000,
+          "estado": "OK",
+          "referencia": "Indicadores!G9"
+        },
+        {
+          "criterio": "Posições na importação",
+          "esperado": 4,
+          "observado": 4,
+          "estado": "OK",
+          "referencia": "Importação!V2"
+        },
+        {
+          "criterio": "Diferença dos títulos",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E7"
+        },
+        {
+          "criterio": "Diferença da liquidez",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E8"
+        },
+        {
+          "criterio": "Diferença da carteira",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "Pendências!E9"
+        },
+        {
+          "criterio": "Maior posição por ISIN",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK",
+          "referencia": "Indicadores!O7"
+        },
+        {
+          "criterio": "Top 3 por ISIN",
+          "esperado": 0.75,
+          "observado": 0.75,
+          "estado": "OK",
+          "referencia": "Indicadores!O8"
+        },
+        {
+          "criterio": "Maturidade está em branco",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "N(ISBLANK('Base Obrigações'!E5))"
+        },
+        {
+          "criterio": "Valor atual da obrigação",
+          "esperado": 25000,
+          "observado": 25000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!K3"
+        },
+        {
+          "criterio": "Nominal detido da obrigação",
+          "esperado": 25000,
+          "observado": 25000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AQ3"
+        },
+        {
+          "criterio": "Cupão contratual preservado",
+          "esperado": 0.02,
+          "observado": 0.02,
+          "estado": "OK",
+          "referencia": "'Base Obrigações'!B5"
+        },
+        {
+          "criterio": "Preço limpo preservado",
+          "esperado": 100,
+          "observado": 100,
+          "estado": "OK",
+          "referencia": "'Base Obrigações'!BJ5"
+        },
+        {
+          "criterio": "Current Yield preservado",
+          "esperado": 0.02,
+          "observado": 0.02,
+          "estado": "OK",
+          "referencia": "'Base Obrigações'!CF5"
+        },
+        {
+          "criterio": "YTM calculada indisponível",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "N('Base Obrigações'!BT5=\"\")"
+        },
+        {
+          "criterio": "Duration calculada indisponível",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "N('Base Obrigações'!BU5=\"\")"
+        },
+        {
+          "criterio": "YTM selecionada indisponível",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "N('Base Obrigações'!BV5=\"\")"
+        },
+        {
+          "criterio": "Duration selecionada indisponível",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "N('Base Obrigações'!CA5=\"\")"
+        },
+        {
+          "criterio": "Estado dos fluxos da obrigação",
+          "esperado": "PENDENTE DE TERMOS",
+          "observado": "PENDENTE DE TERMOS",
+          "estado": "OK",
+          "referencia": "'Fluxos Obrigações'!AI8"
+        },
+        {
+          "criterio": "Pendência identifica a maturidade",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        },
+        {
+          "criterio": "Pagamentos agendados desta obrigação",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "COUNTIF(tblFluxosObrigacoes[ISIN],\"XS1796209010\")"
+        },
+        {
+          "criterio": "Número total de pagamentos agendados",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK",
+          "referencia": "'Fluxos Obrigações'!F2"
+        },
+        {
+          "criterio": "Relatório sem primeiro pagamento",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        },
+        {
+          "criterio": "Estado da agenda no relatório",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK",
+          "referencia": "Ver fórmula na coluna Excel"
+        },
+        {
+          "criterio": "Exposição do ETF preservada",
+          "esperado": 15000,
+          "observado": 15000,
+          "estado": "OK",
+          "referencia": "'Carteira tratada'!AA5"
+        }
+      ]
+    }
+  ],
+  "repeticoes_apresentacao": {
+    "versao": "v11.3 RevApresentacao",
+    "modelo_sha256": "d5c4273088fa57cf220455c47426844d2ab70bdc27d91a5cef981eeb28d143e8",
+    "cenarios": [
+      {
+        "teste": "TC01",
+        "ficheiro_recalculado": "Repeticao_TC01_v11.3_RevApresentacao.xlsx",
+        "sha256": "a692b165bc7ed02826194bc43513f482f8e9b9cd0f308c760fd6fe501e8e1b9b",
+        "total_verificacoes_folha": 37,
+        "verificacoes_folha": [
+          {
+            "criterio": "Valor dos títulos",
+            "esperado": 90000,
+            "observado": 90000,
+            "estado": "OK",
+            "referencia": "Pendências · títulos"
+          },
+          {
+            "criterio": "Liquidez em euros",
+            "esperado": 10000,
+            "observado": 10000,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Valor total da carteira",
+            "esperado": 100000,
+            "observado": 100000,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Peso da liquidez",
+            "esperado": 0.1,
+            "observado": 0.1,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Linhas de títulos",
+            "esperado": 6,
+            "observado": 6,
+            "estado": "OK",
+            "referencia": "Importação"
+          },
+          {
+            "criterio": "Instrumentos no ranking",
+            "esperado": 5,
+            "observado": 5,
+            "estado": "OK",
+            "referencia": "Distribuições técnicas · ISIN"
+          },
+          {
+            "criterio": "Linhas de saldo",
+            "esperado": 1,
+            "observado": 1,
+            "estado": "OK",
+            "referencia": "Liquidez"
+          },
+          {
+            "criterio": "Linhas dos dois lotes de A",
+            "esperado": 2,
+            "observado": 2,
+            "estado": "OK",
+            "referencia": "Carteira tratada · ISIN"
+          },
+          {
+            "criterio": "Maior posição por ISIN",
+            "esperado": 30000,
+            "observado": 30000,
+            "estado": "OK",
+            "referencia": "Indicadores · posição A"
+          },
+          {
+            "criterio": "Peso da maior posição por ISIN",
+            "esperado": 0.3,
+            "observado": 0.3,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Top 3 em euros",
+            "esperado": 70000,
+            "observado": 70000,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Peso do Top 3",
+            "esperado": 0.7,
+            "observado": 0.7,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Top 5 em euros",
+            "esperado": 90000,
+            "observado": 90000,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Peso do Top 5",
+            "esperado": 0.9,
+            "observado": 0.9,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Soma dos pesos",
+            "esperado": 1,
+            "observado": 1,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Títulos · diferença",
+            "esperado": 0,
+            "observado": 0,
+            "estado": "OK",
+            "referencia": "Pendências · reconciliação"
+          },
+          {
+            "criterio": "Liquidez · diferença",
+            "esperado": 0,
+            "observado": 0,
+            "estado": "OK",
+            "referencia": "Pendências · reconciliação"
+          },
+          {
+            "criterio": "Carteira · diferença",
+            "esperado": 0,
+            "observado": 0,
+            "estado": "OK",
+            "referencia": "Pendências · reconciliação"
+          },
+          {
+            "criterio": "Títulos · estado",
+            "esperado": "Reconciliado",
+            "observado": "Reconciliado",
+            "estado": "OK",
+            "referencia": "Pendências · reconciliação"
+          },
+          {
+            "criterio": "Liquidez · estado",
+            "esperado": "Reconciliado",
+            "observado": "Reconciliado",
+            "estado": "OK",
+            "referencia": "Pendências · reconciliação"
+          },
+          {
+            "criterio": "Carteira · estado",
+            "esperado": "Reconciliado",
+            "observado": "Reconciliado",
+            "estado": "OK",
+            "referencia": "Pendências · reconciliação"
+          },
+          {
+            "criterio": "Relatório · valor total",
+            "esperado": 100000,
+            "observado": 100000,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Relatório · títulos e saldos",
+            "esperado": "6 + 1",
+            "observado": "6 + 1",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Relatório · liquidez",
+            "esperado": 10000,
+            "observado": 10000,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Relatório · peso da liquidez",
+            "esperado": 0.1,
+            "observado": 0.1,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Relatório · maior posição",
+            "esperado": "EDP, S.A.",
+            "observado": "EDP, S.A.",
+            "estado": "OK",
+            "referencia": "Relatorio · posição A"
+          },
+          {
+            "criterio": "Relatório · peso da maior posição",
+            "esperado": 0.3,
+            "observado": 0.3,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Relatório · Top 3",
+            "esperado": 0.7,
+            "observado": 0.7,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Relatório · Top 5",
+            "esperado": 0.9,
+            "observado": 0.9,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Peso do lote A1",
+            "esperado": 0.24,
+            "observado": 0.24,
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "Peso do lote A2",
+            "esperado": 0.06,
+            "observado": 0.06,
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "Peso do lote B",
+            "esperado": 0.25,
+            "observado": 0.25,
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "Peso do lote C",
+            "esperado": 0.15,
+            "observado": 0.15,
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "Peso do lote D",
+            "esperado": 0.12,
+            "observado": 0.12,
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "Peso do lote E",
+            "esperado": 0.08,
+            "observado": 0.08,
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "Peso da linha de saldo",
+            "esperado": 0.1,
+            "observado": 0.1,
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "ISIN do segundo lote de A",
+            "esperado": "PTEDP0AM0009",
+            "observado": "PTEDP0AM0009",
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          }
+        ],
+        "verificacoes_adicionais": [
+          {
+            "criterio": "Nota de ranking",
+            "esperado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+            "observado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+            "estado": "OK",
+            "referencia": "Indicadores!J15"
+          },
+          {
+            "criterio": "Nota da base de cálculo dos pesos",
+            "esperado": "Vista por peso decrescente. Filtre por estado para rever as posições.",
+            "observado": "Vista por peso decrescente. Filtre por estado para rever as posições.",
+            "estado": "OK",
+            "referencia": "Posições da carteira!C2"
+          },
+          {
+            "criterio": "Valor total apurado em EUR",
+            "esperado": 100000,
+            "observado": 100000,
+            "estado": "OK",
+            "referencia": "Indicadores!G6"
+          },
+          {
+            "criterio": "Liquidez em EUR ou estado",
+            "esperado": 10000,
+            "observado": 10000,
+            "estado": "OK",
+            "referencia": "Indicadores!G9"
+          },
+          {
+            "criterio": "Diferença da carteira",
+            "esperado": 0,
+            "observado": 0,
+            "estado": "OK",
+            "referencia": "Pendências!E9"
+          },
+          {
+            "criterio": "Indicadores!O7",
+            "esperado": 0.3,
+            "observado": 0.3,
+            "estado": "OK",
+            "referencia": "Indicadores!O7"
+          },
+          {
+            "criterio": "Indicadores!O8",
+            "esperado": 0.7,
+            "observado": 0.7,
+            "estado": "OK",
+            "referencia": "Indicadores!O8"
+          },
+          {
+            "criterio": "Indicadores!O9",
+            "esperado": 0.9,
+            "observado": 0.9,
+            "estado": "OK",
+            "referencia": "Indicadores!O9"
+          }
+        ],
+        "posicoes_valorizadas": [
+          {
+            "linha": 8,
+            "valor_eur": 25000,
+            "peso": 0.25
+          },
+          {
+            "linha": 9,
+            "valor_eur": 24000,
+            "peso": 0.24
+          },
+          {
+            "linha": 10,
+            "valor_eur": 15000,
+            "peso": 0.15
+          },
+          {
+            "linha": 11,
+            "valor_eur": 12000,
+            "peso": 0.12
+          },
+          {
+            "linha": 12,
+            "valor_eur": 10000,
+            "peso": 0.1
+          },
+          {
+            "linha": 13,
+            "valor_eur": 8000,
+            "peso": 0.08
+          },
+          {
+            "linha": 14,
+            "valor_eur": 6000,
+            "peso": 0.06
+          }
+        ]
+      },
+      {
+        "teste": "TC05",
+        "ficheiro_recalculado": "Repeticao_TC05_v11.3_RevApresentacao.xlsx",
+        "sha256": "d1a2870aef90d8a8e1b60d7e8edb9320689ede3b200e84aeebc667fd4f7e4702",
+        "total_verificacoes_folha": 25,
+        "verificacoes_folha": [
+          {
+            "criterio": "Valor conhecido dos títulos",
+            "esperado": 82000,
+            "observado": 82000,
+            "estado": "OK",
+            "referencia": "Pendências"
+          },
+          {
+            "criterio": "Valor parcial da carteira",
+            "esperado": 92000,
+            "observado": 92000,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Total no relatório",
+            "esperado": 92000,
+            "observado": 92000,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Rótulo do total no relatório",
+            "esperado": "VALOR PARCIAL APURADO",
+            "observado": "VALOR PARCIAL APURADO",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Aviso no topo do relatório",
+            "esperado": "DADOS INCOMPLETOS",
+            "observado": "DADOS INCOMPLETOS",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Posições na importação",
+            "esperado": 6,
+            "observado": 6,
+            "estado": "OK",
+            "referencia": "Importação"
+          },
+          {
+            "criterio": "Peso da liquidez indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Maior posição indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Top 3 indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Top 5 indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Stress global indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Peso da liquidez no relatório",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Top 3 no relatório",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Top 5 no relatório",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "ISIN de E preservado",
+            "esperado": "US02079K3059",
+            "observado": "US02079K3059",
+            "estado": "OK",
+            "referencia": "Carteira tratada"
+          },
+          {
+            "criterio": "Valor atual de E continua em branco",
+            "esperado": 0,
+            "observado": 0,
+            "estado": "OK",
+            "referencia": "Carteira tratada · valores numéricos"
+          },
+          {
+            "criterio": "Aviso de valorização em falta",
+            "esperado": 1,
+            "observado": 1,
+            "estado": "OK",
+            "referencia": "Importação · presença do aviso"
+          },
+          {
+            "criterio": "Títulos sem valor em euros",
+            "esperado": 1,
+            "observado": 1,
+            "estado": "OK",
+            "referencia": "Pendências · controlo"
+          },
+          {
+            "criterio": "Liquidez conhecida",
+            "esperado": 10000,
+            "observado": 10000,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Liquidez no relatório",
+            "esperado": 10000,
+            "observado": 10000,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Referência dos títulos preservada",
+            "esperado": 90000,
+            "observado": 90000,
+            "estado": "OK",
+            "referencia": "Pendências"
+          },
+          {
+            "criterio": "Referência da carteira preservada",
+            "esperado": 100000,
+            "observado": 100000,
+            "estado": "OK",
+            "referencia": "Pendências"
+          },
+          {
+            "criterio": "Reconciliação dos títulos",
+            "esperado": "Apuramento incompleto",
+            "observado": "Apuramento incompleto",
+            "estado": "OK",
+            "referencia": "Pendências · estado"
+          },
+          {
+            "criterio": "Reconciliação da carteira",
+            "esperado": "Apuramento incompleto",
+            "observado": "Apuramento incompleto",
+            "estado": "OK",
+            "referencia": "Pendências · estado"
+          },
+          {
+            "criterio": "Reconciliação da liquidez",
+            "esperado": "Reconciliado",
+            "observado": "Reconciliado",
+            "estado": "OK",
+            "referencia": "Pendências · estado"
+          }
+        ],
+        "verificacoes_adicionais": [
+          {
+            "criterio": "Nota de ranking",
+            "esperado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+            "observado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+            "estado": "OK",
+            "referencia": "Indicadores!J15"
+          },
+          {
+            "criterio": "Nota da base de cálculo dos pesos",
+            "esperado": "Pesos calculados sobre o valor parcial apurado de 92000 EUR. Filtre por estado para rever as posições.",
+            "observado": "Pesos calculados sobre o valor parcial apurado de 92000 EUR. Filtre por estado para rever as posições.",
+            "estado": "OK",
+            "referencia": "Posições da carteira!C2"
+          },
+          {
+            "criterio": "Valor total apurado em EUR",
+            "esperado": 92000,
+            "observado": 92000,
+            "estado": "OK",
+            "referencia": "Indicadores!G6"
+          },
+          {
+            "criterio": "Liquidez em EUR ou estado",
+            "esperado": 10000,
+            "observado": 10000,
+            "estado": "OK",
+            "referencia": "Indicadores!G9"
+          },
+          {
+            "criterio": "Diferença da carteira",
+            "esperado": -8000,
+            "observado": -8000,
+            "estado": "OK",
+            "referencia": "Pendências!E9"
+          },
+          {
+            "criterio": "Indicadores!O7",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores!O7"
+          },
+          {
+            "criterio": "Indicadores!O8",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores!O8"
+          },
+          {
+            "criterio": "Indicadores!O9",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores!O9"
+          }
+        ],
+        "posicoes_valorizadas": [
+          {
+            "linha": 8,
+            "valor_eur": 25000,
+            "peso": 0.2717391304347826
+          },
+          {
+            "linha": 9,
+            "valor_eur": 24000,
+            "peso": 0.2608695652173913
+          },
+          {
+            "linha": 10,
+            "valor_eur": 15000,
+            "peso": 0.16304347826086957
+          },
+          {
+            "linha": 11,
+            "valor_eur": 12000,
+            "peso": 0.13043478260869565
+          },
+          {
+            "linha": 12,
+            "valor_eur": 10000,
+            "peso": 0.10869565217391304
+          },
+          {
+            "linha": 13,
+            "valor_eur": 6000,
+            "peso": 0.06521739130434782
+          }
+        ]
+      },
+      {
+        "teste": "TC06",
+        "ficheiro_recalculado": "Repeticao_TC06_v11.3_RevApresentacao.xlsx",
+        "sha256": "ca1668d1052469681dd57d252ed0d1fda82e9109c1f9a27731e0a37189194b9c",
+        "total_verificacoes_folha": 25,
+        "verificacoes_folha": [
+          {
+            "criterio": "Valor conhecido dos títulos",
+            "esperado": 90000,
+            "observado": 90000,
+            "estado": "OK",
+            "referencia": "Pendências"
+          },
+          {
+            "criterio": "Valor parcial da carteira",
+            "esperado": 90000,
+            "observado": 90000,
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Total no relatório",
+            "esperado": 90000,
+            "observado": 90000,
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Rótulo do total no relatório",
+            "esperado": "VALOR PARCIAL APURADO",
+            "observado": "VALOR PARCIAL APURADO",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Aviso no topo do relatório",
+            "esperado": "DADOS INCOMPLETOS",
+            "observado": "DADOS INCOMPLETOS",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Posições na importação",
+            "esperado": "1900-01-06T00:00:00",
+            "observado": "1900-01-06T00:00:00",
+            "estado": "OK",
+            "referencia": "Importação"
+          },
+          {
+            "criterio": "Peso da liquidez indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Maior posição indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Top 3 indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Top 5 indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Stress global indisponível",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Peso da liquidez no relatório",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Top 3 no relatório",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Top 5 no relatório",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Estado dos saldos",
+            "esperado": "Por confirmar",
+            "observado": "Por confirmar",
+            "estado": "OK",
+            "referencia": "Instruções"
+          },
+          {
+            "criterio": "Linhas de saldo fornecidas",
+            "esperado": "00:00:00",
+            "observado": "00:00:00",
+            "estado": "OK",
+            "referencia": "Liquidez"
+          },
+          {
+            "criterio": "Saldos reconhecidos como zero explícito",
+            "esperado": "00:00:00",
+            "observado": "00:00:00",
+            "estado": "OK",
+            "referencia": "Liquidez"
+          },
+          {
+            "criterio": "Aviso de saldo por confirmar",
+            "esperado": "1900-01-01T00:00:00",
+            "observado": "1900-01-01T00:00:00",
+            "estado": "OK",
+            "referencia": "Pendências · presença do aviso"
+          },
+          {
+            "criterio": "Liquidez no relatório",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Relatorio"
+          },
+          {
+            "criterio": "Liquidez no resumo de indicadores",
+            "esperado": "Por confirmar",
+            "observado": "Por confirmar",
+            "estado": "OK",
+            "referencia": "Indicadores"
+          },
+          {
+            "criterio": "Liquidez apurada nas pendências",
+            "esperado": "Por confirmar",
+            "observado": "Por confirmar",
+            "estado": "OK",
+            "referencia": "Pendências"
+          },
+          {
+            "criterio": "Referência de liquidez ausente",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Pendências"
+          },
+          {
+            "criterio": "Referência de carteira ausente",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Pendências"
+          },
+          {
+            "criterio": "Reconciliação de liquidez",
+            "esperado": "Sem referência comparável",
+            "observado": "Sem referência comparável",
+            "estado": "OK",
+            "referencia": "Pendências · estado"
+          },
+          {
+            "criterio": "Reconciliação dos títulos",
+            "esperado": "Reconciliado",
+            "observado": "Reconciliado",
+            "estado": "OK",
+            "referencia": "Pendências · estado"
+          }
+        ],
+        "verificacoes_adicionais": [
+          {
+            "criterio": "Nota de ranking",
+            "esperado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+            "observado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+            "estado": "OK",
+            "referencia": "Indicadores!J15"
+          },
+          {
+            "criterio": "Nota da base de cálculo dos pesos",
+            "esperado": "Pesos calculados sobre o valor parcial apurado de 90000 EUR. Filtre por estado para rever as posições.",
+            "observado": "Pesos calculados sobre o valor parcial apurado de 90000 EUR. Filtre por estado para rever as posições.",
+            "estado": "OK",
+            "referencia": "Posições da carteira!C2"
+          },
+          {
+            "criterio": "Valor total apurado em EUR",
+            "esperado": 90000,
+            "observado": 90000,
+            "estado": "OK",
+            "referencia": "Indicadores!G6"
+          },
+          {
+            "criterio": "Liquidez em EUR ou estado",
+            "esperado": "Por confirmar",
+            "observado": "Por confirmar",
+            "estado": "OK",
+            "referencia": "Indicadores!G9"
+          },
+          {
+            "criterio": "Diferença da carteira",
+            "esperado": "—",
+            "observado": "—",
+            "estado": "OK",
+            "referencia": "Pendências!E9"
+          },
+          {
+            "criterio": "Indicadores!O7",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores!O7"
+          },
+          {
+            "criterio": "Indicadores!O8",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores!O8"
+          },
+          {
+            "criterio": "Indicadores!O9",
+            "esperado": "n.d.",
+            "observado": "n.d.",
+            "estado": "OK",
+            "referencia": "Indicadores!O9"
+          }
+        ],
+        "posicoes_valorizadas": [
+          {
+            "linha": 8,
+            "valor_eur": 25000,
+            "peso": 0.2777777777777778
+          },
+          {
+            "linha": 9,
+            "valor_eur": 24000,
+            "peso": 0.26666666666666666
+          },
+          {
+            "linha": 10,
+            "valor_eur": 15000,
+            "peso": 0.16666666666666666
+          },
+          {
+            "linha": 11,
+            "valor_eur": 12000,
+            "peso": 0.13333333333333333
+          },
+          {
+            "linha": 12,
+            "valor_eur": 8000,
+            "peso": 0.08888888888888889
+          },
+          {
+            "linha": 13,
+            "valor_eur": 6000,
+            "peso": 0.06666666666666667
+          }
+        ]
+      }
+    ]
+  }
+}

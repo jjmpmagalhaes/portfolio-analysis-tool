@@ -77,8 +77,8 @@ Critérios verificados nos cenários TC01–TC03:
   como denominador dos pesos.
 
 A agregação e os denominadores foram confirmados nos ficheiros
-recalculados. A nota visual de ranking na folha Indicadores
-continua por alinhar com a agregação por ISIN.
+recalculados. A nota de Indicadores!J15 foi alinhada na revisão
+RevApresentacao, verificada na repetição do TC01.
 
 Se existir uma decisão de negócio diferente,
 documentá-la e rever os resultados esperados
@@ -389,7 +389,9 @@ Após o núcleo, preparar testes específicos para:
 
 ## 11. Próxima execução
 
-Preparar a carteira fictícia mista indicada na secção 10.
+A carteira fictícia TM01, os casos TM02–TM04 e as repetições de TC01,
+TC05 e TC06 estão em [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 
-Repetir os casos relevantes do núcleo após alterações aos módulos
-e registar a versão exata do modelo em cada execução.
+Na fase do relatório executivo, definir testes para a origem dos campos,
+os estados de dados incompletos e o A4 exportado. Repetir os casos
+relevantes após alterações aos módulos e registar a versão usada.

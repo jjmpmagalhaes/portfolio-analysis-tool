@@ -1,8 +1,8 @@
-# Resultados da validação do núcleo do Excel
+# Resultados da validação do Excel
 
 Execução em 30 de novembro de 2026. José João Magalhães abriu, recalculou e guardou as cópias no Microsoft Excel de ambiente de trabalho. Os valores observados foram conferidos nos ficheiros guardados, nas folhas de validação e nas folhas de origem relevantes. As carteiras, valores e referências de reconciliação são fictícios.
 
-Foram testadas duas versões: v11.3 original e v11.3 com a revisão da apresentação da liquidez (RevLiquidez). Os resultados de cada execução ficam associados à versão utilizada.
+As execuções do núcleo usaram a v11.3 original e a revisão RevLiquidez. A carteira mista usou RevLiquidez e as repetições de apresentação usaram RevApresentacao. Cada registo identifica o ficheiro usado.
 
 | Teste | Versão | Resultado observado | Verificações |
 |---|---|---|---:|
@@ -53,15 +53,59 @@ O modelo limpo com a revisão está em
 
 Na primeira execução do TC06, a v11.3 mostrava 0 € em Indicadores e Pendências apesar de o saldo estar por confirmar. A revisão separa a soma conhecida, usada pelos cálculos, do estado apresentado ao utilizador. O TC06 foi repetido com êxito. O TC04 confirmou que o zero explícito continuava a ser aceite. Os três cenários do TC07 confirmaram a tolerância de reconciliação após a alteração.
 
-## Observações a fechar
+## Observações do núcleo
 
-- Em Indicadores, a nota de «ranking por linha de investimento» precisa de refletir a agregação por ISIN confirmada pelos TC01 e TC02.
 - No TC11, o cálculo interno manteve a posição sem ISIN como uma linha separada. A pendência crítica suspendeu o ranking apresentado, incluindo Top 5, e o stress global. Este foi o comportamento observado com uma posição sem correspondência na base. A regra de publicação do ranking para outros casos sem ISIN continua por definir.
-- No TC05, os pesos individuais das posições valorizadas foram calculados sobre o valor parcial de 92 000 €. A soma desses pesos apareceu como 100%. Convém identificar explicitamente esse denominador na vista de posições.
+- No TC05, os pesos individuais das posições valorizadas foram calculados sobre o valor parcial de 92 000 €. A soma desses pesos apareceu como 100%. A revisão RevApresentacao passou a identificar esse valor na vista de posições.
 - Os avisos de revisão por ISIN repetido surgiram nos testes com dois lotes do mesmo instrumento. A duplicação de ISIN era intencional e os valores reconciliaram.
 
 ## Evidência
 
 Os resultados estão nas folhas «Validação TCxx» dos ficheiros Excel guardados após recálculo. Os ficheiros do TC08–TC11 terminam em `_v11.3_RevLiquidez.xlsx`. O lote anterior de liquidez e reconciliação contém as execuções do TC04, TC06 e TC07 A–C na revisão.
 
-Esta validação cobre os cenários do núcleo indicados na tabela. A validação integrada de obrigações, fundos, ETF, exposições e relatório executivo segue numa carteira mista fictícia.
+## Carteira mista e dados incompletos
+
+A carteira fictícia de referência tem 100 000 € em EUR. Inclui 30 000 € em
+ações diretas, 25 000 € numa obrigação de taxa fixa, 20 000 € num fundo
+misto, 15 000 € num ETF de ações e 10 000 € de liquidez em conta.
+TM02–TM04 alteram um dado de origem de cada vez.
+
+| Teste | Alteração e resultado verificado em RevLiquidez | Verificações |
+|---|---|---:|
+| TM01 | Carteira completa. Exposição económica de 57% a ações, 31% a obrigações e 12% a liquidez. Três pagamentos obrigacionistas de 26 000 € no total e stress de −13 690,30 € (−13,6903%). | 52/52 |
+| TM02 | Removida da composição do fundo a parcela de 10% em liquidez. Os 2 000 € (2% da carteira) ficaram como «Não classificado». O stress global ficou indisponível devido à falta de choque aplicável à parcela. | 32/32 |
+| TM03 | Retirado o choque do ETF de ações. Os impactos calculáveis mantiveram-se e o relatório assinalou a indisponibilidade do impacto global. | 25/25 |
+| TM04 | Retirada a maturidade da obrigação. Mantiveram-se o valor de 25 000 € e o Current Yield de 2%. Os pagamentos, a YTM e a duration ficaram indisponíveis. | 25/25 |
+
+Os quatro casos reconciliaram com diferença de 0 €. A seleção do
+retrato de composição no TM01 excluiu os registos anteriores ao
+retrato escolhido e posteriores à data da carteira.
+
+## Revisão da apresentação
+
+A revisão corrige a nota em **Indicadores!J15** para refletir o
+ranking por ISIN, a exclusão da liquidez em conta do ranking e o uso
+do total da carteira como base dos pesos. A nota em **Posições da
+carteira!C2** identifica o valor parcial usado quando há valores em
+falta e ainda existem pesos calculáveis.
+
+| Repetição em RevApresentacao | Resultado guardado no Excel | Verificações da folha |
+|---|---|---:|
+| TC01 | Ranking agregado por ISIN, Top 1 de 30%, Top 3 de 70% e Top 5 de 90%. A vista de posições conservou a nota normal. | 37/37 |
+| TC05 | A nota da vista de posições identificou 92 000 € como base dos pesos. O ranking e o stress global ficaram suspensos. | 25/25 |
+| TC06 | A nota identificou 90 000 € como base dos pesos e a liquidez continuou «Por confirmar». O ranking e o stress global ficaram suspensos. | 25/25 |
+
+Os valores dos pesos e as demais verificações das folhas mantiveram-se
+iguais às execuções anteriores. Os pesos visíveis foram também
+conferidos com a divisão do valor de cada posição pelo total apurado.
+
+Modelo de referência limpo: [RevApresentacao](../MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevApresentacao.xlsx).
+SHA-256: `d5c4273088fa57cf220455c47426844d2ab70bdc27d91a5cef981eeb28d143e8`.
+O ficheiro limpo está preparado para recalcular ao abrir. A execução
+funcional foi verificada nas três cópias de teste preenchidas.
+Resultados e hashes: [evidência dos casos mistos e das repetições](../TESTES/EVIDENCIA_CARTEIRA_MISTA_2026-11-30.json).
+
+A coerência da folha Relatorio foi verificada nos cenários acima.
+A paginação do PDF e o relatório executivo alargado serão avaliados
+na fase seguinte. As restantes combinações de termos obrigacionistas,
+fontes, capacidade e publicação sem ISIN continuam em acompanhamento.

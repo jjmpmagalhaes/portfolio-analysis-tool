@@ -16,7 +16,9 @@ Core scenarios TC01–TC11 were executed in desktop Microsoft Excel on
 and selected data-quality controls. Each execution records its workbook revision.
 
 The cash display correction was checked in repeated TC04 and TC06 tests
-and in the three TC07 reconciliation cases.
+and in the three TC07 reconciliation cases. Mixed portfolio tests TM01–TM04
+passed 134 checks. Presentation changes were verified in the TC01, TC05
+and TC06 repetitions.
 
 ## Existing Excel Functionality
 
@@ -30,12 +32,9 @@ and in the three TC07 reconciliation cases.
 
 ## Next Milestone
 
-Prepare an integrated fictional portfolio containing direct equities,
-bonds, funds, ETFs and cash. Verify economic exposures, payment flows,
-stress scenarios and consistency with the A4 report.
-
-Resolve the documented ranking-label and partial-value presentation issues
-as the relevant blocks are reviewed.
+Define the executive report fields, their Excel sources and what to display
+when data is incomplete. Check the exported A4 layout with fictional
+portfolios before relying on it in the executive report workflow.
 
 ## Development Direction
 
@@ -65,16 +64,16 @@ as the relevant blocks are reviewed.
 - [Product definition](DOCS/PRODUTO.md)
 - [Data dictionary](DOCS/DICIONARIO_DADOS.md)
 - [Validation plan](DOCS/PLANO_VALIDACAO.md)
-- [Core validation results](DOCS/RESULTADOS_VALIDACAO.md)
+- [Excel validation results](DOCS/RESULTADOS_VALIDACAO.md)
 - [Cash display revision](DOCS/REVISAO_LIQUIDEZ.md)
 - [Recorded test inputs and results](TESTES/EVIDENCIA_NUCLEO_2026-11-30.json)
-- [Reference workbook with the cash revision](MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevLiquidez.xlsx)
+- [Mixed portfolio and presentation test evidence](TESTES/EVIDENCIA_CARTEIRA_MISTA_2026-11-30.json)
+- [Current reference workbook](MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevApresentacao.xlsx)
 
 ## Technical Documentation
 
-Documentation is based on Excel v11.3 and the recorded cash revision.
-Core test results are linked above. Further validation covers bonds,
-fund composition, exposures, stress details and the report.
+Documentation is based on Excel v11.3, with the cash and presentation
+revisions identified in the test evidence.
 
 - [Methodology](DOCS/METODOLOGIA.md)
 - [Metrics](DOCS/METRICAS.md)

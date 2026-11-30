@@ -80,10 +80,12 @@
 ## Estado verificado em 2026-11-30
 
 - Consulta DOCS/RESULTADOS_VALIDACAO.md e DOCS/REVISAO_LIQUIDEZ.md.
-- A referência limpa com a correção da liquidez está em
-  MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevLiquidez.xlsx.
+- A referência limpa com as revisões de liquidez e de apresentação é
+  MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevApresentacao.xlsx.
 - As entradas e os resultados registados estão em
   TESTES/EVIDENCIA_NUCLEO_2026-11-30.json.
 - TC01–TC11 passaram nos cenários e versões identificados.
-- A próxima fase é a validação de uma carteira fictícia mista,
-  com ações, obrigações, fundos, ETF e liquidez.
+- TM01–TM04 e as repetições de TC01, TC05 e TC06 estão registados em
+  TESTES/EVIDENCIA_CARTEIRA_MISTA_2026-11-30.json.
+- A próxima fase é definir os campos e as regras do relatório executivo,
+  com referência às células, unidades e estados do Excel.

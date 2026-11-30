@@ -46,23 +46,21 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
 - [x] Consolidar problemas conhecidos e prioridades de correção.
 - [x] Atualizar a documentação com o comportamento verificado.
 
-## Próxima fase — carteira mista e integração
+## Carteira mista e revisão da apresentação
 
-- [ ] Preparar carteira fictícia com ações, obrigações, fundos, ETF e liquidez.
-- [ ] Corrigir a nota de ranking na folha Indicadores.
-- [ ] Identificar o denominador parcial na vista de posições quando faltam valores.
-- [ ] Repetir os testes relevantes após alterações aos módulos.
+- [x] Validar TM01–TM04 em Excel, incluindo composição parcial, choque ausente e obrigação sem maturidade.
+- [x] Alinhar a nota de ranking na folha Indicadores com a agregação por ISIN.
+- [x] Identificar o valor parcial usado para calcular pesos na vista de posições.
+- [x] Repetir TC01, TC05 e TC06 na revisão da apresentação.
 
-## Validação dos restantes blocos
+## Validação complementar
 
-- [ ] Classificação e composição de fundos e ETF.
-- [ ] Stress e tratamento de pressupostos em falta.
-- [ ] Métricas e fluxos de obrigações.
-- [ ] Atualidade e seleção das fontes.
-- [ ] Alertas, limites de capacidade e casos extremos.
-- [ ] Coerência do relatório A4 após recálculo.
+- [ ] Alargar a cobertura a outras composições de fundos e ETF e a outros cenários de stress.
+- [ ] Validar mais estruturas e convenções obrigacionistas e a cobertura das métricas.
+- [ ] Verificar a atualidade e seleção das fontes, limites de capacidade e outros casos extremos.
+- [ ] Rever a paginação e a apresentação do A4 exportado para PDF.
 
-## Fase seguinte — Relatório executivo
+## Próximo marco — Relatório executivo
 
 - [ ] Definir conteúdo e critérios de utilização.
 - [ ] Ligar o relatório aos resultados e estados do Excel.
