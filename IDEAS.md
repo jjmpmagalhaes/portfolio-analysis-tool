@@ -37,6 +37,33 @@ reunião**. Permitir escolher secções opcionais, como a agenda de
 cupões, a exposição dos fundos ou o stress. Os valores e os avisos
 aplicáveis devem acompanhar os dados validados.
 
+### Personalização na web app
+
+No relatório de reunião, avaliar uma base comum de duas páginas:
+resumo da carteira e inventário reconciliado. A app sugere secções
+de detalhe com base na composição e nos dados disponíveis. Por
+exemplo, propõe o calendário de cupões e reembolsos para obrigações
+diretas ou a exposição subjacente para fundos e ETF.
+
+O colega escolhe na pré-visualização as secções, a ordem e o nível
+de detalhe para cada reunião, tendo em conta a familiaridade do
+cliente com os instrumentos e as métricas:
+
+- **Essencial** — gráficos simples, montantes, datas e explicações
+  curtas. Nas obrigações, por exemplo, apresenta os recebimentos
+  previstos por data e emitente.
+- **Detalhado** — usa os mesmos dados e pode incluir métricas como
+  yield até à maturidade, duration e rating, quando disponíveis.
+
+A apresentação distingue secções não aplicáveis de dados em falta,
+como cupões por apurar por falta de termos da emissão. As limitações
+acompanham os valores apresentados em ambos os modos. O PDF serve de
+apoio visual e o colega conduz a reunião pela ordem que escolher.
+
+Para avaliar a ideia, gerar os dois níveis de detalhe para a mesma
+carteira e experimentar uma carteira dominada por obrigações diretas,
+uma de fundos e uma mista.
+
 ## 5. Simulação de alterações à carteira
 
 Comparar a carteira atual com uma composição hipotética:
