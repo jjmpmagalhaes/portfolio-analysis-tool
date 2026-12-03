@@ -2,6 +2,20 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-03 — Regra do ranking sem ISIN
+
+### Atualizado
+
+- METRICAS.md com a regra decidida para o ranking quando há posições
+  sem ISIN: o Top 3 e o Top 5 passam a ser apresentados como mínimo,
+  com a percentagem por identificar. O stress global continua suspenso.
+- ROADMAP.md separa a decisão, a implementação e a validação da regra.
+
+### Em acompanhamento
+
+- Implementar a regra no Excel.
+- Validar a regra com o TC12.
+
 ## 2026-11-30 — Carteira mista e apresentação de pesos
 
 ### Corrigido

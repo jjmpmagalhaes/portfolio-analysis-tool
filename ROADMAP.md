@@ -37,7 +37,9 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
 
 - [x] Disponibilizar e identificar o modelo limpo de referência.
 - [x] Verificar agregação por ISIN, denominador dos pesos e liquidez nos cenários testados.
-- [ ] Definir a publicação do ranking para outros casos sem ISIN.
+- [x] Definir a regra de publicação do ranking sem ISIN (decidida em 2026-12-03, ver METRICAS.md).
+- [ ] Implementar a regra no Excel.
+- [ ] Validar a regra com o TC12.
 - [x] Mapear as células e fórmulas dos indicadores do TC01.
 - [x] Preparar a carteira fictícia de teste.
 - [x] Executar TC01 e registar resultados e evidência.

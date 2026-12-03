@@ -99,6 +99,14 @@ Nos TC05, TC06, TC07C, TC10 e TC11, os controlos suspenderam
 o ranking apresentado. No TC11, a posição sem ISIN conservou
 uma chave interna por linha. Outros casos sem ISIN exigem regra própria.
 
+**Regra decidida (2026-12-03, por implementar e validar):**
+se todas as posições têm ISIN, o ranking, o Top 3 e o Top 5 são exatos.
+Se alguma posição não tem ISIN, o ranking mostra o valor calculado
+como mínimo («Top 3 ≥ X%») e indica a percentagem por identificar.
+A pendência crítica mantém-se até o ISIN ser preenchido.
+O stress global continua suspenso nestes casos.
+Estado: decidida, ainda não implementada no Excel nem validada (TC12).
+
 RevApresentacao identifica em Indicadores!J15 a agregação por ISIN
 e o total da carteira como base dos pesos. Em Posições da carteira!C2,
 a nota identifica o valor parcial usado se existirem pesos calculáveis
