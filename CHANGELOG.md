@@ -10,11 +10,14 @@ Histórico resumido das alterações ao projeto.
   sem ISIN: o Top 3 e o Top 5 passam a ser apresentados como mínimo,
   com a percentagem por identificar. O stress global continua suspenso.
 - ROADMAP.md separa a decisão, a implementação e a validação da regra.
+- METRICAS.md com a regra do Top 5 quando há menos de cinco posições identificadas.
+- PLANO_VALIDACAO.md com o TC12 (variantes A e B) e a indicação de repetir o TC11.
 
 ### Em acompanhamento
 
 - Implementar a regra no Excel.
 - Validar a regra com o TC12.
+- Repetir o TC11 na nova revisão.
 
 ## 2026-11-30 — Carteira mista e apresentação de pesos
 

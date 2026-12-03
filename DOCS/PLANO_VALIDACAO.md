@@ -314,6 +314,43 @@ a posição sem ISIN. A pendência crítica suspendeu o ranking apresentado.
 A regra de publicação do ranking para outros casos sem ISIN
 continua por definir.
 
+### TC12 — Ranking com posição sem ISIN
+
+Estado: regra decidida em 2026-12-03. Ainda não executado.
+
+Partir da carteira-base. Não introduzir um ISIN inventado.
+Com menos de cinco posições identificadas, o Top 5 soma as que existem.
+
+**TC12A.** Substituir a identificação de E por uma identificação
+fictícia desconhecida, sem correspondência na base, mantendo 8000 EUR.
+É o cenário do TC11.
+
+Esperado (a confirmar na execução):
+
+- Valor total de 100000 EUR e diferença de reconciliação de 0 EUR.
+- Maior posição ≥ 30%, Top 3 ≥ 70% e Top 5 ≥ 82%,
+  apresentados como mínimo.
+- 8% indicado como por identificar.
+- Pendência crítica ativa e stress global suspenso.
+- Ausência de atribuição automática de ISIN ou classificação.
+
+**TC12B.** Partir da carteira-base, com E identificado. Substituir a
+identificação de C por uma desconhecida, mantendo 15000 EUR.
+
+Esperado (a confirmar na execução):
+
+- Valor total de 100000 EUR e diferença de reconciliação de 0 EUR.
+- Maior posição ≥ 30%, Top 3 ≥ 67% e Top 5 ≥ 75%,
+  apresentados como mínimo.
+- 15% indicado como por identificar.
+- A posição por identificar fica fora do ranking, mesmo sendo
+  maior do que algumas posições identificadas.
+- Pendência crítica ativa e stress global suspenso.
+
+Com a regra implementada, repetir também o TC11, porque o ranking
+deixa de ficar suspenso. O resultado de 2026-11-30 mantém-se
+como registo da versão então testada.
+
 ## 7. Comparação numérica
 
 - Valores apresentados em EUR: comparar a duas casas decimais.
