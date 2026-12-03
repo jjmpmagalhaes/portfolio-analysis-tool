@@ -48,12 +48,11 @@ principal gestora continuam suspensos quando há pendências críticas.
 
 - TC12A e TC12B executados no Excel em 2026-12-03, com 30/30
   verificações cada. Ver [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
-- Pré-teste no LibreOffice: zero erros de fórmula e TC01 com os mesmos
-  resultados de RevApresentacao (30%, 70% e 90%).
+- TC01 repetido no Excel, com 34/34 verificações e resultados iguais
+  aos de 2026-11-30 (30%, 70% e 90%, sem «≥»).
+- Pré-teste no LibreOffice antes das execuções: zero erros de fórmula.
 
 ## Questões em acompanhamento
 
-- Repetir o TC01 no Excel nesta revisão, para confirmar a ausência
-  de efeitos quando todas as posições têm ISIN.
 - Uma posição com ISIN mas sem correspondência na base passa a entrar
   no ranking como valor exato. Ainda não há caso de teste para isto.

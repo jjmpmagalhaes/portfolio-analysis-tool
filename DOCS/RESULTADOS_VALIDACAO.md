@@ -131,4 +131,7 @@ Modelo de referência limpo: [RevRankingISIN](../MODELOS/Modelo_Diagnostico_Cart
 Alterações: [REVISAO_RANKING_ISIN.md](REVISAO_RANKING_ISIN.md).
 Resultados e hashes: [evidência do ranking sem ISIN](../TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
 
-A repetição do TC01 no Excel nesta revisão continua pendente.
+O TC01 foi repetido no Excel nesta revisão, com 34/34 verificações.
+Os resultados coincidem com o TC01 de 2026-11-30: 30%, 70% e 90%,
+stress de −11 502 € e reconciliação a 0 €. O ranking não é apresentado
+como mínimo quando todas as posições têm ISIN.

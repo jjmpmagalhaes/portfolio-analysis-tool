@@ -22,7 +22,8 @@ and TC06 repetitions.
 
 On 2026-12-03, the RevRankingISIN revision applied the rule for positions
 without ISIN: they stay outside the ranking, and the published values become
-minimums. TC12A and TC12B passed 30 checks each in Excel.
+minimums. TC12A and TC12B passed 30 checks each in Excel, and the TC01
+repetition passed 34 checks with unchanged results.
 
 ## Existing Excel Functionality
 

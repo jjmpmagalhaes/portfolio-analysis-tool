@@ -83,7 +83,7 @@
 - A referência limpa com as revisões de liquidez, de apresentação e do
   ranking sem ISIN é
   MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx.
-- TC12A e TC12B passaram em 2026-12-03. Consulta DOCS/REVISAO_RANKING_ISIN.md
+- TC12A, TC12B e a repetição do TC01 passaram em 2026-12-03. Consulta DOCS/REVISAO_RANKING_ISIN.md
   e TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json.
 - As entradas e os resultados registados estão em
   TESTES/EVIDENCIA_NUCLEO_2026-11-30.json.

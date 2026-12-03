@@ -14,10 +14,10 @@ Histórico resumido das alterações ao projeto.
 ### Validado
 
 - TC12A e TC12B no Excel, com 30/30 verificações cada.
+- TC01 repetido no Excel nesta revisão, com 34/34 verificações.
 
 ### Em acompanhamento
 
-- Repetir o TC01 no Excel nesta revisão.
 - Criar um caso para uma posição com ISIN sem correspondência na base.
 
 ## 2026-12-03 — Regra do ranking sem ISIN

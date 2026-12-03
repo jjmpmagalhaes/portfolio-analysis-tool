@@ -1,6 +1,6 @@
 {
   "data_execucao": "2026-12-03",
-  "ambito": "TC12A e TC12B — ranking com posição sem ISIN (regra C)",
+  "ambito": "TC12A, TC12B e repetição do TC01 — ranking com posição sem ISIN (regra C)",
   "motor": "Microsoft Excel de ambiente de trabalho",
   "recalculo": "Cópias preenchidas abertas, recalculadas e guardadas pelo utilizador no Microsoft Excel. Valores conferidos nos ficheiros guardados.",
   "carteira": "Fictícia",
@@ -11,9 +11,10 @@
   "tolerancia_pesos_fracao": 1e-08,
   "entradas": {
     "TC12A": "Entradas do TC11 em EVIDENCIA_NUCLEO_2026-11-30.json: carteira-base com a posição E substituída por um instrumento fictício sem ISIN nem correspondência (8000 EUR). Subtotal de títulos 90000 EUR e saldo de 10000 EUR.",
-    "TC12B": "Entradas do TC01 em EVIDENCIA_NUCLEO_2026-11-30.json, com a posição C (Mota-Engil, 15000 EUR) substituída por «Instrumento fictício sem correspondência B», sem ISIN, código ZZ_TC12B_SEM_BASE. Subtotal de títulos 90000 EUR e saldo de 10000 EUR."
+    "TC12B": "Entradas do TC01 em EVIDENCIA_NUCLEO_2026-11-30.json, com a posição C (Mota-Engil, 15000 EUR) substituída por «Instrumento fictício sem correspondência B», sem ISIN, código ZZ_TC12B_SEM_BASE. Subtotal de títulos 90000 EUR e saldo de 10000 EUR.",
+    "TC01": "Entradas do TC01 em EVIDENCIA_NUCLEO_2026-11-30.json, sem alterações."
   },
-  "pre_teste": "Antes da execução no Excel, as mesmas cópias e o TC01 foram recalculados no LibreOffice, sem erros de fórmula. O TC01 manteve 30%, 70% e 90%. Este pré-teste não substitui a execução no Excel.",
+  "pre_teste": "Antes da execução no Excel, as cópias foram recalculadas no LibreOffice, sem erros de fórmula. Este pré-teste não substitui a execução no Excel.",
   "apresentacao": "A formatação condicional «≥» depende de RankingMinimo e está presente nos ficheiros guardados. O utilizador confirmou visualmente no Excel o «≥» na Concentração do Relatorio do TC12A.",
   "execucoes": [
     {
@@ -471,6 +472,259 @@
       ],
       "aprovadas": 30,
       "total": 30
+    },
+    {
+      "teste": "TC01",
+      "ficheiro": "Teste_TC01_v11.3_RevRankingISIN.xlsx",
+      "sha256": "dc12f28bcfa476cda4418dbb6fd2eba791013033b41441d09b2b9b6047477285",
+      "bytes": 7456940,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "gravado_utc": "2026-12-03T17:30:57Z",
+      "entradas": "Entradas do TC01 em EVIDENCIA_NUCLEO_2026-11-30.json, sem alterações.",
+      "verificacoes": [
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!G6",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!G9",
+          "esperado": 10000,
+          "observado": 10000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!G10",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!G12",
+          "esperado": 1,
+          "observado": 1,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!O7",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!O8",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!O9",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Indicadores!G25",
+          "esperado": -11502,
+          "observado": -11502,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Relatorio!A3",
+          "esperado": "DADOS A REVER · consulte Pendências e as limitações.",
+          "observado": "DADOS A REVER · consulte Pendências e as limitações.",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Relatorio!A5",
+          "esperado": "VALOR APURADO",
+          "observado": "VALOR APURADO",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Relatorio!A6",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Relatorio!I6",
+          "esperado": 10000,
+          "observado": 10000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Relatorio!I7",
+          "esperado": 0.1,
+          "observado": 0.1,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!A3",
+          "esperado": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "observado": "0 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!A5",
+          "esperado": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "observado": "0 títulos sem valor EUR · 0 saldos sem contravalor confirmado.",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!C7",
+          "esperado": 90000,
+          "observado": 90000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!C8",
+          "esperado": 10000,
+          "observado": 10000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!C9",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!E7",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!E8",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Igual ao TC01 de 2026-11-30",
+          "origem": "Pendências!E9",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Controlo da revisão",
+          "origem": "Distribuições técnicas!JS23",
+          "esperado": false,
+          "observado": false,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Controlo da revisão",
+          "origem": "Distribuições técnicas!JS24",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Controlo da revisão",
+          "origem": "Distribuições técnicas!JS25",
+          "esperado": false,
+          "observado": false,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Controlo da revisão",
+          "origem": "Distribuições técnicas!JS7",
+          "esperado": false,
+          "observado": false,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Controlo da revisão",
+          "origem": "Distribuições técnicas!JS8",
+          "esperado": 5,
+          "observado": 5,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Controlo da revisão",
+          "origem": "Distribuições técnicas!AP2",
+          "esperado": "Reconciliado",
+          "observado": "Reconciliado",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Apresentação sem mínimo",
+          "origem": "Indicadores!M7",
+          "esperado": 30000,
+          "observado": 30000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Apresentação sem mínimo",
+          "origem": "Indicadores!M11",
+          "esperado": "EDP, S.A.",
+          "observado": "EDP, S.A.",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Apresentação sem mínimo",
+          "origem": "Indicadores!J15",
+          "esperado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+          "observado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Apresentação sem mínimo",
+          "origem": "Relatorio!K21",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Apresentação sem mínimo",
+          "origem": "Relatorio!E23",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Apresentação sem mínimo",
+          "origem": "Relatorio!K23",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Apresentação sem mínimo",
+          "origem": "Relatorio!D42",
+          "esperado": "Top 5 por ISIN: 90% da carteira. Rever face aos objetivos e ao horizonte.",
+          "observado": "Top 5 por ISIN: 90% da carteira. Rever face aos objetivos e ao horizonte.",
+          "estado": "OK"
+        }
+      ],
+      "aprovadas": 34,
+      "total": 34,
+      "estado": "APROVADO"
     }
   ]
 }
