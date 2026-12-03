@@ -109,3 +109,26 @@ A coerência da folha Relatorio foi verificada nos cenários acima.
 A paginação do PDF e o relatório executivo alargado serão avaliados
 na fase seguinte. As restantes combinações de termos obrigacionistas,
 fontes, capacidade e publicação sem ISIN continuam em acompanhamento.
+
+## Ranking com posição sem ISIN
+
+Execução em 3 de dezembro de 2026 na revisão RevRankingISIN.
+José João Magalhães abriu, recalculou e guardou as cópias preenchidas
+no Microsoft Excel. Os valores foram conferidos nos ficheiros guardados.
+As carteiras são fictícias e reconciliaram com diferença de 0 €.
+
+| Teste | Alteração e resultado verificado | Verificações |
+|---|---|---:|
+| TC12A | Entradas do TC11, com 8 000 € sem ISIN. Maior posição ≥ 30%, Top 3 ≥ 70% e Top 5 ≥ 82%. A nota indica 8% fora do ranking. Pendência crítica ativa e stress global indisponível. | 30/30 |
+| TC12B | Posição de 15 000 € sem ISIN, maior do que duas posições identificadas. Maior posição ≥ 30%, Top 3 ≥ 67% e Top 5 ≥ 75%. A nota indica 15% fora do ranking. Pendência crítica ativa e stress global indisponível. | 30/30 |
+
+Nos dois casos, a posição sem ISIN ficou sem chave de ranking e o
+relatório apresentou «pelo menos» no ponto de concentração. A formatação
+«≥» está presente nos ficheiros guardados e foi confirmada visualmente
+no Relatorio do TC12A.
+
+Modelo de referência limpo: [RevRankingISIN](../MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx).
+Alterações: [REVISAO_RANKING_ISIN.md](REVISAO_RANKING_ISIN.md).
+Resultados e hashes: [evidência do ranking sem ISIN](../TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
+
+A repetição do TC01 no Excel nesta revisão continua pendente.

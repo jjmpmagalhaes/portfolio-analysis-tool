@@ -77,11 +77,14 @@
 - Um plano escrito ou uma conta de referência conferida
   não equivale a um teste executado no Excel.
 
-## Estado verificado em 2026-11-30
+## Estado verificado em 2026-12-03
 
 - Consulta DOCS/RESULTADOS_VALIDACAO.md e DOCS/REVISAO_LIQUIDEZ.md.
-- A referência limpa com as revisões de liquidez e de apresentação é
-  MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevApresentacao.xlsx.
+- A referência limpa com as revisões de liquidez, de apresentação e do
+  ranking sem ISIN é
+  MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx.
+- TC12A e TC12B passaram em 2026-12-03. Consulta DOCS/REVISAO_RANKING_ISIN.md
+  e TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json.
 - As entradas e os resultados registados estão em
   TESTES/EVIDENCIA_NUCLEO_2026-11-30.json.
 - TC01–TC11 passaram nos cenários e versões identificados.

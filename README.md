@@ -20,6 +20,10 @@ and in the three TC07 reconciliation cases. Mixed portfolio tests TM01–TM04
 passed 134 checks. Presentation changes were verified in the TC01, TC05
 and TC06 repetitions.
 
+On 2026-12-03, the RevRankingISIN revision applied the rule for positions
+without ISIN: they stay outside the ranking, and the published values become
+minimums. TC12A and TC12B passed 30 checks each in Excel.
+
 ## Existing Excel Functionality
 
 - Portfolio import, treatment and reconciliation.
@@ -68,7 +72,9 @@ portfolios before relying on it in the executive report workflow.
 - [Cash display revision](DOCS/REVISAO_LIQUIDEZ.md)
 - [Recorded test inputs and results](TESTES/EVIDENCIA_NUCLEO_2026-11-30.json)
 - [Mixed portfolio and presentation test evidence](TESTES/EVIDENCIA_CARTEIRA_MISTA_2026-11-30.json)
-- [Current reference workbook](MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevApresentacao.xlsx)
+- [Ranking without ISIN revision](DOCS/REVISAO_RANKING_ISIN.md)
+- [Ranking without ISIN test evidence](TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json)
+- [Current reference workbook](MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx)
 
 ## Technical Documentation
 

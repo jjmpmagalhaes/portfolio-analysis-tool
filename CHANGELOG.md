@@ -2,6 +2,24 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-03 — Ranking sem ISIN implementado e validado
+
+### Adicionado
+
+- Modelo limpo RevRankingISIN, que passa a ser a referência.
+- Nota da revisão com as alterações às fórmulas em
+  [REVISAO_RANKING_ISIN.md](DOCS/REVISAO_RANKING_ISIN.md).
+- Evidência em [JSON](TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
+
+### Validado
+
+- TC12A e TC12B no Excel, com 30/30 verificações cada.
+
+### Em acompanhamento
+
+- Repetir o TC01 no Excel nesta revisão.
+- Criar um caso para uma posição com ISIN sem correspondência na base.
+
 ## 2026-12-03 — Regra do ranking sem ISIN
 
 ### Atualizado
@@ -15,9 +33,9 @@ Histórico resumido das alterações ao projeto.
 
 ### Em acompanhamento
 
-- Implementar a regra no Excel.
-- Validar a regra com o TC12.
-- Repetir o TC11 na nova revisão.
+- Implementar a regra no Excel. Concluído em RevRankingISIN.
+- Validar a regra com o TC12. Concluído com TC12A e TC12B.
+- Repetir o TC11 na nova revisão. Coberto pelo TC12A.
 
 ## 2026-11-30 — Carteira mista e apresentação de pesos
 

@@ -6,6 +6,7 @@
 - Revisão do plano: 2026-11-30.
 - Primeiro âmbito: valor, liquidez, pesos e concentração.
 - Estado TC01–TC11: APROVADO nas execuções e versões registadas.
+- Estado TC12A e TC12B: APROVADO em RevRankingISIN (2026-12-03).
 - Aplicação de execução: Microsoft Excel de ambiente de trabalho.
 - Resultados: [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 
@@ -316,7 +317,8 @@ continua por definir.
 
 ### TC12 — Ranking com posição sem ISIN
 
-Estado: regra decidida em 2026-12-03. Ainda não executado.
+Estado: APROVADO em 2026-12-03 na revisão RevRankingISIN, com 30/30
+verificações em cada variante. Ver RESULTADOS_VALIDACAO.md.
 
 Partir da carteira-base. Não introduzir um ISIN inventado.
 Com menos de cinco posições identificadas, o Top 5 soma as que existem.
@@ -325,7 +327,7 @@ Com menos de cinco posições identificadas, o Top 5 soma as que existem.
 fictícia desconhecida, sem correspondência na base, mantendo 8000 EUR.
 É o cenário do TC11.
 
-Esperado (a confirmar na execução):
+Esperado:
 
 - Valor total de 100000 EUR e diferença de reconciliação de 0 EUR.
 - Maior posição ≥ 30%, Top 3 ≥ 70% e Top 5 ≥ 82%,
@@ -337,7 +339,7 @@ Esperado (a confirmar na execução):
 **TC12B.** Partir da carteira-base, com E identificado. Substituir a
 identificação de C por uma desconhecida, mantendo 15000 EUR.
 
-Esperado (a confirmar na execução):
+Esperado:
 
 - Valor total de 100000 EUR e diferença de reconciliação de 0 EUR.
 - Maior posição ≥ 30%, Top 3 ≥ 67% e Top 5 ≥ 75%,
@@ -347,9 +349,9 @@ Esperado (a confirmar na execução):
   maior do que algumas posições identificadas.
 - Pendência crítica ativa e stress global suspenso.
 
-Com a regra implementada, repetir também o TC11, porque o ranking
-deixa de ficar suspenso. O resultado de 2026-11-30 mantém-se
-como registo da versão então testada.
+O TC12A usa as entradas do TC11 e confirma, na nova revisão, os
+resultados esperados do TC11 e o ranking como mínimo. O resultado
+do TC11 de 2026-11-30 mantém-se como registo da versão então testada.
 
 ## 7. Comparação numérica
 

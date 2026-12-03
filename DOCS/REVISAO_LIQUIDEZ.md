@@ -50,4 +50,5 @@ e as alterações às fórmulas foram comparadas com a origem.
 - A revisão posterior RevApresentacao corrigiu a nota de ranking e
   identificou a base parcial dos pesos. As repetições estão em
   [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
-- Definir a apresentação do ranking para outros casos sem ISIN.
+- A apresentação do ranking sem ISIN foi resolvida em
+  [REVISAO_RANKING_ISIN.md](REVISAO_RANKING_ISIN.md).
