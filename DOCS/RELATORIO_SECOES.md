@@ -67,7 +67,7 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
 | C4 | Concentração | Condicional | Maior posição ≥ 20% ou Top 3 ≥ 50% | Maior posição, Top 3, Top 5, maior emitente, principal gestora | Indicadores J6:O14 | Existe e validado, incluindo «≥» |
 | C5 | Produto agrupado (ex.: Fund Mix) | Condicional | Posições marcadas como parte de um produto | Montante investido vs. valor atual, por produto e por fundo | Listagem de operações | Falta campo de agrupamento e montante investido |
 | O1 | Performance | Opcional | Extrato de rentabilidade disponível | Rentabilidade no ano, último ano, acumulada e anualizada; método (ex.: MWR); período; evolução; por classe e por ativo | Extrato de rentabilidade em PDF, fornecido por um colega com acesso | Fora do Excel; leitura do PDF por testar |
-| O2 | Stress | Opcional | Escolha do colega, nível Detalhado | Impacto por grupo e total, choques usados | Indicadores A16:G27 | Existe; cenário hipotético |
+| O2 | Stress | Opcional | Escolha do colega, nível Detalhado | Impacto por grupo e total, choques usados | Indicadores A16:G27 | Existe; cenário hipotético com choques editáveis (também na app) |
 | D1 | Diagnóstico e ajustes | Fixa | Sempre | Diagnóstico com números da carteira; mercado (F2); perfil a definir na reunião; ajustes a considerar | Diagnóstico a partir do Excel; ajustes escritos pelo colega | Diagnóstico por definir; ajustes manuais |
 | F5 | Próximos passos | Fixa | Sempre | Texto editável | Modelo da equipa | Fora do Excel |
 | F6 | Disclaimer | Fixa | Sempre | Texto legal da casa | Modelo da equipa | Fora do Excel |
@@ -124,7 +124,21 @@ Pendentes:
 - Obter um extrato de performance em PDF sem dados de clientes,
   para testar a leitura automática.
 
-## 8. Lacunas no Excel identificadas
+## 8. Protótipo em PowerPoint
+
+Em 2026-12-04 foi feito um protótipo de 16 diapositivos com uma carteira
+fictícia calculada no modelo RevRankingISIN, no formato visual do BiG.
+Inclui sumário executivo, um só índice, notas metodológicas e notas do
+orador com as pendências internas. O ficheiro e as imagens da marca não
+estão no repositório.
+
+Modelos de diapositivo por criar:
+
+- C2 (obrigações e liquidez via fundos): não foi sugerida pela carteira
+  fictícia, mas é necessária para carteiras defensivas.
+- C5 (produto agrupado).
+
+## 9. Lacunas no Excel identificadas
 
 - Performance (fora do Excel; depende do extrato).
 - Agrupamento por produto e montante investido.

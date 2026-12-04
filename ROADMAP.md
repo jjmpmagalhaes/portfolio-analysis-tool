@@ -71,6 +71,9 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
   - [x] Primeiras decisões registadas (formato, performance, variação, perfil, ajustes).
   - [x] Limiares aceites e regra do perfil MiFID definida.
   - [ ] Obter os perfis MiFID oficiais e um extrato de performance de teste.
+  - [x] Protótipo em PowerPoint com carteira fictícia (fora do repositório).
+  - [ ] Recolher o feedback da equipa sobre o protótipo.
+  - [ ] Criar os modelos de diapositivo C2 (obrigações via fundos) e C5 (produto agrupado).
 - [ ] Ligar o relatório aos resultados e estados do Excel.
 - [ ] Desenvolver a apresentação e a exportação.
 - [ ] Validar coerência, atualização e limitações apresentadas.

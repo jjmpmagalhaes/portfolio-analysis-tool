@@ -2,6 +2,18 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-04 — Protótipo do relatório em PowerPoint
+
+### Adicionado
+
+- Protótipo de 16 diapositivos com carteira fictícia calculada no modelo,
+  no formato visual do BiG. Fica fora do repositório (marca do banco).
+
+### Em acompanhamento
+
+- Feedback da equipa sobre o protótipo.
+- Modelos de diapositivo C2 (obrigações via fundos) e C5 (produto agrupado).
+
 ## 2026-12-04 — Catálogo de secções do relatório
 
 ### Adicionado
