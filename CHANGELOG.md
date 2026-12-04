@@ -2,6 +2,20 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-04 — Catálogo de secções do relatório
+
+### Adicionado
+
+- Proposta de catálogo de secções do relatório de reunião em
+  [RELATORIO_SECOES.md](DOCS/RELATORIO_SECOES.md), com secções fixas,
+  condicionais e opcionais, campos, fontes no Excel e lacunas.
+  Baseada em duas apresentações de reunião, sem dados de clientes.
+
+### Em acompanhamento
+
+- Rever o catálogo com a equipa: formato, limiares, performance,
+  base da variação, frase de perfil e secção de ajustes.
+
 ## 2026-12-03 — Ranking sem ISIN implementado e validado
 
 ### Adicionado
