@@ -52,9 +52,8 @@ Regras acrescentadas pela ferramenta:
 Tipos: **Fixa** aparece sempre; **Condicional** é sugerida pela composição
 da carteira; **Opcional** depende de dados externos ou da escolha do colega.
 
-Os limiares abaixo são uma **proposta inicial**, a confirmar com a equipa.
-O limiar só decide se a secção é sugerida; o colega pode sempre
-acrescentá-la ou retirá-la.
+Os limiares abaixo foram aceites em 2026-12-04. O limiar só decide se a
+secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
 
 | Código | Secção | Tipo | Quando é sugerida | Campos principais | Fonte | Estado no Excel |
 |---|---|---|---|---|---|---|
@@ -93,8 +92,10 @@ acrescentá-la ou retirá-la.
   **sugere temas de ajuste** em texto editável. O colega edita, apaga ou
   acrescenta. A ferramenta não propõe transações nem afirma adequação
   ao perfil.
-- **Frase de perfil (F4):** descreve a carteira por referência aos perfis
-  oficiais do BiG (por obter), sem afirmar adequação ao cliente.
+- **Perfil MiFID (F4, D1):** só é mencionado quando o perfil do cliente
+  é fornecido. Sem essa informação, o relatório deixa um campo editável
+  para o colega preencher. A ferramenta não infere o perfil nem afirma
+  adequação ao cliente.
 - **I1:** se houver pendências críticas, o relatório indica-o e os
   indicadores afetados aparecem como indisponíveis ou mínimos.
 
@@ -110,15 +111,16 @@ O colega pode retirar ou acrescentar secções em qualquer nível.
 | # | Tema | Decisão | Data |
 |---|---|---|---|
 | 1 | Formato de saída | PowerPoint | 2026-12-04 |
-| 2 | Limiares das secções condicionais | Proposta inicial na secção 4, por confirmar | Em aberto |
+| 2 | Limiares das secções condicionais | Os da secção 4; o colega pode sempre selecionar outras secções | 2026-12-04 |
 | 3 | Extrato de performance | Exportado em PDF por um colega com acesso | 2026-12-04 |
 | 4 | Base da variação | Custo médio nas posições; investido vs. atual nos produtos; método do extrato na performance | 2026-12-04 |
-| 5 | Frase de perfil | Baseada nos perfis de risco do BiG | 2026-12-04; definições por obter |
+| 5 | Perfil do cliente | Perfil MiFID, só quando fornecido; caso contrário, campo editável | 2026-12-04 |
 | 6 | Ajustes | A ferramenta sugere, o colega edita | 2026-12-04 |
 
 Pendentes:
 
-- Obter a definição oficial dos perfis do BiG (nomes e intervalos por classe).
+- Obter a definição oficial dos perfis MiFID do BiG, para referência
+  quando o perfil do cliente for fornecido.
 - Obter um extrato de performance em PDF sem dados de clientes,
   para testar a leitura automática.
 

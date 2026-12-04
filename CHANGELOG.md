@@ -19,8 +19,9 @@ Histórico resumido das alterações ao projeto.
 
 ### Em acompanhamento
 
-- Confirmar os limiares das secções condicionais.
-- Obter a definição oficial dos perfis do BiG.
+- Limiares das secções condicionais aceites, sempre com seleção manual.
+- Perfil MiFID mencionado só quando fornecido; caso contrário, campo editável.
+- Obter a definição oficial dos perfis MiFID do BiG.
 - Obter um extrato de performance em PDF sem dados de clientes.
 
 ## 2026-12-03 — Ranking sem ISIN implementado e validado

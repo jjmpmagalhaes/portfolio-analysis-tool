@@ -69,7 +69,8 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
 - [ ] Definir conteúdo e critérios de utilização.
   - [x] Proposta de catálogo de secções em [RELATORIO_SECOES.md](DOCS/RELATORIO_SECOES.md).
   - [x] Primeiras decisões registadas (formato, performance, variação, perfil, ajustes).
-  - [ ] Confirmar limiares e obter perfis do BiG e um extrato de performance de teste.
+  - [x] Limiares aceites e regra do perfil MiFID definida.
+  - [ ] Obter os perfis MiFID oficiais e um extrato de performance de teste.
 - [ ] Ligar o relatório aos resultados e estados do Excel.
 - [ ] Desenvolver a apresentação e a exportação.
 - [ ] Validar coerência, atualização e limitações apresentadas.
