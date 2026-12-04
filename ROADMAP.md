@@ -84,3 +84,16 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
 - [ ] Avaliar oportunidades de automatização.
 - [ ] Decidir que módulos beneficiam de Python.
 - [ ] Avaliar uma interface de utilização.
+
+## Fases da aplicação (decisão de 2026-12-04)
+
+| Fase | Âmbito | Estado |
+|---|---|---|
+| v1 | Diagnóstico e relatório de reunião a partir da carteira | Em curso |
+| v1.5 | Simulação: o colega altera posições à mão e compara antes e depois (pesos, concentração, moeda, stress) | Planeada |
+| v2 | Proposta de realocação: alocação-alvo por perfil MiFID e seleção de produtos | Futura |
+
+- A v1 é desenhada para aceitar uma carteira simulada sem refazer o motor.
+- A v1.5 não constitui recomendação: é o colega a testar uma hipótese.
+- A v2 depende de validação do compliance, das alocações-alvo por perfil
+  e da lista de produtos da casa.

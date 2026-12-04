@@ -2,6 +2,13 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-04 — Fases da aplicação
+
+### Decidido
+
+- v1: diagnóstico e relatório. v1.5: simulação antes e depois.
+  v2: proposta de realocação, dependente do compliance e dos dados da casa.
+
 ## 2026-12-04 — Protótipo do relatório em PowerPoint
 
 ### Adicionado
