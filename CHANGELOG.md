@@ -11,10 +11,17 @@ Histórico resumido das alterações ao projeto.
   condicionais e opcionais, campos, fontes no Excel e lacunas.
   Baseada em duas apresentações de reunião, sem dados de clientes.
 
+### Decidido
+
+- Formato principal em PowerPoint; extrato de performance em PDF;
+  variação face ao custo médio nas posições; frase de perfil com base
+  nos perfis do BiG; ajustes sugeridos pela ferramenta e editáveis.
+
 ### Em acompanhamento
 
-- Rever o catálogo com a equipa: formato, limiares, performance,
-  base da variação, frase de perfil e secção de ajustes.
+- Confirmar os limiares das secções condicionais.
+- Obter a definição oficial dos perfis do BiG.
+- Obter um extrato de performance em PDF sem dados de clientes.
 
 ## 2026-12-03 — Ranking sem ISIN implementado e validado
 
