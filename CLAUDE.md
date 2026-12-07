@@ -62,9 +62,22 @@
 
 ## Prioridade atual e documentação de referência
 
-- A prioridade é consolidar e validar o Excel existente.
-- O relatório executivo será desenvolvido numa fase seguinte.
-- Python é uma possibilidade futura, não a primeira entrega atual.
+- O Excel v11.3 (RevRankingISIN) é a referência validada dos cálculos.
+- O relatório de reunião já é gerado automaticamente:
+  Excel gravado → JSON do contrato de dados → PowerPoint (RELATORIO/).
+- A prioridade seguinte é o motor de cálculo em Python, por fases,
+  com resultados comparados com os do Excel através do contrato de dados.
+- A aplicação segue as fases do ROADMAP: v1 diagnóstico e relatório,
+  v1.5 simulação, v2 proposta de realocação.
+- A aplicação e o código são neutros, sem marca de nenhuma instituição.
+  Os pacotes de marca ficam fora do repositório.
+- A aplicação funciona sem internet, não guarda dados de clientes e
+  mantém a configuração separada do código. O local onde vai correr
+  (PC de cada utilizador ou servidor interno) depende de aprovação da IT.
+- Nunca usar nomes de clientes em ficheiros, títulos ou mensagens:
+  usar o código de cliente; sem código, usar CÓDIGO_CLIENTE e pedi-lo.
+- Consulta DOCS/CONTRATO_DADOS.md e DOCS/RELATORIO_SECOES.md antes de
+  alterar o relatório.
 - Consulta DOCS/PRODUTO.md para compreender o âmbito.
 - Consulta DOCS/DICIONARIO_DADOS.md antes de alterar a estrutura
   ou o preenchimento dos dados.
@@ -77,18 +90,18 @@
 - Um plano escrito ou uma conta de referência conferida
   não equivale a um teste executado no Excel.
 
-## Estado verificado em 2026-12-03
+## Estado verificado em 2026-12-07
 
-- Consulta DOCS/RESULTADOS_VALIDACAO.md e DOCS/REVISAO_LIQUIDEZ.md.
-- A referência limpa com as revisões de liquidez, de apresentação e do
-  ranking sem ISIN é
+- Consulta DOCS/RESULTADOS_VALIDACAO.md, DOCS/REVISAO_LIQUIDEZ.md
+  e DOCS/REVISAO_RANKING_ISIN.md.
+- A referência limpa é
   MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx.
-- TC12A, TC12B e a repetição do TC01 passaram em 2026-12-03; TC13 em 2026-12-07. Consulta DOCS/REVISAO_RANKING_ISIN.md
-  e TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json.
-- As entradas e os resultados registados estão em
-  TESTES/EVIDENCIA_NUCLEO_2026-11-30.json.
-- TC01–TC11 passaram nos cenários e versões identificados.
-- TM01–TM04 e as repetições de TC01, TC05 e TC06 estão registados em
+- TC01–TC11 passaram nos cenários e versões identificados
+  (TESTES/EVIDENCIA_NUCLEO_2026-11-30.json).
+- TM01–TM04 e as repetições de TC01, TC05 e TC06 estão em
   TESTES/EVIDENCIA_CARTEIRA_MISTA_2026-11-30.json.
-- A próxima fase é definir os campos e as regras do relatório executivo,
-  com referência às células, unidades e estados do Excel.
+- TC12A, TC12B e a repetição do TC01 passaram em 2026-12-03; TC13 em
+  2026-12-07 (TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
+- O extrator e o gerador têm testes automáticos em RELATORIO/tests,
+  com ficheiros fictícios em TESTES/FIXTURES.
+- Próximo passo: motor em Python, fase 1 (resumo, composição e concentração).
