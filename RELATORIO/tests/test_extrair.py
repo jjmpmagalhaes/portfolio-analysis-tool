@@ -74,7 +74,7 @@ def test_demo_derivados(demo):
 
 
 def test_meta_e_entradas_externas(demo):
-    assert demo["meta"]["contrato_versao"] == "1.0"
+    assert demo["meta"]["contrato_versao"] == "1.1"
     assert demo["meta"]["data_referencia"]["valor"] == "2026-11-30"
     assert len(demo["meta"]["ficheiro_sha256"]) == 64
     assert demo["externos"]["perfil_mifid"] is None

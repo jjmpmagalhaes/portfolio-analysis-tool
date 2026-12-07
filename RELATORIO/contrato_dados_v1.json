@@ -1,5 +1,5 @@
 {
-  "versao": "1.0",
+  "versao": "1.1",
   "modelo_compativel": "Excel v11.3, revisão RevRankingISIN",
   "regras_de_estado": {
     "ok": "Valor numérico, texto ou data presente.",
@@ -405,7 +405,9 @@
         "ter": "J",
         "data_composicao": "K",
         "fonte": "L",
-        "estado_look_through": "M"
+        "estado_look_through": "M",
+        "ytm_media": "O",
+        "duration": "P"
       },
       "descricao": "Dados dos fundos e ETF da carteira."
     }
@@ -460,6 +462,14 @@
     {
       "chave": "externos.temas_reuniao",
       "descricao": "Temas sugeridos pela ferramenta e editados pelo gestor."
+    },
+    {
+      "chave": "externos.produtos",
+      "descricao": "Produtos agrupados (ex.: Fund Mix): nome, montante investido e ISIN que o compõem. Ativa a secção C5."
+    },
+    {
+      "chave": "externos.proximos_passos",
+      "descricao": "Próximos passos da reunião; se vazio, usa o texto-padrão."
     }
   ],
   "limiares": {

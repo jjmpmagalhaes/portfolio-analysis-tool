@@ -2,6 +2,23 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-07 — Gerador do PowerPoint
+
+### Adicionado
+
+- [RELATORIO/gerar_pptx.py](RELATORIO/gerar_pptx.py): JSON do contrato → PowerPoint,
+  com secções fixas e condicionais, mensagens geradas a partir dos dados,
+  estados («≥», «n.d.», «Por confirmar») e nome de ficheiro com o código de cliente.
+- Modelos de diapositivo C2 (obrigações via fundos) e C5 (produto agrupado).
+- Pacote de marca neutro em `RELATORIO/marcas/neutra`; pacotes de instituições
+  ficam fora do repositório.
+- Carteira fictícia defensiva e exemplos de dados externos.
+- 4 testes do gerador (11 no total).
+
+### Alterado
+
+- Contrato de dados v1.1: YTM média e duration dos fundos, produtos e próximos passos.
+
 ## 2026-12-07 — Extrator de dados
 
 ### Adicionado

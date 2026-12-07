@@ -1,6 +1,6 @@
 # Contrato de dados do relatório
 
-Versão 1.0, de 2026-12-07. Compatível com o Excel v11.3, revisão RevRankingISIN.
+Versão 1.1, de 2026-12-07 (1.1 acrescenta YTM média e duration dos fundos, produtos e próximos passos). Compatível com o Excel v11.3, revisão RevRankingISIN.
 
 ## 1. Para que serve
 
@@ -74,6 +74,8 @@ Não vêm do Excel. Ficam vazias até serem fornecidas:
 - Performance do extrato em PDF (método MWR).
 - Enquadramento de mercado da equipa.
 - Temas para a reunião, sugeridos e editados pelo gestor.
+- Produtos agrupados (nome, montante investido e ISIN), que ativam a secção C5.
+- Próximos passos, se diferentes do texto-padrão.
 
 ## 6. Regras
 

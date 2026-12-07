@@ -16,10 +16,10 @@
       "valor": "11.3",
       "estado": "ok"
     },
-    "contrato_versao": "1.0",
+    "contrato_versao": "1.1",
     "ficheiro": "DEMO_mista_RevRankingISIN_libreoffice.xlsx",
     "ficheiro_sha256": "99e6175c2d65162b5e2bbfc77ed6d444fb9925a0df0b36223a17879598130cfa",
-    "extraido_em": "2026-12-07T16:21:22+00:00"
+    "extraido_em": "2026-12-07T16:33:09+00:00"
   },
   "resumo": {
     "valor_total": {
@@ -697,7 +697,9 @@
       "ter": null,
       "data_composicao": null,
       "fonte": null,
-      "estado_look_through": "GERAL"
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
     },
     {
       "isin": "IE00B3XXRP09",
@@ -712,7 +714,9 @@
       "ter": null,
       "data_composicao": null,
       "fonte": null,
-      "estado_look_through": "GERAL"
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
     },
     {
       "isin": "LU0119099819",
@@ -727,7 +731,9 @@
       "ter": 0.011,
       "data_composicao": null,
       "fonte": null,
-      "estado_look_through": "GERAL"
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
     },
     {
       "isin": "LU0093503737",
@@ -742,7 +748,9 @@
       "ter": 0.0202,
       "data_composicao": null,
       "fonte": null,
-      "estado_look_through": "GERAL"
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
     },
     {
       "isin": "LU0096368971",
@@ -757,7 +765,9 @@
       "ter": 0.017,
       "data_composicao": null,
       "fonte": null,
-      "estado_look_through": "GERAL"
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
     }
   ],
   "derivados": {
@@ -788,6 +798,8 @@
     "perfil_mifid": null,
     "performance": null,
     "enquadramento_mercado": null,
-    "temas_reuniao": null
+    "temas_reuniao": null,
+    "produtos": null,
+    "proximos_passos": null
   }
 }

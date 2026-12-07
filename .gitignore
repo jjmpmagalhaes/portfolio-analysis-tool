@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Pacotes de marca de instituições: guardar fora do repositório
+marcas_privadas/

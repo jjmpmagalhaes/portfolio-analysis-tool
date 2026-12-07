@@ -9,6 +9,9 @@ Todos os ficheiros usam carteiras fictícias.
 | DEMO_mista_RevRankingISIN_libreoffice.xlsx | Recalculado no LibreOffice em 2026-12-04 | Carteira mista: ETF, fundos, obrigações diretas e liquidez |
 | DEMO_mista_entradas.json | — | Entradas da carteira mista |
 | DEMO_mista_contrato.json | Extrator | Exemplo de saída do contrato de dados |
+| DEMO_defensiva_RevRankingISIN_libreoffice.xlsx | Recalculado no LibreOffice em 2026-12-07 | Carteira defensiva: fundos de obrigações, misto, ações e liquidez |
+| DEMO_defensiva_entradas.json | — | Entradas da carteira defensiva |
+| DEMO_defensiva_contrato.json | Extrator | Saída do contrato da carteira defensiva |
 
-A DEMO mista não foi executada no Excel. Serve para testar o extrator,
+As carteiras DEMO não foram executadas no Excel. Serve para testar o extrator,
 não como validação do modelo.

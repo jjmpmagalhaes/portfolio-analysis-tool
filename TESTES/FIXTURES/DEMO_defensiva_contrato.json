@@ -1,0 +1,740 @@
+{
+  "meta": {
+    "referencia": {
+      "valor": "CÓDIGO_CLIENTE · DEMO carteira defensiva fictícia",
+      "estado": "ok"
+    },
+    "data_referencia": {
+      "valor": "2026-11-30",
+      "estado": "ok"
+    },
+    "moeda_base": {
+      "valor": "EUR",
+      "estado": "ok"
+    },
+    "versao_modelo": {
+      "valor": "11.3",
+      "estado": "ok"
+    },
+    "contrato_versao": "1.1",
+    "ficheiro": "DEMO_defensiva_RevRankingISIN_libreoffice.xlsx",
+    "ficheiro_sha256": "a6694ca7eac89aeecee3f799b8ccac2fbd5857bb4dc484b9147ef415fe605102",
+    "extraido_em": "2026-12-07T16:33:14+00:00"
+  },
+  "resumo": {
+    "valor_total": {
+      "valor": 200000,
+      "estado": "ok"
+    },
+    "numero_posicoes": {
+      "valor": 7,
+      "estado": "ok"
+    },
+    "pl_estimado": {
+      "valor": 3825.00062553545,
+      "estado": "ok"
+    },
+    "liquidez": {
+      "valor": 35000,
+      "estado": "ok"
+    },
+    "liquidez_peso": {
+      "valor": 0.175,
+      "estado": "ok"
+    },
+    "ativos_por_validar": {
+      "valor": 0,
+      "estado": "ok"
+    },
+    "soma_pesos": {
+      "valor": 1,
+      "estado": "ok"
+    }
+  },
+  "concentracao": {
+    "maior_posicao": {
+      "valor": {
+        "valor": 45000,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.225,
+        "estado": "ok"
+      },
+      "nome": {
+        "valor": "Amundi Funds Euro Corporate Bond",
+        "estado": "ok"
+      }
+    },
+    "top3": {
+      "valor": {
+        "valor": 110000,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.55,
+        "estado": "ok"
+      }
+    },
+    "top5": {
+      "valor": {
+        "valor": 150000,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.75,
+        "estado": "ok"
+      }
+    },
+    "maior_emitente": {
+      "valor": {
+        "valor": null,
+        "estado": "indisponivel"
+      },
+      "peso": {
+        "valor": null,
+        "estado": "indisponivel"
+      },
+      "nome": {
+        "valor": null,
+        "estado": "indisponivel"
+      }
+    },
+    "principal_gestora": {
+      "valor": {
+        "valor": 60000,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.3,
+        "estado": "ok"
+      },
+      "nome": {
+        "valor": "BlackRock",
+        "estado": "ok"
+      }
+    },
+    "ranking_suspenso": {
+      "valor": false,
+      "estado": "ok"
+    },
+    "valor_sem_isin": {
+      "valor": 0,
+      "estado": "ok"
+    },
+    "ranking_minimo": {
+      "valor": false,
+      "estado": "ok"
+    }
+  },
+  "risco": {
+    "metricas_suspensas": {
+      "valor": false,
+      "estado": "ok"
+    }
+  },
+  "stress": {
+    "total": {
+      "valor": -26377,
+      "estado": "ok"
+    },
+    "total_peso": {
+      "valor": -0.131885,
+      "estado": "ok"
+    },
+    "ano_cenario": {
+      "valor": 2022,
+      "estado": "ok"
+    },
+    "grupos": [
+      {
+        "rotulo": "Ações",
+        "estado": "ok",
+        "valor": 20000,
+        "choque": -0.1278,
+        "impacto": -2556
+      },
+      {
+        "rotulo": "Obrigações",
+        "estado": "ok",
+        "valor": 90000,
+        "choque": -0.1717,
+        "impacto": -15453
+      },
+      {
+        "rotulo": "ETF de ações",
+        "estado": "ok",
+        "valor": 0,
+        "choque": -0.1278,
+        "impacto": 0
+      },
+      {
+        "rotulo": "ETF de obrigações",
+        "estado": "ok",
+        "valor": 40000,
+        "choque": -0.1717,
+        "impacto": -6868
+      },
+      {
+        "rotulo": "Fundos s/ classe",
+        "estado": "ok",
+        "valor": 0,
+        "choque": -0.1,
+        "impacto": 0
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "valor": 35000,
+        "choque": 0,
+        "impacto": 0
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "valor": 0,
+        "choque": -0.1,
+        "impacto": 0
+      },
+      {
+        "rotulo": "Misto",
+        "estado": "ok",
+        "valor": 15000,
+        "choque": -0.1,
+        "impacto": -1500
+      }
+    ]
+  },
+  "pendencias": {
+    "resumo": {
+      "valor": "0 críticas   ·   0 revisões recomendadas   ·   6 com informação complementar",
+      "estado": "ok"
+    },
+    "lista": [
+      {
+        "instrumento": "Amundi Funds Euro Corporate Bond",
+        "isin": "LU0119099819",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 45000
+      },
+      {
+        "instrumento": "Vanguard EUR Eurozone Government Bond ETF",
+        "isin": "IE00BH04GL39",
+        "campo": "TER em falta. Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 40000
+      },
+      {
+        "instrumento": "BGF Global Bond Flexible (EUR hedged)",
+        "isin": "LU1005243685",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 25000
+      },
+      {
+        "instrumento": "BlackRock Euro High Yield Bond",
+        "isin": "LU1270846881",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 20000
+      },
+      {
+        "instrumento": "CT (Lux) Pan European Equities",
+        "isin": "LU0096368971",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 20000
+      },
+      {
+        "instrumento": "BGF ESG Multi-Asset E2",
+        "isin": "LU0093503737",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 15000
+      }
+    ]
+  },
+  "reconciliacao": {
+    "titulos": {
+      "diferenca": {
+        "valor": 0,
+        "estado": "ok"
+      },
+      "estado": {
+        "valor": "Reconciliado · Subtotal explícito",
+        "estado": "ok"
+      }
+    },
+    "liquidez": {
+      "diferenca": {
+        "valor": 0,
+        "estado": "ok"
+      },
+      "estado": {
+        "valor": "Reconciliado · Saldo explícito",
+        "estado": "ok"
+      }
+    },
+    "carteira": {
+      "diferenca": {
+        "valor": 0,
+        "estado": "ok"
+      },
+      "estado": {
+        "valor": "Reconciliado · Total explícito",
+        "estado": "ok"
+      }
+    }
+  },
+  "composicao": {
+    "por_instrumento": [
+      {
+        "rotulo": "Ações diretas",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Obrigações diretas",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Fundos",
+        "estado": "ok",
+        "peso": 0.625
+      },
+      {
+        "rotulo": "ETF",
+        "estado": "ok",
+        "peso": 0.2
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "peso": 0.175
+      },
+      {
+        "rotulo": "Produtos estruturados",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Por classificar",
+        "estado": "ok",
+        "peso": 0
+      }
+    ],
+    "por_classe": [
+      {
+        "rotulo": "Ações",
+        "estado": "ok",
+        "peso": 0.1
+      },
+      {
+        "rotulo": "Obrigações",
+        "estado": "ok",
+        "peso": 0.65
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "peso": 0.175
+      },
+      {
+        "rotulo": "Alternativos",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Imobiliário",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Misto",
+        "estado": "ok",
+        "peso": 0.075
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Não classificado",
+        "estado": "ok",
+        "peso": 0
+      }
+    ],
+    "por_setor": [
+      {
+        "rotulo": "Financeiro",
+        "estado": "ok",
+        "valor": 65000,
+        "peso": 0.325
+      },
+      {
+        "rotulo": "Governo",
+        "estado": "ok",
+        "valor": 40000,
+        "peso": 0.2
+      },
+      {
+        "rotulo": "Diversificado",
+        "estado": "ok",
+        "valor": 60000,
+        "peso": 0.3
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "valor": 35000,
+        "peso": 0.175
+      }
+    ],
+    "por_regiao": [
+      {
+        "rotulo": "EUA",
+        "estado": "ok",
+        "valor": 0,
+        "peso": 0
+      },
+      {
+        "rotulo": "Europa",
+        "estado": "ok",
+        "valor": 125000,
+        "peso": 0.625
+      },
+      {
+        "rotulo": "Reino Unido",
+        "estado": "ok",
+        "valor": 0,
+        "peso": 0
+      },
+      {
+        "rotulo": "Emergentes",
+        "estado": "ok",
+        "valor": 0,
+        "peso": 0
+      },
+      {
+        "rotulo": "Global",
+        "estado": "ok",
+        "valor": 40000,
+        "peso": 0.2
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "valor": 35000,
+        "peso": 0.175
+      },
+      {
+        "rotulo": "Por classificar",
+        "estado": "ok",
+        "valor": 0,
+        "peso": 0
+      }
+    ],
+    "por_moeda_cotacao": [
+      {
+        "rotulo": "EUR",
+        "estado": "ok",
+        "valor": 200000,
+        "peso": 1
+      }
+    ]
+  },
+  "posicoes": [
+    {
+      "nome": "Amundi Funds Euro Corporate Bond",
+      "isin": "LU0119099819",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo obrigacionista",
+      "classe": "Obrigações",
+      "setor": "Financeiro",
+      "regiao": "Europa",
+      "pais": "Global",
+      "emitente": "Amundi",
+      "moeda": "EUR",
+      "quantidade_nominal": 290,
+      "custo_medio": 150,
+      "valor": 45000,
+      "variacao_eur": 1500.01014999763,
+      "variacao_pct": 0.034483,
+      "peso": 0.225,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "Vanguard EUR Eurozone Government Bond ETF",
+      "isin": "IE00BH04GL39",
+      "instrumento": "ETF",
+      "subtipo": "ETF obrigacionista",
+      "classe": "Obrigações",
+      "setor": "Governo",
+      "regiao": "Europa",
+      "pais": "Zona Euro",
+      "emitente": "Vanguard",
+      "moeda": "EUR",
+      "quantidade_nominal": 1850,
+      "custo_medio": 22,
+      "valor": 40000,
+      "variacao_eur": -699.999287750012,
+      "variacao_pct": -0.017199,
+      "peso": 0.2,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "Depósitos à ordem (fictício)",
+      "isin": null,
+      "instrumento": "Liquidez",
+      "subtipo": null,
+      "classe": "Liquidez",
+      "setor": "Liquidez",
+      "regiao": "Não aplicável",
+      "pais": null,
+      "emitente": null,
+      "moeda": "EUR",
+      "quantidade_nominal": 35000,
+      "custo_medio": null,
+      "valor": 35000,
+      "variacao_eur": null,
+      "variacao_pct": null,
+      "peso": 0.175,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "BGF Global Bond Flexible (EUR hedged)",
+      "isin": "LU1005243685",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo obrigacionista",
+      "classe": "Obrigações",
+      "setor": "Diversificado",
+      "regiao": "Global",
+      "pais": "Global",
+      "emitente": "BlackRock",
+      "moeda": "EUR",
+      "quantidade_nominal": 2300,
+      "custo_medio": 11,
+      "valor": 25000,
+      "variacao_eur": -300.007488802217,
+      "variacao_pct": -0.011858,
+      "peso": 0.125,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "BlackRock Euro High Yield Bond",
+      "isin": "LU1270846881",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo obrigacionista",
+      "classe": "Obrigações",
+      "setor": "Financeiro",
+      "regiao": "Europa",
+      "pais": "Global",
+      "emitente": "BlackRock",
+      "moeda": "EUR",
+      "quantidade_nominal": 1500,
+      "custo_medio": 12.6,
+      "valor": 20000,
+      "variacao_eur": 1099.99896049994,
+      "variacao_pct": 0.058201,
+      "peso": 0.1,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "CT (Lux) Pan European Equities",
+      "isin": "LU0096368971",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo acionista",
+      "classe": "Ações",
+      "setor": "Diversificado",
+      "regiao": "Europa",
+      "pais": "Global",
+      "emitente": "Columbia Threadneedle",
+      "moeda": "EUR",
+      "quantidade_nominal": 1050,
+      "custo_medio": 17.5,
+      "valor": 20000,
+      "variacao_eur": 1624.99368359158,
+      "variacao_pct": 0.088435,
+      "peso": 0.1,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "BGF ESG Multi-Asset E2",
+      "isin": "LU0093503737",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo misto",
+      "classe": "Misto",
+      "setor": "Diversificado",
+      "regiao": "Global",
+      "pais": "Global",
+      "emitente": "BlackRock",
+      "moeda": "EUR",
+      "quantidade_nominal": 360,
+      "custo_medio": 40,
+      "valor": 15000,
+      "variacao_eur": 600.004607998525,
+      "variacao_pct": 0.041667,
+      "peso": 0.075,
+      "estado": "VALIDADO",
+      "nota": null
+    }
+  ],
+  "obrigacoes": [],
+  "fundos": [
+    {
+      "isin": "IE00BH04GL39",
+      "categoria": "Obrigações soberanas Zona Euro",
+      "gestora": "Vanguard",
+      "gestao": "Passiva",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Distribuição",
+      "ter": null,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
+    },
+    {
+      "isin": "LU0119099819",
+      "categoria": "Obrigações corporate EUR",
+      "gestora": "Amundi",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não aplicável",
+      "distribuicao": "Acumulação",
+      "ter": 0.011,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
+    },
+    {
+      "isin": "LU0093503737",
+      "categoria": "Multi-Asset ESG moderado EUR",
+      "gestora": "BlackRock",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Acumulação",
+      "ter": 0.0202,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
+    },
+    {
+      "isin": "LU1270846881",
+      "categoria": "Obrigações high yield europeias",
+      "gestora": "BlackRock",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Acumulação",
+      "ter": 0.0173,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
+    },
+    {
+      "isin": "LU1005243685",
+      "categoria": "Obrigações flexíveis globais",
+      "gestora": "BlackRock",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "USD",
+      "cobertura_cambial": "Coberta para EUR",
+      "distribuicao": "Acumulação",
+      "ter": 0.017,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
+    },
+    {
+      "isin": "LU0096368971",
+      "categoria": "Ações pan-europeias",
+      "gestora": "Columbia Threadneedle",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Acumulação",
+      "ter": 0.017,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL",
+      "ytm_media": null,
+      "duration": null
+    }
+  ],
+  "derivados": {
+    "exposicao_cambial_nao_coberta": {},
+    "prazo_residual_anos": [],
+    "custo_estimado": 161174.99937446456,
+    "obrig_monetario_via_fundos": 0.65,
+    "seccoes_sugeridas": {
+      "C1": false,
+      "C2": true,
+      "C3": false,
+      "C4": true,
+      "C5": false
+    }
+  },
+  "externos": {
+    "perfil_mifid": null,
+    "performance": null,
+    "enquadramento_mercado": null,
+    "temas_reuniao": null,
+    "produtos": null,
+    "proximos_passos": null
+  }
+}

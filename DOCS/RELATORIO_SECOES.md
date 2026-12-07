@@ -132,11 +132,10 @@ Inclui sumário executivo, um só índice, notas metodológicas e notas do
 orador com as pendências internas. O ficheiro e as imagens da marca não
 estão no repositório.
 
-Modelos de diapositivo por criar:
-
-- C2 (obrigações e liquidez via fundos): não foi sugerida pela carteira
-  fictícia, mas é necessária para carteiras defensivas.
-- C5 (produto agrupado).
+Em 2026-12-07 o protótipo passou a ser gerado automaticamente pelo
+[gerador](../RELATORIO/gerar_pptx.py), incluindo os modelos C2 (obrigações
+e liquidez via fundos) e C5 (produto agrupado), testados com uma carteira
+fictícia defensiva. A secção C5 depende de dados externos (`produtos`).
 
 ## 9. Lacunas no Excel identificadas
 

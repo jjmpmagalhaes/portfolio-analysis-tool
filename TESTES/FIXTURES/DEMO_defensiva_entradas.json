@@ -1,0 +1,14 @@
+{
+ "sheet1": {"D5": "CÓDIGO_CLIENTE · DEMO carteira defensiva fictícia", "J5": "2026-11-30", "D7": "2026-11-30", "D8": "Saldos fornecidos", "J8": 200000, "D9": 35000},
+ "sheet4": {"F22": -0.10, "F24": -0.10, "F27": -0.10},
+ "sheet7": {"A7": "Depósitos à ordem (fictício)", "B7": "EUR", "C7": 35000, "E7": "2026-11-30", "F7": "Extrato fictício DEMO defensiva", "I7": 35000},
+ "sheet6": {"R6": 165000},
+ "titulos": [
+  ["Amundi Funds Euro Corporate Bond", "LU0119099819", "EUR", 290, 150.0, 45000, 0.034483, "LU0119099819"],
+  ["Vanguard EUR Eurozone Government Bond ETF", "IE00BH04GL39", "EUR", 1850, 22.0, 40000, -0.017199, "VGEA"],
+  ["BGF Global Bond Flexible (EUR hedged)", "LU1005243685", "EUR", 2300, 11.0, 25000, -0.011858, "LU1005243685"],
+  ["BlackRock Euro High Yield Bond", "LU1270846881", "EUR", 1500, 12.6, 20000, 0.058201, "LU1270846881"],
+  ["CT (Lux) Pan European Equities", "LU0096368971", "EUR", 1050, 17.5, 20000, 0.088435, "LU0096368971"],
+  ["BGF ESG Multi-Asset E2", "LU0093503737", "EUR", 360, 40.0, 15000, 0.041667, "LU0093503737"]
+ ]
+}

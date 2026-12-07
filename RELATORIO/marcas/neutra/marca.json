@@ -1,0 +1,28 @@
+{
+  "nome": "Neutra",
+  "autor": "Análise de carteira",
+  "fonte": "Calibri",
+  "cores": {
+    "primaria": "1F3A4D",
+    "destaque": "C8702A",
+    "texto": "333333",
+    "cinza": "7F7F7F",
+    "claro": "F2F2F2",
+    "linha": "D9D9D9",
+    "tint": "DCE4EA",
+    "aux1": "6F8FA3",
+    "aux2": "AFC2CE",
+    "positivo": "2E7D32",
+    "negativo": "C62828"
+  },
+  "imagens": {},
+  "canto_marca": false,
+  "textos": {
+    "disclaimer": [
+      "[Inserir o aviso legal da instituição.]",
+      "Documento preparado exclusivamente para fins informativos. Não constitui recomendação de investimento nem proposta de compra ou venda de instrumentos financeiros. Rentabilidades passadas não garantem rentabilidades futuras."
+    ],
+    "assinatura": "",
+    "autor_mercado": "Visão de mercado da equipa"
+  }
+}

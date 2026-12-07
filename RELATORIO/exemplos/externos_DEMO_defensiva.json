@@ -1,0 +1,49 @@
+{
+ "enquadramento_mercado": {
+  "titulo": "[Exemplo] Correções recentes criam pontos de entrada; as obrigações oferecem yields atrativas",
+  "data": "exemplo",
+  "pontos": [
+   [
+    "Crescimento resiliente",
+    "Economias e resultados empresariais acima do esperado ao longo do ano."
+   ],
+   [
+    "Mais volatilidade",
+    "Riscos geopolíticos e receios de inflação aumentam a oscilação dos mercados."
+   ],
+   [
+    "Tecnologia em debate",
+    "Dúvidas sobre o retorno dos investimentos elevados em inteligência artificial."
+   ],
+   [
+    "Taxas de juro mais altas",
+    "A subida das taxas permite fixar yields mais elevadas."
+   ]
+  ],
+  "destaques": [
+   [
+    "↑  Obrigações",
+    "Momento interessante para fixar yields, sem aumento material do risco de crédito."
+   ],
+   [
+    "↑  Ações",
+    "Correções abrem espaço a entradas faseadas com avaliações mais atrativas."
+   ]
+  ],
+  "conclusao": "Texto de exemplo: substituir pela visão de mercado atual da equipa."
+ },
+ "perfil_mifid": "[exemplo] Moderado",
+ "produtos": [
+  {
+   "nome": "Carteira Rendimento (exemplo)",
+   "titulo": "Produto Agrupado",
+   "investido": 108000,
+   "fonte_investido": "listagem de operações (fictícia)",
+   "isins": [
+    "LU0119099819",
+    "IE00BH04GL39",
+    "LU1005243685"
+   ]
+  }
+ ]
+}

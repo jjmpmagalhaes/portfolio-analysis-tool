@@ -1,0 +1,81 @@
+"""Testes do gerador: JSON do contrato -> PowerPoint. Só carteiras fictícias e marca neutra."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+from pptx import Presentation
+
+from RELATORIO.extrair import extrair
+from RELATORIO.gerar_pptx import gerar, nome_ficheiro
+
+RAIZ = Path(__file__).resolve().parents[2]
+FIX = RAIZ / "TESTES" / "FIXTURES"
+EXE = RAIZ / "RELATORIO" / "exemplos"
+
+
+def carregar(nome):
+    return json.loads((FIX / nome).read_text(encoding="utf-8"))
+
+
+def textos(caminho):
+    prs = Presentation(str(caminho))
+    out = []
+    for sl in prs.slides:
+        t = []
+        for sh in sl.shapes:
+            if sh.has_text_frame:
+                t.append(sh.text_frame.text)
+            if sh.has_table:
+                t += [c.text for row in sh.table.rows for c in row.cells]
+        out.append("\n".join(t))
+    return prs, out
+
+
+def titulos(slides_txt):
+    return [s.split("\n")[0] for s in slides_txt]
+
+
+def test_nome_do_ficheiro_segue_a_regra():
+    import datetime as dt
+    assert nome_ficheiro("JP705123", dt.date(2026, 12, 4)) == "JP705123_AnaliseCarteira_04122026.pptx"
+    assert nome_ficheiro(None, dt.date(2026, 12, 4)) == "CÓDIGO_CLIENTE_AnaliseCarteira_04122026.pptx"
+
+
+def test_mista_secoes_sugeridas(tmp_path):
+    ext = json.loads((EXE / "externos_DEMO_mista.json").read_text(encoding="utf-8"))
+    f = gerar(carregar("DEMO_mista_contrato.json"), externos=ext, codigo="DEMO001", pasta=tmp_path)
+    prs, txt = textos(f)
+    tudo = "\n".join(txt)
+    assert f.name.startswith("DEMO001_AnaliseCarteira_")
+    assert prs.core_properties.title == "DEMO001 · Análise de Carteira"
+    for t in ["Concentração", "Componente Acionista", "Componente Obrigacionista", "Cenário de Stress", "Performance da Carteira"]:
+        assert any(t in x for x in txt), t
+    assert "Obrigações e Liquidez" not in tudo
+    assert "None" not in tudo and not re.search(r"\bnan\b", tudo)
+    assert not re.search(r"≥ \d", tudo)  # sem valores mínimos
+    assert "€145,0 mil" in tudo and "29%" in tudo
+
+
+def test_defensiva_c2_c5_sem_c1_c3(tmp_path):
+    ext = json.loads((EXE / "externos_DEMO_defensiva.json").read_text(encoding="utf-8"))
+    f = gerar(carregar("DEMO_defensiva_contrato.json"), externos=ext, codigo="DEMO002", pasta=tmp_path)
+    _, txt = textos(f)
+    tudo = "\n".join(txt)
+    assert "Obrigações e Liquidez" in tudo and "Produto Agrupado" in tudo
+    assert "Componente Acionista" not in tudo and "Componente Obrigacionista" not in tudo
+    assert "Performance da Carteira" not in "\n".join(titulos(txt))
+    assert "Por confirmar" in tudo  # YTM e duration dos fundos em falta, nunca zero
+    assert "None" not in tudo
+
+
+def test_tc12a_minimos_e_sem_stress(tmp_path):
+    dados = extrair(FIX / "TC12A_RevRankingISIN_excel.xlsx")
+    f = gerar(dados, pasta=tmp_path)
+    _, txt = textos(f)
+    tudo = "\n".join(txt)
+    assert f.name.startswith("CÓDIGO_CLIENTE_")
+    assert "≥ 70%" in tudo
+    assert "Dados por completar" in tudo
+    assert "Cenário de Stress" not in tudo
+    assert "None" not in tudo
