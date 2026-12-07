@@ -2,6 +2,15 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-07 — Contrato de dados do relatório
+
+### Adicionado
+
+- Contrato de dados v1: campos, tipos, estados e origem no Excel, em
+  [CONTRATO_DADOS.md](DOCS/CONTRATO_DADOS.md) e
+  [contrato_dados_v1.json](RELATORIO/contrato_dados_v1.json).
+  Origens lidas com sucesso numa carteira fictícia.
+
 ## 2026-12-07 — Aplicação neutra e pacote de marca
 
 ### Decidido

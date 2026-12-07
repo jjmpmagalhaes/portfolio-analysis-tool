@@ -1,0 +1,465 @@
+{
+  "versao": "1.0",
+  "modelo_compativel": "Excel v11.3, revisão RevRankingISIN",
+  "regras_de_estado": {
+    "ok": "Valor numérico, texto ou data presente.",
+    "minimo": "Valor do ranking quando concentracao.ranking_minimo é verdadeiro; apresentar com «≥».",
+    "indisponivel": "A célula mostra «n.d.» ou o modelo suspendeu o cálculo.",
+    "pendente": "Célula vazia onde se esperava um valor. Nunca converter em zero."
+  },
+  "tipos": {
+    "eur": "Número em EUR",
+    "fracao": "Número entre 0 e 1 (0,29 = 29%)",
+    "inteiro": "Número inteiro",
+    "texto": "Texto",
+    "data": "Data AAAA-MM-DD",
+    "booleano": "Verdadeiro ou falso"
+  },
+  "campos": [
+    {
+      "chave": "meta.referencia",
+      "origem": "Instruções!D5",
+      "tipo": "texto",
+      "descricao": "Referência interna da carteira. Usar sempre o código de cliente, nunca o nome."
+    },
+    {
+      "chave": "meta.data_referencia",
+      "origem": "Instruções!J5",
+      "tipo": "data",
+      "descricao": "Data de referência da carteira."
+    },
+    {
+      "chave": "meta.moeda_base",
+      "origem": "Instruções!D6",
+      "tipo": "texto",
+      "descricao": "Moeda de reporte."
+    },
+    {
+      "chave": "meta.versao_modelo",
+      "origem": "Instruções!J7",
+      "tipo": "texto",
+      "descricao": "Versão interna do modelo Excel."
+    },
+    {
+      "chave": "resumo.valor_total",
+      "origem": "Indicadores!G6",
+      "tipo": "eur",
+      "descricao": "Valor total da carteira."
+    },
+    {
+      "chave": "resumo.numero_posicoes",
+      "origem": "Indicadores!G7",
+      "tipo": "inteiro",
+      "descricao": "Número de posições, incluindo saldos de liquidez."
+    },
+    {
+      "chave": "resumo.pl_estimado",
+      "origem": "Indicadores!G8",
+      "tipo": "eur",
+      "descricao": "Ganho ou perda não realizado estimado face ao custo médio. Não inclui rendimentos, custos nem fiscalidade."
+    },
+    {
+      "chave": "resumo.liquidez",
+      "origem": "Indicadores!G9",
+      "tipo": "eur",
+      "descricao": "Liquidez em EUR."
+    },
+    {
+      "chave": "resumo.liquidez_peso",
+      "origem": "Indicadores!G10",
+      "tipo": "fracao",
+      "descricao": "Liquidez em % da carteira."
+    },
+    {
+      "chave": "resumo.ativos_por_validar",
+      "origem": "Indicadores!G11",
+      "tipo": "inteiro",
+      "descricao": "Número de ativos com pendências."
+    },
+    {
+      "chave": "resumo.soma_pesos",
+      "origem": "Indicadores!G12",
+      "tipo": "fracao",
+      "descricao": "Controlo: soma dos pesos."
+    },
+    {
+      "chave": "concentracao.maior_posicao.valor",
+      "origem": "Indicadores!M7",
+      "tipo": "eur",
+      "descricao": "Maior posição por ISIN.",
+      "minimo_se": "Distribuições técnicas!JS25"
+    },
+    {
+      "chave": "concentracao.maior_posicao.peso",
+      "origem": "Indicadores!O7",
+      "tipo": "fracao",
+      "descricao": "Peso da maior posição por ISIN.",
+      "minimo_se": "Distribuições técnicas!JS25"
+    },
+    {
+      "chave": "concentracao.maior_posicao.nome",
+      "origem": "Indicadores!M11",
+      "tipo": "texto",
+      "descricao": "Nome da maior posição."
+    },
+    {
+      "chave": "concentracao.top3.valor",
+      "origem": "Indicadores!M8",
+      "tipo": "eur",
+      "descricao": "Soma das 3 maiores posições por ISIN.",
+      "minimo_se": "Distribuições técnicas!JS25"
+    },
+    {
+      "chave": "concentracao.top3.peso",
+      "origem": "Indicadores!O8",
+      "tipo": "fracao",
+      "descricao": "Peso das 3 maiores posições.",
+      "minimo_se": "Distribuições técnicas!JS25"
+    },
+    {
+      "chave": "concentracao.top5.valor",
+      "origem": "Indicadores!M9",
+      "tipo": "eur",
+      "descricao": "Soma das 5 maiores posições por ISIN.",
+      "minimo_se": "Distribuições técnicas!JS25"
+    },
+    {
+      "chave": "concentracao.top5.peso",
+      "origem": "Indicadores!O9",
+      "tipo": "fracao",
+      "descricao": "Peso das 5 maiores posições.",
+      "minimo_se": "Distribuições técnicas!JS25"
+    },
+    {
+      "chave": "concentracao.maior_emitente.valor",
+      "origem": "Indicadores!M10",
+      "tipo": "eur",
+      "descricao": "Maior exposição a um emitente direto."
+    },
+    {
+      "chave": "concentracao.maior_emitente.peso",
+      "origem": "Indicadores!O10",
+      "tipo": "fracao",
+      "descricao": "Peso do maior emitente direto."
+    },
+    {
+      "chave": "concentracao.maior_emitente.nome",
+      "origem": "Indicadores!M12",
+      "tipo": "texto",
+      "descricao": "Nome do maior emitente direto."
+    },
+    {
+      "chave": "concentracao.principal_gestora.valor",
+      "origem": "Indicadores!M13",
+      "tipo": "eur",
+      "descricao": "Valor na principal gestora ou promotor."
+    },
+    {
+      "chave": "concentracao.principal_gestora.peso",
+      "origem": "Indicadores!O13",
+      "tipo": "fracao",
+      "descricao": "Peso da principal gestora ou promotor."
+    },
+    {
+      "chave": "concentracao.principal_gestora.nome",
+      "origem": "Indicadores!M14",
+      "tipo": "texto",
+      "descricao": "Nome da principal gestora ou promotor."
+    },
+    {
+      "chave": "concentracao.ranking_suspenso",
+      "origem": "Distribuições técnicas!JS23",
+      "tipo": "booleano",
+      "descricao": "Ranking suspenso (denominador comprometido ou divergência de reconciliação)."
+    },
+    {
+      "chave": "concentracao.valor_sem_isin",
+      "origem": "Distribuições técnicas!JS24",
+      "tipo": "eur",
+      "descricao": "Valor com valorização positiva e sem ISIN, fora do ranking."
+    },
+    {
+      "chave": "concentracao.ranking_minimo",
+      "origem": "Distribuições técnicas!JS25",
+      "tipo": "booleano",
+      "descricao": "Ranking apresentado como mínimo («≥»)."
+    },
+    {
+      "chave": "risco.metricas_suspensas",
+      "origem": "Distribuições técnicas!JS7",
+      "tipo": "booleano",
+      "descricao": "Métricas de risco suspensas por pendências críticas."
+    },
+    {
+      "chave": "stress.total",
+      "origem": "Indicadores!G25",
+      "tipo": "eur",
+      "descricao": "Impacto total estimado do cenário de stress."
+    },
+    {
+      "chave": "stress.total_peso",
+      "origem": "Indicadores!G26",
+      "tipo": "fracao",
+      "descricao": "Impacto total em % da carteira."
+    },
+    {
+      "chave": "stress.ano_cenario",
+      "origem": "Instruções!E90",
+      "tipo": "texto",
+      "descricao": "Ano civil do cenário de referência (mínimo)."
+    },
+    {
+      "chave": "pendencias.resumo",
+      "origem": "Pendências!A3",
+      "tipo": "texto",
+      "descricao": "Resumo das pendências (críticas, revisões, complementares)."
+    },
+    {
+      "chave": "reconciliacao.titulos.diferenca",
+      "origem": "Pendências!E7",
+      "tipo": "eur",
+      "descricao": "Diferença de reconciliação dos títulos."
+    },
+    {
+      "chave": "reconciliacao.titulos.estado",
+      "origem": "Pendências!F7",
+      "tipo": "texto",
+      "descricao": "Estado e origem da referência dos títulos."
+    },
+    {
+      "chave": "reconciliacao.liquidez.diferenca",
+      "origem": "Pendências!E8",
+      "tipo": "eur",
+      "descricao": "Diferença de reconciliação da liquidez."
+    },
+    {
+      "chave": "reconciliacao.liquidez.estado",
+      "origem": "Pendências!F8",
+      "tipo": "texto",
+      "descricao": "Estado e origem da referência da liquidez."
+    },
+    {
+      "chave": "reconciliacao.carteira.diferenca",
+      "origem": "Pendências!E9",
+      "tipo": "eur",
+      "descricao": "Diferença de reconciliação da carteira."
+    },
+    {
+      "chave": "reconciliacao.carteira.estado",
+      "origem": "Pendências!F9",
+      "tipo": "texto",
+      "descricao": "Estado e origem da referência da carteira."
+    }
+  ],
+  "tabelas": [
+    {
+      "chave": "composicao.por_instrumento",
+      "origem": "Relatorio!A11:E18",
+      "colunas": {
+        "rotulo": "A",
+        "peso": "E"
+      },
+      "descricao": "Peso por instrumento financeiro."
+    },
+    {
+      "chave": "composicao.por_classe",
+      "origem": "Relatorio!G11:K18",
+      "colunas": {
+        "rotulo": "G",
+        "peso": "K"
+      },
+      "descricao": "Peso por classe económica, com look-through quando documentado."
+    },
+    {
+      "chave": "composicao.por_setor",
+      "origem": "Indicadores!E31:H37",
+      "colunas": {
+        "rotulo": "E",
+        "valor": "G",
+        "peso": "H"
+      },
+      "descricao": "Valor e peso por setor."
+    },
+    {
+      "chave": "composicao.por_regiao",
+      "origem": "Indicadores!I31:L37",
+      "colunas": {
+        "rotulo": "I",
+        "valor": "K",
+        "peso": "L"
+      },
+      "descricao": "Valor e peso por região de investimento."
+    },
+    {
+      "chave": "composicao.por_moeda_cotacao",
+      "origem": "Indicadores!M31:P37",
+      "colunas": {
+        "rotulo": "M",
+        "valor": "O",
+        "peso": "P"
+      },
+      "descricao": "Valor e peso por moeda de cotação ou de saldo (não é exposição cambial)."
+    },
+    {
+      "chave": "stress.grupos",
+      "origem": "Indicadores!A18:G27",
+      "colunas": {
+        "rotulo": "A",
+        "valor": "D",
+        "choque": "F",
+        "impacto": "G"
+      },
+      "excluir_rotulos": [
+        "Impacto total em euros",
+        "Impacto em % da carteira"
+      ],
+      "descricao": "Valor, choque editável e impacto por grupo de stress."
+    }
+  ],
+  "listas": [
+    {
+      "chave": "posicoes",
+      "folha": "Posições da carteira",
+      "linha_inicial": 8,
+      "parar_quando_vazio": "A",
+      "colunas": {
+        "nome": "A",
+        "isin": "B",
+        "instrumento": "C",
+        "subtipo": "D",
+        "classe": "E",
+        "setor": "F",
+        "regiao": "G",
+        "pais": "H",
+        "emitente": "I",
+        "moeda": "J",
+        "quantidade_nominal": "K",
+        "custo_medio": "L",
+        "valor": "M",
+        "variacao_eur": "N",
+        "variacao_pct": "O",
+        "peso": "P",
+        "estado": "Q",
+        "nota": "R"
+      },
+      "descricao": "Posições tratadas. Variação face ao custo médio, em EUR."
+    },
+    {
+      "chave": "pendencias.lista",
+      "folha": "Pendências",
+      "linha_inicial": 11,
+      "parar_quando_vazio": "A",
+      "colunas": {
+        "instrumento": "A",
+        "isin": "B",
+        "campo": "C",
+        "motivo": "D",
+        "fonte": "E",
+        "consequencia": "F",
+        "prioridade": "G",
+        "valor": "H"
+      },
+      "descricao": "Lista de pendências. Uso interno: não se destina ao cliente."
+    },
+    {
+      "chave": "obrigacoes",
+      "folha": "Base Obrigações",
+      "linha_inicial": 2,
+      "parar_quando_vazio": "A",
+      "filtrar_por_isin_em": "posicoes",
+      "colunas": {
+        "isin": "A",
+        "cupao": "B",
+        "frequencia": "C",
+        "maturidade": "E",
+        "nominal_unitario": "F",
+        "tipo_taxa": "H",
+        "preco_limpo": "O",
+        "ytm": "Q",
+        "duration_modificada": "R",
+        "rating": "S",
+        "fonte": "T",
+        "data_fonte": "U",
+        "estado": "V",
+        "nominal_detido": "X",
+        "origem_nominal": "Y"
+      },
+      "descricao": "Dados das obrigações diretas da carteira. YTM e duration são indicativos enquanto houver pendência."
+    },
+    {
+      "chave": "fundos",
+      "folha": "Base Fundos ETF",
+      "linha_inicial": 2,
+      "parar_quando_vazio": "A",
+      "filtrar_por_isin_em": "posicoes",
+      "colunas": {
+        "isin": "A",
+        "categoria": "B",
+        "gestora": "C",
+        "gestao": "D",
+        "benchmark": "E",
+        "moeda_unidade": "F",
+        "moeda_base": "G",
+        "cobertura_cambial": "H",
+        "distribuicao": "I",
+        "ter": "J",
+        "data_composicao": "K",
+        "fonte": "L",
+        "estado_look_through": "M"
+      },
+      "descricao": "Dados dos fundos e ETF da carteira."
+    }
+  ],
+  "derivados": [
+    {
+      "chave": "derivados.exposicao_cambial_nao_coberta",
+      "descricao": "Por moeda diferente de EUR: soma dos pesos das posições cotadas nessa moeda, mais os fundos e ETF com moeda-base nessa moeda e cobertura «Não coberta». Cobertura parcial: só fundos e ETF documentados.",
+      "fontes": [
+        "posicoes",
+        "fundos"
+      ]
+    },
+    {
+      "chave": "derivados.prazo_residual_anos",
+      "descricao": "Por obrigação direta: (maturidade − data de referência) / 365,25.",
+      "fontes": [
+        "obrigacoes",
+        "meta.data_referencia"
+      ]
+    },
+    {
+      "chave": "derivados.custo_estimado",
+      "descricao": "Valor dos títulos − P/L estimado; base da rentabilidade face ao custo.",
+      "fontes": [
+        "resumo"
+      ]
+    },
+    {
+      "chave": "derivados.seccoes_sugeridas",
+      "descricao": "Secções condicionais sugeridas pelos limiares de DOCS/RELATORIO_SECOES.md: C1 ações ≥ 20%; C2 monetário e obrigações via fundos ≥ 40%; C3 existem obrigações diretas; C4 maior posição ≥ 20% ou Top 3 ≥ 50%; C5 posições agrupadas num produto.",
+      "fontes": [
+        "composicao",
+        "posicoes",
+        "concentracao"
+      ]
+    }
+  ],
+  "entradas_externas": [
+    {
+      "chave": "externos.perfil_mifid",
+      "descricao": "Perfil MiFID do cliente. Só quando fornecido; caso contrário, campo editável no relatório."
+    },
+    {
+      "chave": "externos.performance",
+      "descricao": "Rentabilidades do extrato em PDF (método MWR): no ano, último ano, acumulada, anualizada, por classe e por ativo, com período e fonte."
+    },
+    {
+      "chave": "externos.enquadramento_mercado",
+      "descricao": "Texto da visão de mercado da equipa, com data."
+    },
+    {
+      "chave": "externos.temas_reuniao",
+      "descricao": "Temas sugeridos pela ferramenta e editados pelo gestor."
+    }
+  ]
+}
