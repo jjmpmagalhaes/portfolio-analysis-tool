@@ -41,7 +41,7 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
 - [x] Implementar a regra no Excel (RevRankingISIN).
 - [x] Validar a regra com o TC12A e o TC12B.
 - [x] Repetir o TC01 no Excel em RevRankingISIN.
-- [ ] Criar um caso para uma posição com ISIN sem correspondência na base.
+- [x] Criar um caso para uma posição com ISIN sem correspondência na base (TC13, 20/20).
 - [x] Mapear as células e fórmulas dos indicadores do TC01.
 - [x] Preparar a carteira fictícia de teste.
 - [x] Executar TC01 e registar resultados e evidência.

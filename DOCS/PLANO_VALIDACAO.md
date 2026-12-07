@@ -7,6 +7,7 @@
 - Primeiro âmbito: valor, liquidez, pesos e concentração.
 - Estado TC01–TC11: APROVADO nas execuções e versões registadas.
 - Estado TC12A e TC12B: APROVADO em RevRankingISIN (2026-12-03).
+- Estado TC13: APROVADO em RevRankingISIN (2026-12-07).
 - Aplicação de execução: Microsoft Excel de ambiente de trabalho.
 - Resultados: [RESULTADOS_VALIDACAO.md](RESULTADOS_VALIDACAO.md).
 
@@ -350,7 +351,23 @@ Esperado:
 - Pendência crítica ativa e stress global suspenso.
 
 O TC12A usa as entradas do TC11 e confirma, na nova revisão, os
-resultados esperados do TC11 e o ranking como mínimo. O resultado
+resultados esperados do TC11 e o ranking como mínimo.
+
+### TC13 — ISIN válido sem correspondência na base
+
+Estado: APROVADO em 2026-12-07 na revisão RevRankingISIN, com 20/20 verificações.
+
+Entradas do TC11, com a posição de 8000 EUR a usar o ISIN fictício
+ZZ000TC13005 (formato e dígito de controlo válidos; ZZ não é código de país).
+
+Esperado:
+
+- Total de 100000 EUR e reconciliação a 0 EUR.
+- ISIN preservado e uma pendência crítica de correspondência.
+- Ranking exato, sem «≥»: maior posição 30%, Top 3 70% e Top 5 90%.
+- Stress global indisponível.
+- O ponto de concentração do relatório mostra o Top 5, porque usa a suspensão
+  própria do ranking (JS23) e não a das métricas de risco (JS7). O resultado
 do TC11 de 2026-11-30 mantém-se como registo da versão então testada.
 
 ## 7. Comparação numérica

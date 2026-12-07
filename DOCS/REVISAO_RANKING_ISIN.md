@@ -54,5 +54,5 @@ principal gestora continuam suspensos quando há pendências críticas.
 
 ## Questões em acompanhamento
 
-- Uma posição com ISIN mas sem correspondência na base passa a entrar
-  no ranking como valor exato. Ainda não há caso de teste para isto.
+- Resolvido: uma posição com ISIN mas sem correspondência na base entra
+  no ranking como valor exato. Confirmado pelo TC13 em 2026-12-07.

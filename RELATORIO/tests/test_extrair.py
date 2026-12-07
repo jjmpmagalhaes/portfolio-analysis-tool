@@ -84,3 +84,11 @@ def test_meta_e_entradas_externas(demo):
 def test_tc12a_composicao_indisponivel_nao_vira_zero(tc12a):
     linhas = tc12a["composicao"]["por_classe"]
     assert all(l["estado"] == "indisponivel" and l["peso"] is None for l in linhas)
+
+
+def test_tc13_isin_sem_base_ranking_exato():
+    d = extrair(FIX / "TC13_RevRankingISIN_excel.xlsx")
+    assert d["concentracao"]["top5"]["peso"] == {"valor": pytest.approx(0.90), "estado": "ok"}
+    assert d["concentracao"]["ranking_minimo"]["valor"] is False
+    assert d["stress"]["total"]["estado"] == "indisponivel"
+    assert d["pendencias"]["lista"][0]["isin"] == "ZZ000TC13005"

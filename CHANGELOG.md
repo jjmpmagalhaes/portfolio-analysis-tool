@@ -2,6 +2,13 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-07 — TC13 validado
+
+### Validado
+
+- TC13 no Excel, com 20/20 verificações: ISIN válido sem correspondência
+  na base entra no ranking como valor exato, com pendência crítica.
+
 ## 2026-12-07 — Gerador do PowerPoint
 
 ### Adicionado

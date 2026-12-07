@@ -1,6 +1,6 @@
 {
   "data_execucao": "2026-12-03",
-  "ambito": "TC12A, TC12B e repetição do TC01 — ranking com posição sem ISIN (regra C)",
+  "ambito": "TC12A, TC12B, repetição do TC01 e TC13 — ranking com posição sem ISIN e com ISIN sem correspondência (regra C)",
   "motor": "Microsoft Excel de ambiente de trabalho",
   "recalculo": "Cópias preenchidas abertas, recalculadas e guardadas pelo utilizador no Microsoft Excel. Valores conferidos nos ficheiros guardados.",
   "carteira": "Fictícia",
@@ -725,6 +725,162 @@
       "aprovadas": 34,
       "total": 34,
       "estado": "APROVADO"
+    },
+    {
+      "teste": "TC13",
+      "ficheiro": "Teste_TC13_v11.3_RevRankingISIN.xlsx",
+      "sha256": "0f48602ebcf3bb6e7e66720db11ac68cc230c347683c5325ac9857e9b49354f4",
+      "bytes": 7513411,
+      "aplicacao": "Microsoft Excel",
+      "versao_docProps": "16.0300",
+      "gravado_utc": "2026-12-07T17:13:17Z",
+      "entradas": "Entradas do TC11 em EVIDENCIA_NUCLEO_2026-11-30.json, com a posição sem base a usar o ISIN fictício ZZ000TC13005 (formato e dígito de controlo válidos; código de país inexistente) e o código ZZ_TC13_SEM_BASE.",
+      "verificacoes": [
+        {
+          "indicador": "Valor total",
+          "origem": "Indicadores!G6",
+          "esperado": 100000,
+          "observado": 100000,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Diferença de reconciliação total",
+          "origem": "Pendências!E9",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Diferença de reconciliação dos títulos",
+          "origem": "Pendências!E7",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Maior posição",
+          "origem": "Indicadores!O7",
+          "esperado": 0.3,
+          "observado": 0.3,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Top 3",
+          "origem": "Indicadores!O8",
+          "esperado": 0.7,
+          "observado": 0.7,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Top 5",
+          "origem": "Indicadores!O9",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Chaves no ranking",
+          "origem": "Distribuições técnicas!JS8",
+          "esperado": 5,
+          "observado": 5,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Suspensão do ranking",
+          "origem": "Distribuições técnicas!JS23",
+          "esperado": false,
+          "observado": false,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Valor sem ISIN",
+          "origem": "Distribuições técnicas!JS24",
+          "esperado": 0,
+          "observado": 0,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Ranking como mínimo",
+          "origem": "Distribuições técnicas!JS25",
+          "esperado": false,
+          "observado": false,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Métricas de risco suspensas",
+          "origem": "Distribuições técnicas!JS7",
+          "esperado": true,
+          "observado": true,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Stress global",
+          "origem": "Indicadores!G25",
+          "esperado": "n.d.",
+          "observado": "n.d.",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Nota do ranking sem mínimo",
+          "origem": "Indicadores!J15",
+          "esperado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+          "observado": "Ranking por ISIN, sem liquidez em conta. Pesos sobre a carteira total.",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Pendências críticas",
+          "origem": "Pendências!A3",
+          "esperado": "1 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "observado": "1 críticas   ·   2 revisões recomendadas   ·   0 com informação complementar",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Instrumento com pendência crítica",
+          "origem": "Pendências!A11",
+          "esperado": "Instrumento fictício com ISIN sem correspondência",
+          "observado": "Instrumento fictício com ISIN sem correspondência",
+          "estado": "OK"
+        },
+        {
+          "indicador": "ISIN preservado",
+          "origem": "Pendências!B11",
+          "esperado": "ZZ000TC13005",
+          "observado": "ZZ000TC13005",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Prioridade",
+          "origem": "Pendências!G11",
+          "esperado": "Pendência crítica",
+          "observado": "Pendência crítica",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Relatório · Top 5",
+          "origem": "Relatorio!K23",
+          "esperado": 0.9,
+          "observado": 0.9,
+          "estado": "OK"
+        },
+        {
+          "indicador": "Relatório · ponto de concentração (usa JS23, como documentado)",
+          "origem": "Relatorio!D42",
+          "esperado": "Top 5 por ISIN: 90% da carteira. Rever face aos objetivos e ao horizonte.",
+          "observado": "Top 5 por ISIN: 90% da carteira. Rever face aos objetivos e ao horizonte.",
+          "estado": "OK"
+        },
+        {
+          "indicador": "Entradas iguais às enviadas",
+          "origem": "Importação e Liquidez",
+          "esperado": [],
+          "observado": [],
+          "estado": "OK"
+        }
+      ],
+      "aprovadas": 20,
+      "total": 20,
+      "estado": "APROVADO",
+      "data_execucao": "2026-12-07"
     }
   ]
 }

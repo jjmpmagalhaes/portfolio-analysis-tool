@@ -6,6 +6,7 @@ Todos os ficheiros usam carteiras fictícias.
 |---|---|---|
 | TC01_RevRankingISIN_excel.xlsx | Gravado no Microsoft Excel em 2026-12-03 | Carteira-base do TC01 |
 | TC12A_RevRankingISIN_excel.xlsx | Gravado no Microsoft Excel em 2026-12-03 | TC12A: posição sem ISIN, ranking mínimo |
+| TC13_RevRankingISIN_excel.xlsx | Gravado no Microsoft Excel em 2026-12-07 | TC13: ISIN válido sem correspondência, ranking exato |
 | DEMO_mista_RevRankingISIN_libreoffice.xlsx | Recalculado no LibreOffice em 2026-12-04 | Carteira mista: ETF, fundos, obrigações diretas e liquidez |
 | DEMO_mista_entradas.json | — | Entradas da carteira mista |
 | DEMO_mista_contrato.json | Extrator | Exemplo de saída do contrato de dados |

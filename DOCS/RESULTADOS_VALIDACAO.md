@@ -135,3 +135,19 @@ O TC01 foi repetido no Excel nesta revisão, com 34/34 verificações.
 Os resultados coincidem com o TC01 de 2026-11-30: 30%, 70% e 90%,
 stress de −11 502 € e reconciliação a 0 €. O ranking não é apresentado
 como mínimo quando todas as posições têm ISIN.
+
+## ISIN válido sem correspondência na base
+
+Execução em 7 de dezembro de 2026 na revisão RevRankingISIN, com a cópia
+aberta, recalculada e guardada no Microsoft Excel.
+
+| Teste | Resultado verificado | Verificações |
+|---|---|---:|
+| TC13 | Entradas do TC11 com o ISIN fictício ZZ000TC13005. ISIN preservado, 1 pendência crítica, ranking exato (30%, 70% e 90%, sem «≥»), stress indisponível e reconciliação a 0 €. | 20/20 |
+
+Confirma o efeito secundário da regra do ranking: uma posição com ISIN, mesmo
+sem correspondência, entra no ranking como valor exato. A pendência crítica
+mantém-se como aviso. Na primeira conferência, uma verificação esperava que o
+ponto de concentração do relatório ficasse suspenso; a expectativa estava errada,
+porque esse texto usa JS23, como documentado em REVISAO_RANKING_ISIN.md.
+Resultados e hash na [evidência do ranking](../TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
