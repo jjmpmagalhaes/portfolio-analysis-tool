@@ -86,4 +86,10 @@ Não vêm do Excel. Ficam vazias até serem fornecidas:
 
 Em 2026-12-07 todas as origens foram lidas numa carteira fictícia mista
 calculada no modelo: os 38 campos tinham valor e as tabelas e listas
-tinham o conteúdo esperado. O extrator ainda não existe.
+tinham o conteúdo esperado.
+
+O extrator ([RELATORIO/extrair.py](../RELATORIO/extrair.py)) foi testado em
+2026-12-07 com 7 testes: TC01 e TC12A gravados no Excel e a carteira mista.
+Os testes confirmam o ranking exato e mínimo, o stress indisponível, a
+composição indisponível sem conversão em zero, os derivados e a recusa de
+um ficheiro não recalculado.

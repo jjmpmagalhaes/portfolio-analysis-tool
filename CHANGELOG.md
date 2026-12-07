@@ -2,6 +2,15 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-07 — Extrator de dados
+
+### Adicionado
+
+- [RELATORIO/extrair.py](RELATORIO/extrair.py): lê um Excel do modelo
+  gravado e produz o JSON do contrato, com estados e derivados.
+- 7 testes com carteiras fictícias e ficheiros em TESTES/FIXTURES.
+- requirements.txt com openpyxl e pytest.
+
 ## 2026-12-07 — Contrato de dados do relatório
 
 ### Adicionado

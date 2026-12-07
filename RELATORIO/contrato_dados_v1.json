@@ -461,5 +461,11 @@
       "chave": "externos.temas_reuniao",
       "descricao": "Temas sugeridos pela ferramenta e editados pelo gestor."
     }
-  ]
+  ],
+  "limiares": {
+    "C1_acoes_min": 0.2,
+    "C2_obrig_monetario_via_fundos_min": 0.4,
+    "C4_maior_posicao_min": 0.2,
+    "C4_top3_min": 0.5
+  }
 }

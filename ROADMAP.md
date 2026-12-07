@@ -76,7 +76,7 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
   - [ ] Criar os modelos de diapositivo C2 (obrigações via fundos) e C5 (produto agrupado).
 - [ ] Gerar o relatório automaticamente a partir do Excel:
   - [x] Contrato de dados v1 ([CONTRATO_DADOS.md](DOCS/CONTRATO_DADOS.md)).
-  - [ ] Extrator: Excel gravado → JSON do contrato.
+  - [x] Extrator: Excel gravado → JSON do contrato (Python, 7 testes).
   - [ ] Gerador: JSON → PowerPoint, com pacote de marca externo.
 - [ ] Ligar o relatório aos resultados e estados do Excel.
 - [ ] Desenvolver a apresentação e a exportação.

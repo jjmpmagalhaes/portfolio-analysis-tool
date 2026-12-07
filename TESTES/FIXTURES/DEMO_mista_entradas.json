@@ -1,0 +1,15 @@
+{
+ "sheet1": {"D5": "CÓDIGO_CLIENTE · DEMO carteira fictícia", "J5": "2026-11-30", "D7": "2026-11-30", "D8": "Saldos fornecidos", "J8": 145000, "D9": 16802},
+ "sheet4": {"F22": -0.10, "F24": -0.10, "F27": -0.10},
+ "sheet7": {"A7": "Depósitos à ordem (fictício)", "B7": "EUR", "C7": 16802, "E7": "2026-11-30", "F7": "Extrato fictício DEMO", "I7": 16802},
+ "sheet6": {"R6": 128198},
+ "titulos": [
+  ["Vanguard S&P 500 UCITS ETF", "IE00B3XXRP09", "EUR", 400, 92.0, 42000, 0.141304, "VUSA"],
+  ["CT (Lux) Pan European Equities", "LU0096368971", "EUR", 800, 17.5, 15200, 0.085714, "LU0096368971"],
+  ["BGF ESG Multi-Asset E2", "LU0093503737", "EUR", 250, 40.0, 10450, 0.045, "LU0093503737"],
+  ["Amundi Funds Euro Corporate Bond", "LU0119099819", "EUR", 120, 150.0, 18360, 0.02, "LU0119099819"],
+  ["Vanguard EUR Eurozone Government Bond ETF", "IE00BH04GL39", "EUR", 600, 22.0, 12960, -0.018182, "VGEA"],
+  ["GS Group 2% Mar 2028", "XS1796209010", "EUR", 20000, 96.5, 19578, 0.014404, "XS1796209010"],
+  ["Mota-Engil 4,5% Mai 2030", "PTMEN2OM0007", "EUR", 10000, 100.0, 9650, -0.035, "PTMEN2OM0007"]
+ ]
+}

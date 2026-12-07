@@ -1,0 +1,793 @@
+{
+  "meta": {
+    "referencia": {
+      "valor": "CÓDIGO_CLIENTE · DEMO carteira fictícia",
+      "estado": "ok"
+    },
+    "data_referencia": {
+      "valor": "2026-11-30",
+      "estado": "ok"
+    },
+    "moeda_base": {
+      "valor": "EUR",
+      "estado": "ok"
+    },
+    "versao_modelo": {
+      "valor": "11.3",
+      "estado": "ok"
+    },
+    "contrato_versao": "1.0",
+    "ficheiro": "DEMO_mista_RevRankingISIN_libreoffice.xlsx",
+    "ficheiro_sha256": "99e6175c2d65162b5e2bbfc77ed6d444fb9925a0df0b36223a17879598130cfa",
+    "extraido_em": "2026-12-07T16:21:22+00:00"
+  },
+  "resumo": {
+    "valor_total": {
+      "valor": 145000,
+      "estado": "ok"
+    },
+    "numero_posicoes": {
+      "valor": 8,
+      "estado": "ok"
+    },
+    "pl_estimado": {
+      "valor": 6897.97989586061,
+      "estado": "ok"
+    },
+    "liquidez": {
+      "valor": 16802,
+      "estado": "ok"
+    },
+    "liquidez_peso": {
+      "valor": 0.115875862068966,
+      "estado": "ok"
+    },
+    "ativos_por_validar": {
+      "valor": 2,
+      "estado": "ok"
+    },
+    "soma_pesos": {
+      "valor": 1,
+      "estado": "ok"
+    }
+  },
+  "concentracao": {
+    "maior_posicao": {
+      "valor": {
+        "valor": 42000,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.289655172413793,
+        "estado": "ok"
+      },
+      "nome": {
+        "valor": "Vanguard S&P 500 UCITS ETF",
+        "estado": "ok"
+      }
+    },
+    "top3": {
+      "valor": {
+        "valor": 79938,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.551296551724138,
+        "estado": "ok"
+      }
+    },
+    "top5": {
+      "valor": {
+        "valor": 108098,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.745503448275862,
+        "estado": "ok"
+      }
+    },
+    "maior_emitente": {
+      "valor": {
+        "valor": 19578,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.135020689655172,
+        "estado": "ok"
+      },
+      "nome": {
+        "valor": "The Goldman Sachs Group, Inc.",
+        "estado": "ok"
+      }
+    },
+    "principal_gestora": {
+      "valor": {
+        "valor": 54960,
+        "estado": "ok"
+      },
+      "peso": {
+        "valor": 0.379034482758621,
+        "estado": "ok"
+      },
+      "nome": {
+        "valor": "Vanguard",
+        "estado": "ok"
+      }
+    },
+    "ranking_suspenso": {
+      "valor": false,
+      "estado": "ok"
+    },
+    "valor_sem_isin": {
+      "valor": 0,
+      "estado": "ok"
+    },
+    "ranking_minimo": {
+      "valor": false,
+      "estado": "ok"
+    }
+  },
+  "risco": {
+    "metricas_suspensas": {
+      "valor": false,
+      "estado": "ok"
+    }
+  },
+  "stress": {
+    "total": {
+      "valor": -18751.2516,
+      "estado": "ok"
+    },
+    "total_peso": {
+      "valor": -0.129318976551724,
+      "estado": "ok"
+    },
+    "ano_cenario": {
+      "valor": 2022,
+      "estado": "ok"
+    },
+    "grupos": [
+      {
+        "rotulo": "Ações",
+        "estado": "ok",
+        "valor": 15200,
+        "choque": -0.1278,
+        "impacto": -1942.56
+      },
+      {
+        "rotulo": "Obrigações",
+        "estado": "ok",
+        "valor": 47588,
+        "choque": -0.1717,
+        "impacto": -8170.8596
+      },
+      {
+        "rotulo": "ETF de ações",
+        "estado": "ok",
+        "valor": 42000,
+        "choque": -0.1278,
+        "impacto": -5367.6
+      },
+      {
+        "rotulo": "ETF de obrigações",
+        "estado": "ok",
+        "valor": 12960,
+        "choque": -0.1717,
+        "impacto": -2225.232
+      },
+      {
+        "rotulo": "Fundos s/ classe",
+        "estado": "ok",
+        "valor": 0,
+        "choque": -0.1,
+        "impacto": 0
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "valor": 16802,
+        "choque": 0,
+        "impacto": 0
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "valor": 0,
+        "choque": -0.1,
+        "impacto": 0
+      },
+      {
+        "rotulo": "Misto",
+        "estado": "ok",
+        "valor": 10450,
+        "choque": -0.1,
+        "impacto": -1045
+      }
+    ]
+  },
+  "pendencias": {
+    "resumo": {
+      "valor": "0 críticas   ·   2 revisões recomendadas   ·   5 com informação complementar",
+      "estado": "ok"
+    },
+    "lista": [
+      {
+        "instrumento": "GS Group 2% Mar 2028",
+        "isin": "XS1796209010",
+        "campo": "Confirmar origem do nominal. Nominal detido confirmado YTM em falta. Duration em falta. Data do preço por confirmar. Métricas pendentes de dados ou método compatível.",
+        "motivo": "Reveja o ponto assinalado.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Termos finais ou agente de cálculo. Ficha da emissão ou dados de mercado à data.",
+        "consequencia": "Confirme os campos assinalados.",
+        "prioridade": "Revisão recomendada",
+        "valor": 19578
+      },
+      {
+        "instrumento": "Mota-Engil 4,5% Mai 2030",
+        "isin": "PTMEN2OM0007",
+        "campo": "Confirmar origem do nominal. Nominal detido confirmado YTM em falta. Duration em falta. Remuneração condicional excluída do cenário base. Métricas pendentes de dados ou método compatível.",
+        "motivo": "Reveja o ponto assinalado.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Termos finais ou agente de cálculo. Ficha da emissão ou dados de mercado à data.",
+        "consequencia": "Confirme os campos assinalados.",
+        "prioridade": "Revisão recomendada",
+        "valor": 9650
+      },
+      {
+        "instrumento": "Vanguard S&P 500 UCITS ETF",
+        "isin": "IE00B3XXRP09",
+        "campo": "TER em falta. Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 42000
+      },
+      {
+        "instrumento": "CT (Lux) Pan European Equities",
+        "isin": "LU0096368971",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 15200
+      },
+      {
+        "instrumento": "BGF ESG Multi-Asset E2",
+        "isin": "LU0093503737",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 10450
+      },
+      {
+        "instrumento": "Amundi Funds Euro Corporate Bond",
+        "isin": "LU0119099819",
+        "campo": "Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 18360
+      },
+      {
+        "instrumento": "Vanguard EUR Eurozone Government Bond ETF",
+        "isin": "IE00BH04GL39",
+        "campo": "TER em falta. Benchmark em falta. Composição detalhada indisponível ou parcial.",
+        "motivo": "A posição pode ser usada com o detalhe disponível.",
+        "fonte": "Ficha oficial do instrumento ou ISIN. Composição ou classificação documentada.",
+        "consequencia": "Detalhe adicional para a análise.",
+        "prioridade": "Informação complementar",
+        "valor": 12960
+      }
+    ]
+  },
+  "reconciliacao": {
+    "titulos": {
+      "diferenca": {
+        "valor": 0,
+        "estado": "ok"
+      },
+      "estado": {
+        "valor": "Reconciliado · Subtotal explícito",
+        "estado": "ok"
+      }
+    },
+    "liquidez": {
+      "diferenca": {
+        "valor": 0,
+        "estado": "ok"
+      },
+      "estado": {
+        "valor": "Reconciliado · Saldo explícito",
+        "estado": "ok"
+      }
+    },
+    "carteira": {
+      "diferenca": {
+        "valor": 0,
+        "estado": "ok"
+      },
+      "estado": {
+        "valor": "Reconciliado · Total explícito",
+        "estado": "ok"
+      }
+    }
+  },
+  "composicao": {
+    "por_instrumento": [
+      {
+        "rotulo": "Ações diretas",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Obrigações diretas",
+        "estado": "ok",
+        "peso": 0.201572413793103
+      },
+      {
+        "rotulo": "Fundos",
+        "estado": "ok",
+        "peso": 0.30351724137931
+      },
+      {
+        "rotulo": "ETF",
+        "estado": "ok",
+        "peso": 0.379034482758621
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "peso": 0.115875862068966
+      },
+      {
+        "rotulo": "Produtos estruturados",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Por classificar",
+        "estado": "ok",
+        "peso": 0
+      }
+    ],
+    "por_classe": [
+      {
+        "rotulo": "Ações",
+        "estado": "ok",
+        "peso": 0.39448275862069
+      },
+      {
+        "rotulo": "Obrigações",
+        "estado": "ok",
+        "peso": 0.417572413793103
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "peso": 0.115875862068966
+      },
+      {
+        "rotulo": "Alternativos",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Imobiliário",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Misto",
+        "estado": "ok",
+        "peso": 0.0720689655172414
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "peso": 0
+      },
+      {
+        "rotulo": "Não classificado",
+        "estado": "ok",
+        "peso": 0
+      }
+    ],
+    "por_setor": [
+      {
+        "rotulo": "Diversificado",
+        "estado": "ok",
+        "valor": 67650,
+        "peso": 0.466551724137931
+      },
+      {
+        "rotulo": "Financeiro",
+        "estado": "ok",
+        "valor": 37938,
+        "peso": 0.261641379310345
+      },
+      {
+        "rotulo": "Governo",
+        "estado": "ok",
+        "valor": 12960,
+        "peso": 0.0893793103448276
+      },
+      {
+        "rotulo": "Indústria",
+        "estado": "ok",
+        "valor": 9650,
+        "peso": 0.066551724137931
+      },
+      {
+        "rotulo": "Liquidez",
+        "estado": "ok",
+        "valor": 16802,
+        "peso": 0.115875862068966
+      }
+    ],
+    "por_regiao": [
+      {
+        "rotulo": "EUA",
+        "estado": "ok",
+        "valor": 61578,
+        "peso": 0.424675862068966
+      },
+      {
+        "rotulo": "Europa",
+        "estado": "ok",
+        "valor": 56170,
+        "peso": 0.387379310344828
+      },
+      {
+        "rotulo": "Reino Unido",
+        "estado": "ok",
+        "valor": 0,
+        "peso": 0
+      },
+      {
+        "rotulo": "Emergentes",
+        "estado": "ok",
+        "valor": 0,
+        "peso": 0
+      },
+      {
+        "rotulo": "Global",
+        "estado": "ok",
+        "valor": 10450,
+        "peso": 0.0720689655172414
+      },
+      {
+        "rotulo": "Outros",
+        "estado": "ok",
+        "valor": 16802,
+        "peso": 0.115875862068966
+      },
+      {
+        "rotulo": "Por classificar",
+        "estado": "ok",
+        "valor": 0,
+        "peso": 0
+      }
+    ],
+    "por_moeda_cotacao": [
+      {
+        "rotulo": "EUR",
+        "estado": "ok",
+        "valor": 145000,
+        "peso": 1
+      }
+    ]
+  },
+  "posicoes": [
+    {
+      "nome": "Vanguard S&P 500 UCITS ETF",
+      "isin": "IE00B3XXRP09",
+      "instrumento": "ETF",
+      "subtipo": "ETF acionista",
+      "classe": "Ações",
+      "setor": "Diversificado",
+      "regiao": "EUA",
+      "pais": "Estados Unidos",
+      "emitente": "Vanguard",
+      "moeda": "EUR",
+      "quantidade_nominal": 400,
+      "custo_medio": 92,
+      "valor": 42000,
+      "variacao_eur": 5199.98878475849,
+      "variacao_pct": 0.141304,
+      "peso": 0.289655172413793,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "GS Group 2% Mar 2028",
+      "isin": "XS1796209010",
+      "instrumento": "Obrigação",
+      "subtipo": "Obrigação corporate",
+      "classe": "Obrigações",
+      "setor": "Financeiro",
+      "regiao": "EUA",
+      "pais": "Estados Unidos",
+      "emitente": "The Goldman Sachs Group, Inc.",
+      "moeda": "EUR",
+      "quantidade_nominal": null,
+      "custo_medio": 96.5,
+      "valor": 19578,
+      "variacao_eur": 277.997239758518,
+      "variacao_pct": 0.014404,
+      "peso": 0.135020689655172,
+      "estado": "Revisão recomendada",
+      "nota": "Origem do nominal por confirmar. Fluxos por validar · Nominal detido confirmado."
+    },
+    {
+      "nome": "Amundi Funds Euro Corporate Bond",
+      "isin": "LU0119099819",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo obrigacionista",
+      "classe": "Obrigações",
+      "setor": "Financeiro",
+      "regiao": "Europa",
+      "pais": "Global",
+      "emitente": "Amundi",
+      "moeda": "EUR",
+      "quantidade_nominal": 120,
+      "custo_medio": 150,
+      "valor": 18360,
+      "variacao_eur": 360,
+      "variacao_pct": 0.02,
+      "peso": 0.126620689655172,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "Depósitos à ordem (fictício)",
+      "isin": null,
+      "instrumento": "Liquidez",
+      "subtipo": null,
+      "classe": "Liquidez",
+      "setor": "Liquidez",
+      "regiao": "Não aplicável",
+      "pais": null,
+      "emitente": null,
+      "moeda": "EUR",
+      "quantidade_nominal": 16802,
+      "custo_medio": null,
+      "valor": 16802,
+      "variacao_eur": null,
+      "variacao_pct": null,
+      "peso": 0.115875862068966,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "CT (Lux) Pan European Equities",
+      "isin": "LU0096368971",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo acionista",
+      "classe": "Ações",
+      "setor": "Diversificado",
+      "regiao": "Europa",
+      "pais": "Global",
+      "emitente": "Columbia Threadneedle",
+      "moeda": "EUR",
+      "quantidade_nominal": 800,
+      "custo_medio": 17.5,
+      "valor": 15200,
+      "variacao_eur": 1199.9963157885,
+      "variacao_pct": 0.085714,
+      "peso": 0.104827586206897,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "Vanguard EUR Eurozone Government Bond ETF",
+      "isin": "IE00BH04GL39",
+      "instrumento": "ETF",
+      "subtipo": "ETF obrigacionista",
+      "classe": "Obrigações",
+      "setor": "Governo",
+      "regiao": "Europa",
+      "pais": "Zona Euro",
+      "emitente": "Vanguard",
+      "moeda": "EUR",
+      "quantidade_nominal": 600,
+      "custo_medio": 22,
+      "valor": 12960,
+      "variacao_eur": -240.002444444897,
+      "variacao_pct": -0.018182,
+      "peso": 0.0893793103448276,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "BGF ESG Multi-Asset E2",
+      "isin": "LU0093503737",
+      "instrumento": "Fundo",
+      "subtipo": "Fundo misto",
+      "classe": "Misto",
+      "setor": "Diversificado",
+      "regiao": "Global",
+      "pais": "Global",
+      "emitente": "BlackRock",
+      "moeda": "EUR",
+      "quantidade_nominal": 250,
+      "custo_medio": 40,
+      "valor": 10450,
+      "variacao_eur": 450,
+      "variacao_pct": 0.045,
+      "peso": 0.0720689655172414,
+      "estado": "VALIDADO",
+      "nota": null
+    },
+    {
+      "nome": "Mota-Engil 4,5% Mai 2030",
+      "isin": "PTMEN2OM0007",
+      "instrumento": "Obrigação",
+      "subtipo": "Obrigação corporate",
+      "classe": "Obrigações",
+      "setor": "Indústria",
+      "regiao": "Europa",
+      "pais": "Portugal",
+      "emitente": "Mota-Engil, SGPS, S.A.",
+      "moeda": "EUR",
+      "quantidade_nominal": null,
+      "custo_medio": 100,
+      "valor": 9650,
+      "variacao_eur": -350,
+      "variacao_pct": -0.035,
+      "peso": 0.066551724137931,
+      "estado": "Revisão recomendada",
+      "nota": "Origem do nominal por confirmar. Fluxos por validar · Nominal detido confirmado."
+    }
+  ],
+  "obrigacoes": [
+    {
+      "isin": "XS1796209010",
+      "cupao": 0.02,
+      "frequencia": "Anual",
+      "maturidade": "2028-03-22",
+      "nominal_unitario": 1000,
+      "tipo_taxa": "Fixa",
+      "preco_limpo": 97.89,
+      "ytm": 0.038,
+      "duration_modificada": 1.31,
+      "rating": null,
+      "fonte": "Börse Stuttgart · ficha da emissão (consulta)",
+      "data_fonte": "2026-11-12",
+      "estado": "VALIDADO",
+      "nominal_detido": null,
+      "origem_nominal": "PENDENTE"
+    },
+    {
+      "isin": "PTMEN2OM0007",
+      "cupao": 0.045,
+      "frequencia": "Semestral",
+      "maturidade": "2030-05-23",
+      "nominal_unitario": 500,
+      "tipo_taxa": "Fixa",
+      "preco_limpo": 96.5,
+      "ytm": 0.0564,
+      "duration_modificada": 3.12,
+      "rating": null,
+      "fonte": "Banco BiG / Mota-Engil · Prospeto 02/05/2025 · https://www.big.pt/pdf/OPS/folheto-PTMEN2OM07.pdf; Markets Insider · preço e rendimento 13/11/2026 · consulta 18/11/2026",
+      "data_fonte": "2026-11-13",
+      "estado": "VALIDADO",
+      "nominal_detido": null,
+      "origem_nominal": "PENDENTE"
+    }
+  ],
+  "fundos": [
+    {
+      "isin": "IE00BH04GL39",
+      "categoria": "Obrigações soberanas Zona Euro",
+      "gestora": "Vanguard",
+      "gestao": "Passiva",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Distribuição",
+      "ter": null,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL"
+    },
+    {
+      "isin": "IE00B3XXRP09",
+      "categoria": "S&P 500",
+      "gestora": "Vanguard",
+      "gestao": "Passiva",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "USD",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Distribuição",
+      "ter": null,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL"
+    },
+    {
+      "isin": "LU0119099819",
+      "categoria": "Obrigações corporate EUR",
+      "gestora": "Amundi",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não aplicável",
+      "distribuicao": "Acumulação",
+      "ter": 0.011,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL"
+    },
+    {
+      "isin": "LU0093503737",
+      "categoria": "Multi-Asset ESG moderado EUR",
+      "gestora": "BlackRock",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Acumulação",
+      "ter": 0.0202,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL"
+    },
+    {
+      "isin": "LU0096368971",
+      "categoria": "Ações pan-europeias",
+      "gestora": "Columbia Threadneedle",
+      "gestao": "Ativa",
+      "benchmark": null,
+      "moeda_unidade": "EUR",
+      "moeda_base": "EUR",
+      "cobertura_cambial": "Não coberta",
+      "distribuicao": "Acumulação",
+      "ter": 0.017,
+      "data_composicao": null,
+      "fonte": null,
+      "estado_look_through": "GERAL"
+    }
+  ],
+  "derivados": {
+    "exposicao_cambial_nao_coberta": {
+      "USD": 0.2896551724137931
+    },
+    "prazo_residual_anos": [
+      {
+        "isin": "XS1796209010",
+        "anos": 1.3087
+      },
+      {
+        "isin": "PTMEN2OM0007",
+        "anos": 3.4771
+      }
+    ],
+    "custo_estimado": 121300.02010413939,
+    "obrig_monetario_via_fundos": 0.2159999999999996,
+    "seccoes_sugeridas": {
+      "C1": true,
+      "C2": false,
+      "C3": true,
+      "C4": true,
+      "C5": false
+    }
+  },
+  "externos": {
+    "perfil_mifid": null,
+    "performance": null,
+    "enquadramento_mercado": null,
+    "temas_reuniao": null
+  }
+}
