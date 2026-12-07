@@ -97,3 +97,8 @@ TC01–TC11 executados em 2026-11-30, nas versões indicadas em
 - A v1.5 não constitui recomendação: é o colega a testar uma hipótese.
 - A v2 depende de validação do compliance, das alocações-alvo por perfil
   e da lista de produtos da casa.
+
+Marca (decisão de 2026-12-07): a aplicação e o código são neutros, sem
+logótipos nem referências a uma instituição. A identidade visual
+(logótipo, cores, imagens, disclaimer) entra só nos documentos gerados,
+através de um pacote de marca guardado fora do repositório.

@@ -2,6 +2,14 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-07 — Aplicação neutra e pacote de marca
+
+### Decidido
+
+- Aplicação e código sem marca. Logótipo, cores, imagens e disclaimer
+  entram só no PowerPoint ou PDF gerado, a partir de um pacote de marca
+  fora do repositório.
+
 ## 2026-12-04 — Fases da aplicação
 
 ### Decidido
