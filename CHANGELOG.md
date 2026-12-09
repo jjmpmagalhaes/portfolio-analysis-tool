@@ -4,6 +4,24 @@ Histórico resumido das alterações ao projeto.
 
 ## 2026-12-09 — Aplicação no browser
 
+### Adicionado
+
+- [APP/](APP/README.md): página única, neutra e sem internet. Lê o Excel gravado
+  (arrastar para qualquer ponto ou escolher ficheiro), mostra o resumo, os estados
+  dos valores (≥ mínimo, n.d., por confirmar) e as pendências, e prepara secções,
+  código de cliente, perfil MiFID e temas. Grava os dados em JSON.
+- Testes: extrator da página igual ao Python nas 5 carteiras de teste; teste num
+  browser real sem internet, com secções e temas iguais ao gerador Python.
+
+### Corrigido
+
+- Arredondamento: empates arredondam para longe do zero, como o Excel
+  (22,5% passa a 23%; antes o Python dava 22%).
+- Composição por classe n.d. já não é tratada como 0%: o perfil da carteira fica
+  «por confirmar» e o tema sobre o peso das ações não é sugerido.
+- O tema de concentração usa a maior posição do ranking por ISIN, com «≥» quando
+  é um mínimo (antes usava a maior linha da carteira).
+
 ### Decidido
 
 - A aplicação passa a ser um ficheiro HTML que corre só no browser, sem

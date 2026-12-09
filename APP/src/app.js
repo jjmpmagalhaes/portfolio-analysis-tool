@@ -1,0 +1,244 @@
+/*
+ * Ecrã da ferramenta: abre o Excel gravado, mostra o resumo e prepara as escolhas do relatório.
+ * Nada é guardado: tudo vive na memória desta página e desaparece ao fechá-la.
+ */
+(function () {
+  "use strict";
+  const R = window.Regras;
+  const $ = (id) => document.getElementById(id);
+
+  let dados = null;      // resultado do extrator
+  let escolhas = null;   // secções escolhidas
+  let temas = [];        // [sinal, texto]
+
+  // ---------- abrir ficheiro ----------
+
+  $("abrir").addEventListener("click", () => $("escolher").click());
+  $("trocar").addEventListener("click", () => $("escolher").click());
+  $("escolher").addEventListener("change", (e) => {
+    if (e.target.files[0]) abrir(e.target.files[0]);
+    e.target.value = "";
+  });
+
+  // A página inteira aceita o ficheiro arrastado.
+  let profundidade = 0;
+  const temFicheiro = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
+  window.addEventListener("dragenter", (e) => {
+    if (!temFicheiro(e)) return;
+    e.preventDefault();
+    profundidade++;
+    document.body.classList.add("a-arrastar");
+  });
+  window.addEventListener("dragover", (e) => {
+    if (!temFicheiro(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+  });
+  window.addEventListener("dragleave", () => {
+    profundidade = Math.max(0, profundidade - 1);
+    if (!profundidade) document.body.classList.remove("a-arrastar");
+  });
+  window.addEventListener("drop", (e) => {
+    e.preventDefault();
+    profundidade = 0;
+    document.body.classList.remove("a-arrastar");
+    const f = e.dataTransfer && e.dataTransfer.files[0];
+    if (f) abrir(f);
+  });
+
+  async function abrir(ficheiro) {
+    esconderErro();
+    if (!/\.xlsx$/i.test(ficheiro.name)) {
+      return mostrarErro("Este ficheiro não é um Excel .xlsx.", "Abra o modelo de diagnóstico gravado no Excel.");
+    }
+    try {
+      const bytes = new Uint8Array(await ficheiro.arrayBuffer());
+      const livro = Extrator.lerLivro(bytes, XLSX);
+      const d = Extrator.extrair(livro, window.CONTRATO, XLSX);
+      d.meta.ficheiro = ficheiro.name;
+      d.meta.ficheiro_sha256 = await sha256(bytes);
+      d.meta.extraido_em = new Date().toISOString().slice(0, 19);
+      dados = d;
+      escolhas = R.seccoesSugeridas(dados, dados.externos);
+      temas = R.temasSugeridos(dados, escolhas);
+      mostrarCarteira(ficheiro.name);
+    } catch (err) {
+      if (err instanceof Extrator.ExcelNaoCalculado)
+        mostrarErro("O ficheiro ainda não tem os cálculos guardados.", "Abra-o no Excel, espere que termine de calcular, grave e volte a abri-lo aqui.");
+      else if (err instanceof Extrator.CarteiraVazia)
+        mostrarErro("O modelo não tem posições preenchidas.", "Preencha as posições no Excel, grave e volte a abri-lo aqui.");
+      else if (/Folha em falta/.test(err.message))
+        mostrarErro("Este ficheiro não é o modelo de diagnóstico.", err.message.replace("Folha em falta", "Falta a folha") + ".");
+      else {
+        mostrarErro("Não foi possível ler o ficheiro.", err.message);
+        console.error(err);
+      }
+    }
+  }
+
+  async function sha256(bytes) {
+    if (!(window.crypto && crypto.subtle)) return null;
+    const h = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(h), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function mostrarErro(titulo, detalhe) {
+    dados = null;
+    $("area").hidden = true;
+    $("acoes-topo").hidden = true;
+    $("info-ficheiro").textContent = "";
+    $("vazio").hidden = false;
+    const e = $("erro");
+    e.innerHTML = "";
+    const t = document.createElement("strong");
+    t.textContent = titulo;
+    e.append(t, document.createTextNode(detalhe));
+    e.hidden = false;
+  }
+  const esconderErro = () => { $("erro").hidden = true; };
+
+  // ---------- carteira ----------
+
+  function el(tag, attrs = {}, ...filhos) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else n.setAttribute(k, v);
+    }
+    n.append(...filhos);
+    return n;
+  }
+
+  function valor(campo, fmt) {
+    const m = R.mostrar(campo, fmt);
+    return el("span", { class: m.estado === "ok" ? "" : m.estado, text: m.texto });
+  }
+
+  function dataPt(iso) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : null;
+  }
+
+  function mostrarCarteira(nome) {
+    const d = dados;
+    $("vazio").hidden = true;
+    $("area").hidden = false;
+    $("acoes-topo").hidden = false;
+    const data = dataPt(d.meta.data_referencia.valor);
+    $("info-ficheiro").textContent = `${nome}, posição a ${data || "data por confirmar"}`;
+
+    $("total").replaceChildren(valor(d.resumo.valor_total, R.eur));
+    const frase = $("frase");
+    if (R.composicaoConhecida(d)) frase.textContent = `Carteira ${R.perfilCarteira(d)}: ${R.fraseComposicao(d)}.`;
+    else frase.replaceChildren(el("span", { class: "pendente", text: "Composição por classe por confirmar" }),
+      ": há posições sem classe atribuída no modelo.");
+
+    const c = d.concentracao;
+    const nums = [
+      ["Posições", valor(d.resumo.numero_posicoes, (v) => R.nf(v))],
+      ["Liquidez", valor(d.resumo.liquidez_peso, (v) => R.pct(v)), valor(d.resumo.liquidez, R.eur)],
+      ["Maior posição", valor(c.maior_posicao.peso, (v) => R.pct(v)), valor(c.maior_posicao.nome, R.curto)],
+      ["Top 3", valor(c.top3.peso, (v) => R.pct(v)), valor(c.top3.valor, R.eur)],
+      ["Mais/menos-valia estimada", valor(d.resumo.pl_estimado, R.mil)],
+      ["Stress, impacto total", valor(d.stress.total, R.mil), valor(d.stress.total_peso, (v) => R.pct(v))],
+    ];
+    $("numeros").replaceChildren(...nums.map(([rotulo, principal, extra]) => el("div", {},
+      el("dt", { text: rotulo }),
+      el("dd", {}, principal, ...(extra ? [el("small", {}, extra)] : [])),
+    )));
+
+    const linhas = d.composicao.por_classe.filter((l) => l.estado !== "ok" || (l.peso || 0) > 0.0005);
+    const maximo = Math.max(...linhas.map((l) => l.peso || 0), 0.0001);
+    $("barras").replaceChildren(...linhas.flatMap((l) => [
+      el("span", { text: l.rotulo }),
+      el("div", { class: "barra", style: `width:${((l.peso || 0) / maximo) * 100}%`, "aria-hidden": "true" }),
+      el("span", { class: "valor" }, valor({ valor: l.peso, estado: l.estado === "ok" ? "ok" : l.estado }, (v) => R.pct(v))),
+    ]));
+
+    $("resumo-pend").replaceChildren(valor(d.pendencias.resumo, (v) => v));
+    const lista = d.pendencias.lista;
+    $("pendencias").replaceChildren(...(lista.length ? lista.map((p) => el("li", {},
+      el("span", { class: "quem", text: p.instrumento || p.isin || "Posição sem nome" }),
+      el("span", { class: "prio" + (/crítica/i.test(p.prioridade || "") ? " critica" : ""), text: p.prioridade || "" }),
+      el("p", { text: p.campo || "" }),
+    )) : [el("li", { text: "Sem pendências registadas no modelo." })]));
+
+    desenharSeccoes();
+    desenharTemas();
+    atualizarNome();
+  }
+
+  // ---------- folha do relatório ----------
+
+  function desenharSeccoes() {
+    const sug = R.seccoesSugeridas(dados, dados.externos);
+    $("seccoes").replaceChildren(...R.SECCOES.map((s) => {
+      const bloqueada = s.externo && !dados.externos[s.externo];
+      const id = "sec-" + s.cod;
+      const caixa = el("input", { type: "checkbox", id });
+      caixa.checked = Boolean(escolhas[s.cod]);
+      caixa.disabled = Boolean(bloqueada);
+      caixa.addEventListener("change", () => { escolhas[s.cod] = caixa.checked; });
+      const regra = el("span", { class: "regra" }, s.regra + ". ");
+      if (!bloqueada) regra.append(el("span", { class: sug[s.cod] ? "sim" : "", text: sug[s.cod] ? "Sugerida para esta carteira." : "Não sugerida para esta carteira." }));
+      else regra.append("Ainda não disponível nesta página.");
+      return el("li", { class: bloqueada ? "bloqueada" : "" }, caixa, el("label", { for: id, text: s.nome }), regra);
+    }));
+    $("fixas").textContent = "Incluídas sempre: " + R.FIXAS.join(", ").toLowerCase().replace(/^./, (x) => x.toUpperCase()) + ".";
+  }
+
+  function desenharTemas() {
+    $("temas").replaceChildren(...temas.map((t, i) => {
+      const area = el("textarea", { rows: "2", "aria-label": `Tema ${i + 1}` });
+      area.value = t[1];
+      area.addEventListener("input", () => { temas[i][1] = area.value; });
+      const tirar = el("button", { class: "tirar", type: "button", "aria-label": `Retirar tema ${i + 1}`, text: "✕" });
+      tirar.addEventListener("click", () => { temas.splice(i, 1); desenharTemas(); });
+      return el("li", {}, el("span", { class: "sinal", "aria-hidden": "true", text: t[0] }), area, tirar);
+    }));
+    $("mais-tema").disabled = temas.length >= 6;
+  }
+
+  $("mais-tema").addEventListener("click", () => {
+    temas.push(["?", ""]);
+    desenharTemas();
+    const areas = $("temas").querySelectorAll("textarea");
+    areas[areas.length - 1].focus();
+  });
+  $("repor-temas").addEventListener("click", () => {
+    temas = R.temasSugeridos(dados, escolhas);
+    desenharTemas();
+  });
+
+  // Código de cliente: só letras, números, _ e -; em maiúsculas.
+  function codigoLimpo() {
+    return $("codigo").value.trim().toUpperCase().replace(/[^A-Z0-9_*-]/g, "");
+  }
+  function atualizarNome() {
+    $("nome-ficheiro").textContent = R.nomeFicheiro(codigoLimpo() || null);
+  }
+  $("codigo").addEventListener("input", atualizarNome);
+
+  // ---------- guardar dados ----------
+
+  $("guardar-dados").addEventListener("click", () => {
+    if (!dados) return;
+    const perfil = $("perfil").value.trim();
+    const saida = {
+      ...dados,
+      externos: {
+        ...dados.externos,
+        perfil_mifid: perfil || null,
+        temas_reuniao: temas.filter((t) => t[1].trim()).map((t) => [t[0], t[1].trim()]),
+      },
+      escolhas: { codigo: codigoLimpo() || null, seccoes: { ...escolhas } },
+    };
+    const nome = R.nomeFicheiro(codigoLimpo() || null).replace(/\.pptx$/, "_dados.json");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(saida, null, 1)], { type: "application/json" }));
+    const a = el("a", { href: url, download: nome });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+})();

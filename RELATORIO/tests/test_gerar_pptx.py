@@ -79,3 +79,17 @@ def test_tc12a_minimos_e_sem_stress(tmp_path):
     assert "Dados por completar" in tudo
     assert "Cenário de Stress" not in tudo
     assert "None" not in tudo
+
+
+def test_composicao_nd_nao_vira_zero_e_tema_usa_ranking_por_isin():
+    """TC12A: classes n.d. e ranking mínimo. Não se classifica o perfil nem se fala de 0% em ações."""
+    from RELATORIO.gerar_pptx import MARCA_NEUTRA, Relatorio, nf, pct
+
+    rel = Relatorio(extrair(FIX / "TC12A_RevRankingISIN_excel.xlsx"), MARCA_NEUTRA, None, None)
+    assert rel.perfil_carteira() == "por confirmar"
+    assert rel.frase_composicao() == "composição por classe por confirmar"
+    temas = [t for _, t in rel.temas_sugeridos()]
+    assert temas[0].startswith("Rever o peso de EDP, S.A. (≥ 30%)")
+    assert not any("em ações está alinhado" in t for t in temas)
+    # Empates arredondam como o Excel.
+    assert (nf(22.5), nf(-0.5), pct(0.225, 0)) == ("23", "−1", "23%")

@@ -116,6 +116,14 @@ um PowerPoint sem pedidos à rede.
 - [x] Teste de viabilidade no PC do banco.
 - [ ] Fase 1: ler o Excel do modelo gravado, escolher secções, preencher código,
       perfil e temas, e gerar o PowerPoint (resultado igual ao do Python).
+  - [x] Passo 1: leitura do Excel na página, igual ao extrator Python
+        (5 carteiras de teste, 0 diferenças).
+  - [x] Passo 2: ecrã neutro com resumo, pendências, secções, código, perfil e temas;
+        testado sem internet (APP/tests/test_pagina.py).
+  - [ ] Passo 3: gerar o PowerPoint na página, com as regras de gerar_pptx.py.
+        Inclui tratar a composição n.d. em todos os diapositivos (hoje os KPIs do
+        gerador Python mostram 0% quando a classe está n.d.).
+  - [ ] Experimentar a página no PC do banco com uma carteira fictícia.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.
 - [ ] Retirar RELATORIO/gerar_pptx.py quando o gerador da página o igualar.
 

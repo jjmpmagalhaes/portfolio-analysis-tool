@@ -76,6 +76,7 @@ portfolios before relying on it in the executive report workflow.
 - [Meeting report section catalogue (proposal)](DOCS/RELATORIO_SECOES.md)
 - [Report data contract](DOCS/CONTRATO_DADOS.md)
 - [Automatic report: extractor and PowerPoint generator](RELATORIO/README.md)
+- [Aplicação no browser](APP/README.md)
 - [Ranking without ISIN revision](DOCS/REVISAO_RANKING_ISIN.md)
 - [Ranking without ISIN test evidence](TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json)
 - [Current reference workbook](MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx)

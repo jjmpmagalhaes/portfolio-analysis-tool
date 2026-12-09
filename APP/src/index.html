@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>Relatório de carteira</title>
+<style>
+  :root {
+    --papel: #ECEEE9;
+    --folha: #FFFFFF;
+    --tinta: #1D2B2A;
+    --tinta-suave: #56635F;
+    --traco: #C7CDC6;
+    --caneta: #2A44A8;
+    --caneta-clara: #E3E8F7;
+    --marcador: #F5DC7A;
+    --erro: #9B2C1F;
+    --numeros: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+    --texto: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--papel);
+    color: var(--tinta);
+    font: 15px/1.5 var(--texto);
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: var(--numeros); font-weight: 600; margin: 0; letter-spacing: 0; }
+  h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--caneta); outline-offset: 2px; }
+
+  /* ---------- cabeçalho ---------- */
+  .topo {
+    display: flex; align-items: baseline; gap: 1.5rem; flex-wrap: wrap;
+    padding: 1.1rem clamp(1rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--traco);
+  }
+  .topo h1 { font-size: 1.05rem; }
+  .topo .ficheiro { color: var(--tinta-suave); font-size: .9rem; }
+  .topo .acoes { margin-left: auto; }
+
+  .botao {
+    border: 1px solid var(--caneta); background: transparent; color: var(--caneta);
+    border-radius: 3px; padding: .45rem .9rem; cursor: pointer;
+  }
+  .botao:hover { background: var(--caneta-clara); }
+  .botao.principal { background: var(--caneta); color: #fff; font-weight: 600; padding: .7rem 1.1rem; }
+  .botao.principal:hover { background: #22388C; }
+  .botao:disabled { border-color: var(--traco); color: var(--tinta-suave); background: transparent; cursor: not-allowed; }
+
+  /* ---------- estado vazio ---------- */
+  .vazio {
+    max-width: 40rem; padding: clamp(3rem, 12vh, 8rem) clamp(1rem, 4vw, 3rem);
+  }
+  .vazio h2 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.25rem;
+  }
+  .vazio p { color: var(--tinta-suave); max-width: 34rem; }
+  .vazio .linha { display: flex; gap: 1rem; align-items: center; margin: 1.75rem 0; flex-wrap: wrap; }
+  .erro {
+    border-left: 3px solid var(--erro); padding: .6rem .9rem; background: #F7E9E6; color: var(--erro);
+    max-width: 34rem; margin-top: 1.5rem;
+  }
+  .erro strong { display: block; }
+
+  /* área de largar: a página inteira */
+  .largar {
+    position: fixed; inset: 0; display: none; place-items: center; z-index: 10;
+    background: rgba(42, 68, 168, .08); border: 3px dashed var(--caneta);
+    font-family: var(--numeros); font-size: 1.6rem; color: var(--caneta); pointer-events: none;
+  }
+  body.a-arrastar .largar { display: grid; }
+
+  /* ---------- carteira carregada ---------- */
+  .area {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(20rem, 5fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem); padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .area { grid-template-columns: 1fr; } }
+
+  .total { font-family: var(--numeros); font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 300; line-height: 1; }
+  .frase { font-size: 1.05rem; max-width: 36rem; margin: .8rem 0 2rem; }
+
+  .numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1.25rem 2rem; margin: 0 0 2.5rem; }
+  .numeros div { min-width: 0; }
+  .numeros dt { color: var(--tinta-suave); font-size: .85rem; }
+  .numeros dd { margin: 0; font-family: var(--numeros); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .numeros dd small { display: block; font-family: var(--texto); font-size: .82rem; color: var(--tinta-suave); }
+
+  .bloco { border-top: 1px solid var(--traco); padding-top: 1.25rem; margin-bottom: 2.25rem; }
+
+  .barras { display: grid; grid-template-columns: max-content 1fr 4rem; gap: .4rem 1rem; align-items: center; }
+  .barras .barra { height: .7rem; background: var(--tinta); border-radius: 1px; }
+  .barras .valor { font-family: var(--numeros); font-variant-numeric: tabular-nums; text-align: right; }
+
+  /* estados de valor: o marcador assinala o que falta confirmar */
+  .pendente { background: linear-gradient(transparent 15%, var(--marcador) 15%, var(--marcador) 88%, transparent 88%); padding: 0 .2em; }
+  .indisponivel { color: var(--tinta-suave); }
+  .minimo::after { content: " mínimo"; font-family: var(--texto); font-size: .75rem; color: var(--tinta-suave); }
+
+  .pendencias { list-style: none; padding: 0; margin: 0; }
+  .pendencias li { padding: .6rem 0; border-bottom: 1px solid var(--traco); }
+  .pendencias li:last-child { border-bottom: 0; }
+  .pendencias .quem { font-weight: 600; }
+  .pendencias .prio { font-size: .82rem; color: var(--tinta-suave); margin-left: .5rem; }
+  .pendencias .prio.critica { color: var(--erro); font-weight: 600; }
+  .pendencias p { margin: .15rem 0 0; font-size: .9rem; color: var(--tinta-suave); }
+  .resumo-pend { margin: 0 0 .75rem; }
+
+  /* ---------- folha do relatório ---------- */
+  .folha {
+    background: var(--folha); border: 1px solid var(--traco); border-radius: 2px;
+    padding: 1.5rem;
+  }
+  .folha section + section { margin-top: 1.75rem; }
+  .campo { display: block; margin-bottom: 1rem; }
+  .campo span { display: block; font-size: .88rem; margin-bottom: .25rem; }
+  .campo input {
+    width: 100%; border: 0; border-bottom: 1px solid var(--traco); padding: .35rem 0; background: transparent;
+    color: var(--caneta); font-size: 1.05rem;
+  }
+  .campo input:focus { outline: none; border-bottom: 2px solid var(--caneta); }
+  .ajuda { font-size: .82rem; color: var(--tinta-suave); margin: .3rem 0 0; }
+  .nome-ficheiro { display: block; font-family: var(--numeros); color: var(--caneta); overflow-wrap: anywhere; }
+  #codigo { text-transform: uppercase; }
+
+  .seccoes { list-style: none; padding: 0; margin: 0; }
+  .seccoes li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0 .5rem; padding: .45rem 0; }
+  .seccoes input { margin: .25rem 0 0; accent-color: var(--caneta); width: 1rem; height: 1rem; }
+  .seccoes .regra { grid-column: 2; font-size: .82rem; color: var(--tinta-suave); }
+  .seccoes .sim { color: var(--caneta); }
+  .seccoes li.bloqueada label { color: var(--tinta-suave); }
+  .fixas { font-size: .85rem; color: var(--tinta-suave); margin: .5rem 0 0; }
+
+  .temas { list-style: none; padding: 0; margin: 0 0 .5rem; }
+  .temas li { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: .5rem; align-items: start; margin-bottom: .5rem; }
+  .temas .sinal { font-family: var(--numeros); color: var(--caneta); text-align: center; padding-top: .3rem; }
+  .temas textarea {
+    width: 100%; border: 1px solid var(--traco); border-radius: 2px; padding: .35rem .5rem; resize: vertical;
+    color: var(--caneta); min-height: 2.6rem; font-size: .92rem;
+  }
+  .temas .tirar { border: 0; background: none; color: var(--tinta-suave); cursor: pointer; padding: .3rem; }
+  .temas .tirar:hover { color: var(--erro); }
+  .ligacao { border: 0; background: none; color: var(--caneta); cursor: pointer; padding: 0; text-decoration: underline; }
+
+  .gerar { border-top: 1px solid var(--traco); padding-top: 1.25rem; }
+  .gerar .botao.principal { width: 100%; }
+  .gerar .linha { display: flex; justify-content: space-between; gap: 1rem; margin-top: .75rem; flex-wrap: wrap; }
+
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="largar" aria-hidden="true">Largue o ficheiro para o ler</div>
+
+<header class="topo">
+  <h1>Relatório de carteira</h1>
+  <span class="ficheiro" id="info-ficheiro"></span>
+  <div class="acoes" id="acoes-topo" hidden>
+    <button class="botao" type="button" id="trocar">Abrir outro ficheiro</button>
+  </div>
+</header>
+
+<input type="file" id="escolher" accept=".xlsx" hidden>
+
+<!-- Antes de abrir o ficheiro -->
+<main class="vazio" id="vazio">
+  <h2>Arraste para esta página o Excel do modelo de diagnóstico, já gravado.</h2>
+  <p>O modelo tem de ter sido aberto e gravado no Excel, para os cálculos ficarem guardados no ficheiro.</p>
+  <div class="linha">
+    <button class="botao principal" type="button" id="abrir">Escolher ficheiro</button>
+  </div>
+  <p>O ficheiro é lido apenas neste computador. Nada é enviado nem guardado.</p>
+  <div class="erro" id="erro" role="alert" hidden></div>
+</main>
+
+<!-- Depois de abrir o ficheiro -->
+<main class="area" id="area" hidden>
+  <div>
+    <div class="total" id="total"></div>
+    <p class="frase" id="frase"></p>
+    <dl class="numeros" id="numeros"></dl>
+
+    <section class="bloco">
+      <h2>Composição por classe</h2>
+      <div class="barras" id="barras"></div>
+    </section>
+
+    <section class="bloco">
+      <h2>Pendências do modelo</h2>
+      <p class="resumo-pend" id="resumo-pend"></p>
+      <ul class="pendencias" id="pendencias"></ul>
+    </section>
+  </div>
+
+  <aside class="folha" aria-label="Preparar o relatório">
+    <section>
+      <h2>Cliente</h2>
+      <label class="campo">
+        <span>Código de cliente</span>
+        <input id="codigo" autocomplete="off" spellcheck="false" placeholder="ex.: JP705123">
+      </label>
+      <p class="ajuda">Use sempre o código, nunca o nome do cliente. O ficheiro vai chamar-se:
+        <span class="nome-ficheiro" id="nome-ficheiro"></span></p>
+      <label class="campo" style="margin-top:1rem">
+        <span>Perfil MiFID</span>
+        <input id="perfil" autocomplete="off" placeholder="Deixe vazio se não tiver a informação">
+      </label>
+    </section>
+
+    <section>
+      <h2>Secções do relatório</h2>
+      <ul class="seccoes" id="seccoes"></ul>
+      <p class="fixas" id="fixas"></p>
+    </section>
+
+    <section>
+      <h2>Temas para a reunião</h2>
+      <ul class="temas" id="temas"></ul>
+      <button class="ligacao" type="button" id="mais-tema">Acrescentar tema</button>
+      <span aria-hidden="true">&nbsp;&nbsp;</span>
+      <button class="ligacao" type="button" id="repor-temas">Repor temas sugeridos</button>
+    </section>
+
+    <section class="gerar">
+      <button class="botao principal" type="button" id="gerar" disabled>Gerar PowerPoint</button>
+      <p class="ajuda">A geração do PowerPoint nesta página chega no passo seguinte.</p>
+      <div class="linha">
+        <button class="botao" type="button" id="guardar-dados">Guardar dados (.json)</button>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<!-- INLINE:../vendor/xlsx.full.min.js -->
+<!-- CONTRATO -->
+<!-- INLINE:extrair.js -->
+<!-- INLINE:regras.js -->
+<!-- INLINE:app.js -->
+</body>
+</html>

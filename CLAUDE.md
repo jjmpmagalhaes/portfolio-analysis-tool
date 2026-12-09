@@ -110,4 +110,6 @@
   2026-12-07 (TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
 - O extrator e o gerador têm testes automáticos em RELATORIO/tests,
   com ficheiros fictícios em TESTES/FIXTURES.
-- Próximo passo: aplicação no browser, fase 1 (ler o Excel e gerar o PowerPoint).
+- Aplicação no browser (APP/): leitura do Excel e ecrã feitos e testados em
+  2026-12-09; o extrator da página coincide com o Python nas 5 carteiras de teste.
+- Próximo passo: gerar o PowerPoint na página (fase 1, passo 3).

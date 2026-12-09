@@ -22,6 +22,8 @@ from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION, XL_MARKER_STYLE, XL_TICK_LABEL_POSITION
+from decimal import ROUND_HALF_UP, Decimal
+
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
@@ -36,8 +38,10 @@ CODIGO_VAZIO = "CÓDIGO_CLIENTE"
 # =====================================================================
 
 def nf(v: float, d: int = 0) -> str:
-    s = f"{abs(v):,.{d}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
-    return ("−" if v < 0 and round(abs(v), d) != 0 else "") + s
+    # Empates arredondam para longe do zero, como o ARRED do Excel (22,5 -> 23).
+    q = Decimal(abs(v)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
+    s = f"{q:,.{d}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+    return ("−" if v < 0 and q != 0 else "") + s
 
 
 def pct(v: float, d: int = 1) -> str:
@@ -417,11 +421,19 @@ class Relatorio:
         return {f["isin"]: f for f in self.d["fundos"]}
 
     # ---------- mensagens ----------
+    def composicao_conhecida(self) -> bool:
+        """Falso quando alguma classe está n.d.: sem informação não é o mesmo que 0%."""
+        return all(l["estado"] == "ok" for l in self.d["composicao"]["por_classe"])
+
     def frase_composicao(self) -> str:
+        if not self.composicao_conhecida():
+            return "composição por classe por confirmar"
         partes = [f"{pct(self.cl(c), 0)} em {c.lower()}" for c in ("Ações", "Obrigações", "Misto", "Liquidez") if self.cl(c) > 0.005]
         return ", ".join(partes[:-1]) + (" e " if len(partes) > 1 else "") + partes[-1] if partes else "composição por confirmar"
 
     def perfil_carteira(self) -> str:
+        if not self.composicao_conhecida():
+            return "por confirmar"
         cresc = self.cl("Ações") + self.cl("Misto") / 2
         if cresc >= 0.6:
             return "orientada para o crescimento"
@@ -436,10 +448,12 @@ class Relatorio:
         if self.x.get("temas_reuniao"):
             return self.x["temas_reuniao"]
         temas = []
-        mp = self.maior_pos()
         conc = self.d["concentracao"]
-        if self.sec.get("C4") and mp:
-            temas.append(["↔", f"Rever o peso de {curto(mp['nome'])} ({pct(mp['peso'], 0)}) e a diversificação das maiores posições"])
+        mp_nome, mp_peso = conc["maior_posicao"]["nome"]["valor"], conc["maior_posicao"]["peso"]
+        # Usa a maior posição do ranking por ISIN (validado), com «≥» quando é um mínimo.
+        if self.sec.get("C4") and mp_nome and num(mp_peso["valor"]) is not None:
+            temas.append(["↔", f"Rever o peso de {curto(mp_nome)} ({mostrar(mp_peso, lambda v: pct(v, 0))}) "
+                               "e a diversificação das maiores posições"])
         fx = self.exposicao_cambial()
         if fx:
             m, v = max(fx.items(), key=lambda kv: kv[1])
@@ -447,7 +461,7 @@ class Relatorio:
         prazos = self.d["derivados"]["prazo_residual_anos"]
         if prazos and min(p["anos"] for p in prazos) < 3:
             temas.append(["↑", "Avaliar alongar o prazo de parte das obrigações para fixar yields por mais tempo"])
-        if self.cl("Ações") < 0.2:
+        if self.composicao_conhecida() and self.cl("Ações") < 0.2:
             temas.append(["?", f"Confirmar se {pct(self.cl('Ações'), 0)} em ações está alinhado com o horizonte e os objetivos"])
         liq = num(self.d["resumo"]["liquidez_peso"]["valor"]) or 0
         if liq > 0.1:
