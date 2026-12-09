@@ -133,6 +133,6 @@ um PowerPoint sem pedidos à rede.
 
 Objetivo final (pedido em 2026-12-09): largar os PDFs na página e receber o
 relatório, sem abrir o Excel. O Excel fica como referência de verificação.
-- [ ] Decidir se RELATORIO/gerar_pptx.py é retirado ou fica como verificador do gerador
-      da página (hoje é ele que confirma, em comparar_pptx.py, que a página está certa).
+- [x] Decidido em 2026-12-09: RELATORIO/gerar_pptx.py fica como verificador do gerador
+      da página (comparar_pptx.py). Uma regra nova do relatório entra nos dois.
 

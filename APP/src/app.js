@@ -20,19 +20,18 @@
     e.target.value = "";
   });
 
-  // A página inteira aceita o ficheiro arrastado.
+  // A página inteira aceita o que for arrastado. Aceitar sempre (e não só quando o browser
+  // anuncia um ficheiro) garante uma mensagem clara quando o que chega não é um ficheiro,
+  // como um anexo arrastado diretamente do Outlook.
   let profundidade = 0;
-  const temFicheiro = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files");
   window.addEventListener("dragenter", (e) => {
-    if (!temFicheiro(e)) return;
     e.preventDefault();
     profundidade++;
     document.body.classList.add("a-arrastar");
   });
   window.addEventListener("dragover", (e) => {
-    if (!temFicheiro(e)) return;
     e.preventDefault();
-    e.dataTransfer.dropEffect = "copy";
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
   });
   window.addEventListener("dragleave", () => {
     profundidade = Math.max(0, profundidade - 1);
@@ -42,12 +41,23 @@
     e.preventDefault();
     profundidade = 0;
     document.body.classList.remove("a-arrastar");
-    const f = e.dataTransfer && e.dataTransfer.files[0];
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (f) abrir(f);
+    else aviso("O browser não recebeu um ficheiro. Grave primeiro o Excel numa pasta (por exemplo, no ambiente de trabalho) "
+      + "e arraste-o daí, ou use «Escolher ficheiro». Anexos do Outlook e ficheiros dentro de um .zip não podem ser arrastados diretamente.");
   });
+
+  function aviso(texto) {
+    if (!dados) return mostrarErro("Não foi possível abrir o que foi arrastado.", texto);
+    const a = $("aviso");
+    a.textContent = texto;
+    a.hidden = false;
+    setTimeout(() => { a.hidden = true; }, 12000);
+  }
 
   async function abrir(ficheiro) {
     esconderErro();
+    $("aviso").hidden = true;
     if (!/\.xlsx$/i.test(ficheiro.name)) {
       return mostrarErro("Este ficheiro não é um Excel .xlsx.", "Abra o modelo de diagnóstico gravado no Excel.");
     }

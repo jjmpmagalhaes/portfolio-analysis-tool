@@ -20,6 +20,8 @@ Histórico resumido das alterações ao projeto.
 - A maior posição nos diapositivos vem do ranking por ISIN, com «≥» quando é um mínimo.
 - O ficheiro gerado não leva entradas de pasta no ZIP, que podem impedir a abertura
   através do OneDrive ou do SharePoint.
+- Arrastar algo que não é um ficheiro (por exemplo, um anexo diretamente do Outlook)
+  mostra agora uma mensagem com o que fazer, em vez de não acontecer nada.
 
 ## 2026-12-09 — Aplicação no browser
 
