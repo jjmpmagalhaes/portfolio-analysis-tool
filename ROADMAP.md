@@ -128,6 +128,11 @@ um PowerPoint sem pedidos à rede.
 - [x] Posições: colar a tabela da plataforma (o extrato não sai em PDF nem Excel), com
       verificações, e preencher uma cópia do modelo. Testado com dados fictícios e
       LibreOffice. Falta confirmar no Excel do banco.
+- [ ] Base de instrumentos: os ISIN de carteiras reais quase nunca estão na base do modelo
+      (1.º teste no banco: 0 de 8). Em teste: uma IA autorizada preenche o modelo e as bases
+      (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md). Alternativa: a IA só classifica os ISIN em
+      falta e a página escreve no modelo, sem dados do cliente nem risco para as fórmulas.
+- [ ] Página: confirmar que um Excel devolvido por uma IA tem as fórmulas e os gráficos intactos.
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
 - [ ] Performance: ler o PDF de performance na página e usar os gráficos do banco no
       PowerPoint. Construir com um PDF fictício com o mesmo formato. Por esclarecer: no PDF,
