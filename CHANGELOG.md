@@ -2,6 +2,15 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-09 — Aplicação no browser
+
+### Decidido
+
+- A aplicação passa a ser um ficheiro HTML que corre só no browser, sem
+  instalação e sem internet. Teste de viabilidade aprovado num PC do banco.
+- O extrator Python e os testes ficam como verificador; o gerador Python
+  fica como referência até o da página o igualar.
+
 ## 2026-12-07 — TC13 validado
 
 ### Validado

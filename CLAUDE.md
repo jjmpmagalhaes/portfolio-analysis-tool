@@ -65,15 +65,21 @@
 - O Excel v11.3 (RevRankingISIN) é a referência validada dos cálculos.
 - O relatório de reunião já é gerado automaticamente:
   Excel gravado → JSON do contrato de dados → PowerPoint (RELATORIO/).
-- A prioridade seguinte é o motor de cálculo em Python, por fases,
-  com resultados comparados com os do Excel através do contrato de dados.
+- Decisão de 2026-12-09: a aplicação é um ficheiro HTML que corre só no
+  browser (JavaScript), sem instalação e sem internet. Testado com sucesso
+  num PC do banco.
+- Fase 1: a página lê o Excel do modelo gravado e gera o PowerPoint.
+  Fase 2: os cálculos passam para dentro da página, por partes,
+  comparados com o Excel.
+- O Python fica como verificador: o resultado da página tem de coincidir
+  com o do extrator Python nas carteiras de teste. RELATORIO/gerar_pptx.py
+  é a referência das regras do relatório até o gerador da página o igualar.
 - A aplicação segue as fases do ROADMAP: v1 diagnóstico e relatório,
   v1.5 simulação, v2 proposta de realocação.
 - A aplicação e o código são neutros, sem marca de nenhuma instituição.
   Os pacotes de marca ficam fora do repositório.
 - A aplicação funciona sem internet, não guarda dados de clientes e
-  mantém a configuração separada do código. O local onde vai correr
-  (PC de cada utilizador ou servidor interno) depende de aprovação da IT.
+  mantém a configuração separada do código.
 - Nunca usar nomes de clientes em ficheiros, títulos ou mensagens:
   usar o código de cliente; sem código, usar CÓDIGO_CLIENTE e pedi-lo.
 - Consulta DOCS/CONTRATO_DADOS.md e DOCS/RELATORIO_SECOES.md antes de
@@ -104,4 +110,4 @@
   2026-12-07 (TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
 - O extrator e o gerador têm testes automáticos em RELATORIO/tests,
   com ficheiros fictícios em TESTES/FIXTURES.
-- Próximo passo: motor em Python, fase 1 (resumo, composição e concentração).
+- Próximo passo: aplicação no browser, fase 1 (ler o Excel e gerar o PowerPoint).

@@ -106,3 +106,16 @@ Marca (decisão de 2026-12-07): a aplicação e o código são neutros, sem
 logótipos nem referências a uma instituição. A identidade visual
 (logótipo, cores, imagens, disclaimer) entra só nos documentos gerados,
 através de um pacote de marca guardado fora do repositório.
+
+## Aplicação no browser (decisão de 2026-12-09)
+
+A aplicação é um ficheiro HTML que corre só no browser, sem instalação e sem
+internet. O teste de viabilidade num PC do banco leu um Excel fictício e gerou
+um PowerPoint sem pedidos à rede.
+
+- [x] Teste de viabilidade no PC do banco.
+- [ ] Fase 1: ler o Excel do modelo gravado, escolher secções, preencher código,
+      perfil e temas, e gerar o PowerPoint (resultado igual ao do Python).
+- [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.
+- [ ] Retirar RELATORIO/gerar_pptx.py quando o gerador da página o igualar.
+
