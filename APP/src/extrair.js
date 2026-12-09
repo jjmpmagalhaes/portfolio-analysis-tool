@@ -162,12 +162,27 @@
     };
   }
 
-  // Lê os bytes do ficheiro. cellNF guarda o formato de cada célula, necessário para reconhecer datas.
-  function lerLivro(bytes, XLSX) {
-    return XLSX.read(bytes, { type: "array", cellNF: true });
+  // Folhas do modelo que o contrato usa (as outras não são lidas, o que poupa tempo).
+  function folhasDoContrato(contrato) {
+    const f = new Set();
+    for (const c of contrato.campos) {
+      f.add(c.origem.split("!")[0]);
+      if (c.minimo_se) f.add(c.minimo_se.split("!")[0]);
+    }
+    for (const t of contrato.tabelas) f.add(t.origem.split("!")[0]);
+    for (const l of contrato.listas) f.add(l.folha);
+    return [...f];
   }
 
-  const api = { extrair, lerLivro, ExcelNaoCalculado, CarteiraVazia };
+  // Lê os bytes do ficheiro. cellNF guarda o formato de cada célula, necessário para reconhecer
+  // datas. Com o contrato, só lê as folhas usadas e dispensa fórmulas e texto formatado.
+  function lerLivro(bytes, XLSX, contrato) {
+    const opcoes = { type: "array", cellNF: true };
+    if (contrato) Object.assign(opcoes, { sheets: folhasDoContrato(contrato), cellFormula: false, cellHTML: false, cellText: false });
+    return XLSX.read(bytes, opcoes);
+  }
+
+  const api = { extrair, lerLivro, folhasDoContrato, ExcelNaoCalculado, CarteiraVazia };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Extrator = api;
 })(typeof window !== "undefined" ? window : globalThis);

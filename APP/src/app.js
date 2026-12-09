@@ -61,9 +61,12 @@
     if (!/\.xlsx$/i.test(ficheiro.name)) {
       return mostrarErro("Este ficheiro não é um Excel .xlsx.", "Abra o modelo de diagnóstico gravado no Excel.");
     }
+    document.body.classList.add("a-ler");
+    // Dá tempo ao browser para mostrar o aviso antes da leitura, que bloqueia a página uns segundos.
+    await new Promise((r) => setTimeout(r, 50));
     try {
       const bytes = new Uint8Array(await ficheiro.arrayBuffer());
-      const livro = Extrator.lerLivro(bytes, XLSX);
+      const livro = Extrator.lerLivro(bytes, XLSX, window.CONTRATO);
       const d = Extrator.extrair(livro, window.CONTRATO, XLSX);
       d.meta.ficheiro = ficheiro.name;
       d.meta.ficheiro_sha256 = await sha256(bytes);
@@ -83,6 +86,8 @@
         mostrarErro("Não foi possível ler o ficheiro.", err.message);
         console.error(err);
       }
+    } finally {
+      document.body.classList.remove("a-ler");
     }
   }
 
@@ -253,6 +258,7 @@
     const botao = $("gerar");
     botao.disabled = true;
     $("estado-gerar").textContent = "A gerar o PowerPoint…";
+    await new Promise((r) => setTimeout(r, 50));
     try {
       const codigo = codigoLimpo() || null;
       const pres = GeradorPPTX.construir(PptxGenJS, dados, window.MARCA, externosAtuais(), codigo, escolhas);

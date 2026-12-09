@@ -22,6 +22,8 @@ Histórico resumido das alterações ao projeto.
   através do OneDrive ou do SharePoint.
 - Arrastar algo que não é um ficheiro (por exemplo, um anexo diretamente do Outlook)
   mostra agora uma mensagem com o que fazer, em vez de não acontecer nada.
+- Leitura do Excel cerca de 4 vezes mais rápida: a página só lê as 8 folhas que o
+  relatório usa e mostra «A ler o ficheiro…» enquanto lê.
 
 ## 2026-12-09 — Aplicação no browser
 

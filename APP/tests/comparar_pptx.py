@@ -107,7 +107,7 @@ async def gerar_na_pagina(page, xlsx: Path, externos, codigo):
     return await page.evaluate(
         """async ([b64, externos, codigo]) => {
             const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-            const livro = Extrator.lerLivro(bytes, XLSX);
+            const livro = Extrator.lerLivro(bytes, XLSX, window.CONTRATO);
             const dados = Extrator.extrair(livro, window.CONTRATO, XLSX);
             const pres = GeradorPPTX.construir(PptxGenJS, dados, window.MARCA, externos, codigo, null);
             const saida = await GeradorPPTX.ficheiro(pres, JSZip);

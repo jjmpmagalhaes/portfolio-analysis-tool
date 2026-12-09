@@ -36,7 +36,7 @@ let falhas = 0;
 const ficheiros = fs.readdirSync(FIX).filter((f) => f.endsWith(".xlsx")).sort();
 for (const f of ficheiros) {
   const caminho = path.join(FIX, f);
-  const js = extrair(lerLivro(fs.readFileSync(caminho), XLSX), contrato, XLSX);
+  const js = extrair(lerLivro(fs.readFileSync(caminho), XLSX, contrato), contrato, XLSX);
   const dif = diferencas(python(caminho), js);
   if (dif.length) {
     falhas++;
@@ -47,7 +47,7 @@ for (const f of ficheiros) {
 
 // O modelo vazio tem de ser recusado.
 try {
-  extrair(lerLivro(fs.readFileSync(path.join(RAIZ, "MODELOS", "Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx")), XLSX), contrato, XLSX);
+  extrair(lerLivro(fs.readFileSync(path.join(RAIZ, "MODELOS", "Modelo_Diagnostico_Carteira_v11.3_RevRankingISIN.xlsx")), XLSX, contrato), contrato, XLSX);
   console.log("FALHOU  modelo por calcular não foi recusado");
   falhas++;
 } catch (e) {

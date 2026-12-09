@@ -74,6 +74,11 @@
     font-family: var(--numeros); font-size: 1.6rem; color: var(--caneta); pointer-events: none;
   }
   body.a-arrastar .largar { display: grid; }
+  .a-ler-aviso {
+    position: fixed; inset: 0; display: none; place-items: center; z-index: 11;
+    background: rgba(236, 238, 233, .88); font-family: var(--numeros); font-size: 1.5rem; color: var(--caneta);
+  }
+  body.a-ler .a-ler-aviso { display: grid; cursor: progress; }
 
   /* ---------- carteira carregada ---------- */
   .area {
@@ -158,6 +163,7 @@
 </head>
 <body>
 <div class="largar" aria-hidden="true">Largue o ficheiro para o ler</div>
+<div class="a-ler-aviso" role="status" aria-live="polite">A ler o ficheiro. Pode demorar alguns segundos…</div>
 
 <header class="topo">
   <h1>Relatório de carteira</h1>

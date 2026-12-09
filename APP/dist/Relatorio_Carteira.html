@@ -74,6 +74,11 @@
     font-family: var(--numeros); font-size: 1.6rem; color: var(--caneta); pointer-events: none;
   }
   body.a-arrastar .largar { display: grid; }
+  .a-ler-aviso {
+    position: fixed; inset: 0; display: none; place-items: center; z-index: 11;
+    background: rgba(236, 238, 233, .88); font-family: var(--numeros); font-size: 1.5rem; color: var(--caneta);
+  }
+  body.a-ler .a-ler-aviso { display: grid; cursor: progress; }
 
   /* ---------- carteira carregada ---------- */
   .area {
@@ -158,6 +163,7 @@
 </head>
 <body>
 <div class="largar" aria-hidden="true">Largue o ficheiro para o ler</div>
+<div class="a-ler-aviso" role="status" aria-live="polite">A ler o ficheiro. Pode demorar alguns segundos…</div>
 
 <header class="topo">
   <h1>Relatório de carteira</h1>
@@ -530,12 +536,27 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     };
   }
 
-  // Lê os bytes do ficheiro. cellNF guarda o formato de cada célula, necessário para reconhecer datas.
-  function lerLivro(bytes, XLSX) {
-    return XLSX.read(bytes, { type: "array", cellNF: true });
+  // Folhas do modelo que o contrato usa (as outras não são lidas, o que poupa tempo).
+  function folhasDoContrato(contrato) {
+    const f = new Set();
+    for (const c of contrato.campos) {
+      f.add(c.origem.split("!")[0]);
+      if (c.minimo_se) f.add(c.minimo_se.split("!")[0]);
+    }
+    for (const t of contrato.tabelas) f.add(t.origem.split("!")[0]);
+    for (const l of contrato.listas) f.add(l.folha);
+    return [...f];
   }
 
-  const api = { extrair, lerLivro, ExcelNaoCalculado, CarteiraVazia };
+  // Lê os bytes do ficheiro. cellNF guarda o formato de cada célula, necessário para reconhecer
+  // datas. Com o contrato, só lê as folhas usadas e dispensa fórmulas e texto formatado.
+  function lerLivro(bytes, XLSX, contrato) {
+    const opcoes = { type: "array", cellNF: true };
+    if (contrato) Object.assign(opcoes, { sheets: folhasDoContrato(contrato), cellFormula: false, cellHTML: false, cellText: false });
+    return XLSX.read(bytes, opcoes);
+  }
+
+  const api = { extrair, lerLivro, folhasDoContrato, ExcelNaoCalculado, CarteiraVazia };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Extrator = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -1518,9 +1539,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (!/\.xlsx$/i.test(ficheiro.name)) {
       return mostrarErro("Este ficheiro não é um Excel .xlsx.", "Abra o modelo de diagnóstico gravado no Excel.");
     }
+    document.body.classList.add("a-ler");
+    // Dá tempo ao browser para mostrar o aviso antes da leitura, que bloqueia a página uns segundos.
+    await new Promise((r) => setTimeout(r, 50));
     try {
       const bytes = new Uint8Array(await ficheiro.arrayBuffer());
-      const livro = Extrator.lerLivro(bytes, XLSX);
+      const livro = Extrator.lerLivro(bytes, XLSX, window.CONTRATO);
       const d = Extrator.extrair(livro, window.CONTRATO, XLSX);
       d.meta.ficheiro = ficheiro.name;
       d.meta.ficheiro_sha256 = await sha256(bytes);
@@ -1540,6 +1564,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         mostrarErro("Não foi possível ler o ficheiro.", err.message);
         console.error(err);
       }
+    } finally {
+      document.body.classList.remove("a-ler");
     }
   }
 
@@ -1710,6 +1736,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const botao = $("gerar");
     botao.disabled = true;
     $("estado-gerar").textContent = "A gerar o PowerPoint…";
+    await new Promise((r) => setTimeout(r, 50));
     try {
       const codigo = codigoLimpo() || null;
       const pres = GeradorPPTX.construir(PptxGenJS, dados, window.MARCA, externosAtuais(), codigo, escolhas);
