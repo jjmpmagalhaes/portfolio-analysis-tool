@@ -119,5 +119,7 @@
   a página lê a colagem e preenche o modelo (APP/src/posicoes.js).
 - Nunca pedir nem guardar dados reais de clientes: exemplos sempre fictícios.
   A tabela copiada da plataforma traz ligações com o número do cliente.
-- Próximo passo: confirmar «Colar posições» no Excel do banco; depois, o PDF de
-  performance com um PDF fictício do mesmo formato.
+- O modelo v11.3 RevIA é o RevRankingISIN mais a folha de texto «Instruções IA»
+  (MODELOS/criar_rev_ia.py). O RevRankingISIN continua a ser a referência validada.
+- Próximo passo: testar o preenchimento por IA (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md)
+  e o controlo de integridade na página; depois, o PDF de performance.

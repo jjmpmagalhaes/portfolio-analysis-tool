@@ -1,12 +1,13 @@
 # Instruções para uma IA preencher o modelo
 
-Texto para colar numa IA autorizada pelo banco (por exemplo, o Copilot com a conta do
-trabalho), junto com o **modelo v11.3 limpo** e a **tabela de posições** copiada da
-plataforma. Estado: **em teste** (2026-12-09). Não está validado.
+Como pedir a uma IA autorizada pelo banco (por exemplo, o Copilot com a conta do trabalho)
+que preencha o **modelo v11.3 limpo** com a **tabela de posições** copiada da plataforma. Estado: **em teste** (2026-12-09). Não está validado.
 
 Antes de usar:
 
-- Usar apenas a IA autorizada pelo banco. A tabela de posições é informação do cliente.
+- Usar apenas a IA autorizada pelo banco.
+- Colar a tabela só como texto (Ctrl+Shift+V): a cópia da plataforma traz, escondidas,
+  ligações com o número do cliente.
 - Nunca enviar o nome do cliente. Usar só o código de cliente.
 - Depois, largar o Excel devolvido na página: a página confirma se está calculado e mostra
   as pendências. Rever sempre as classificações feitas pela IA.
@@ -15,9 +16,27 @@ Antes de usar:
 
 ## Texto a colar na IA
 
+Com o modelo **v11.3 RevIA** (as regras estão dentro do ficheiro, na folha «Instruções IA»):
+
 ```text
-Vais preencher uma cópia do ficheiro Excel em anexo (modelo de diagnóstico de carteira
-v11.3), com a tabela de posições que colo no fim. Devolve o ficheiro .xlsx preenchido.
+Segue as instruções da folha «Instruções IA» do Excel em anexo e devolve o ficheiro
+preenchido.
+Código de cliente: <CÓDIGO>
+Liquidez em conta (EUR): <valor, ou «não indicado»>
+Tabela de posições:
+<colar aqui a tabela copiada da plataforma, com Ctrl+Shift+V (só texto)>
+```
+
+Com um modelo sem essa folha, colar também o conteúdo da secção seguinte.
+
+## Conteúdo da folha «Instruções IA»
+
+Fonte única do texto da folha: `MODELOS/criar_rev_ia.py` lê este bloco.
+
+```text
+INSTRUÇÕES PARA UMA IA PREENCHER ESTE MODELO
+Preenche uma cópia deste ficheiro com a tabela de posições indicada na conversa.
+Devolve o ficheiro .xlsx preenchido.
 
 REGRAS OBRIGATÓRIAS
 1. Escreve só nas células indicadas abaixo. Não alteres fórmulas, folhas, nomes, tabelas,
@@ -77,15 +96,7 @@ NO FIM, além do ficheiro, escreve uma lista curta:
 - posições escritas e total;
 - instrumentos acrescentados às bases, com as classificações que tens menos certeza;
 - tudo o que deixaste vazio e porquê.
-
-DADOS
-Código de cliente: <CÓDIGO>
-Liquidez em conta (EUR): <valor, ou «não indicado»>
-Tabela de posições:
-<colar aqui a tabela copiada da plataforma>
 ```
-
----
 
 ## O que verificar no ficheiro devolvido
 

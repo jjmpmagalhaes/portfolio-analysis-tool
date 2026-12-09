@@ -2,6 +2,23 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-09 — Modelo v11.3 RevIA (instruções para IA dentro do Excel)
+
+### Adicionado
+
+- `MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevIA.xlsx`: o RevRankingISIN com uma folha de
+  texto «Instruções IA» no fim, para uma IA autorizada preencher o modelo sem tocar nas
+  fórmulas. Criado por `MODELOS/criar_rev_ia.py` a partir de
+  `DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md`.
+
+### Verificado
+
+- Só mudam as 4 listas internas de folhas (workbook, relações, tipos de conteúdo, app);
+  todas as outras partes do ficheiro são iguais byte a byte, incluindo fórmulas e gráficos.
+- Pré-teste LibreOffice com a carteira DEMO mista: 321 803 fórmulas, 0 erros, e o extrator
+  dá exatamente o mesmo resultado que no RevRankingISIN. «Colar posições» funciona com a RevIA.
+- Falta: abrir no Excel do banco e confirmar que abre sem mensagem de reparação.
+
 ## 2026-12-09 — Colar posições da plataforma
 
 ### Adicionado

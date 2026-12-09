@@ -132,6 +132,8 @@ um PowerPoint sem pedidos à rede.
       (1.º teste no banco: 0 de 8). Em teste: uma IA autorizada preenche o modelo e as bases
       (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md). Alternativa: a IA só classifica os ISIN em
       falta e a página escreve no modelo, sem dados do cliente nem risco para as fórmulas.
+- [x] Modelo v11.3 RevIA com a folha «Instruções IA» (cálculos iguais ao RevRankingISIN;
+      falta abrir no Excel do banco).
 - [ ] Página: confirmar que um Excel devolvido por uma IA tem as fórmulas e os gráficos intactos.
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
 - [ ] Performance: ler o PDF de performance na página e usar os gráficos do banco no
