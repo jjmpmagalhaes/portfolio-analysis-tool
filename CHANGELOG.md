@@ -13,25 +13,28 @@ Histórico resumido das alterações ao projeto.
   classificações com fonte «IA» para rever, assinalando valores fora das listas do modelo.
 - `APP/tests/test_integridade.py`: quatro ficheiros estragados de propósito são apanhados;
   o íntegro passa.
-- Instruções da IA (e folha da RevIA): as linhas novas das bases têm de ficar dentro das
+- Instruções da IA: as linhas novas das bases têm de ficar dentro das
   tabelas do Excel, com as fórmulas copiadas.
 
-## 2026-12-09 — Modelo v11.3 RevIA (instruções para IA dentro do Excel)
+## 2026-12-09 — Modelo v11.3 RevPromptIA (prompt da IA revisto)
 
-### Adicionado
+### Alterado
 
-- `MODELOS/Modelo_Diagnostico_Carteira_v11.3_RevIA.xlsx`: o RevRankingISIN com uma folha de
-  texto «Instruções IA» no fim, para uma IA autorizada preencher o modelo sem tocar nas
-  fórmulas. Criado por `MODELOS/criar_rev_ia.py` a partir de
-  `DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md`.
+- O prompt para a IA, que já existia em Instruções!A40, passa a incluir: a linha «Total» da
+  plataforma não é uma posição, nunca o nome do cliente, o que vai em cada coluna de
+  Importação, os instrumentos em falta nas bases dentro das tabelas do Excel (com as listas
+  de validação e a fonte «Classificação por IA, a confirmar»), o país da empresa e não o do
+  prefixo do ISIN, e a lista das classificações menos certas no resumo. D19 lembra o
+  Ctrl+Shift+V. Texto em `DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md`; modelo gerado por
+  `MODELOS/criar_rev_prompt_ia.py`.
+- Retirada a revisão RevIA (folha «Instruções IA» a mais), que duplicava o prompt da A40.
 
 ### Verificado
 
-- Só mudam as 4 listas internas de folhas (workbook, relações, tipos de conteúdo, app);
-  todas as outras partes do ficheiro são iguais byte a byte, incluindo fórmulas e gráficos.
-- Pré-teste LibreOffice com a carteira DEMO mista: 321 803 fórmulas, 0 erros, e o extrator
-  dá exatamente o mesmo resultado que no RevRankingISIN. «Colar posições» funciona com a RevIA.
-- Falta: abrir no Excel do banco e confirmar que abre sem mensagem de reparação.
+- Só mudam as células A40 e D19 e a altura da linha 19 da folha Instruções; o resto do
+  ficheiro é igual byte a byte. Pré-teste LibreOffice com a carteira DEMO mista: 321 803
+  fórmulas, 0 erros, extração igual à referência. «Colar posições» funciona com este modelo.
+- Falta: abrir no Excel do banco.
 
 ## 2026-12-09 — Colar posições da plataforma
 

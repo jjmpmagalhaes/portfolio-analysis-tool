@@ -132,11 +132,11 @@ um PowerPoint sem pedidos à rede.
       (1.º teste no banco: 0 de 8). Em teste: uma IA autorizada preenche o modelo e as bases
       (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md). Alternativa: a IA só classifica os ISIN em
       falta e a página escreve no modelo, sem dados do cliente nem risco para as fórmulas.
-- [x] Modelo v11.3 RevIA com a folha «Instruções IA» (cálculos iguais ao RevRankingISIN;
-      falta abrir no Excel do banco).
+- [x] Modelo v11.3 RevPromptIA: prompt da IA (Instruções!A40) revisto, sem folha a mais;
+      cálculos iguais ao RevRankingISIN (falta abrir no Excel do banco).
 - [x] Página: controlo de integridade do Excel largado (fórmulas, folhas, gráficos, linhas
       fora das tabelas das bases, classificações por IA a rever).
-- [ ] Testar no banco o preenchimento por IA com o modelo RevIA (carteira hipotética).
+- [ ] Testar no banco o preenchimento por IA com o modelo RevPromptIA (carteira hipotética).
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
 - [ ] Performance: ler o PDF de performance na página e usar os gráficos do banco no
       PowerPoint. Construir com um PDF fictício com o mesmo formato. Por esclarecer: no PDF,

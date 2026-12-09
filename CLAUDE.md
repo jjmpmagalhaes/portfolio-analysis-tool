@@ -119,9 +119,11 @@
   a página lê a colagem e preenche o modelo (APP/src/posicoes.js).
 - Nunca pedir nem guardar dados reais de clientes: exemplos sempre fictícios.
   A tabela copiada da plataforma traz ligações com o número do cliente.
-- O modelo v11.3 RevIA é o RevRankingISIN mais a folha de texto «Instruções IA»
-  (MODELOS/criar_rev_ia.py). O RevRankingISIN continua a ser a referência validada.
+- O modelo a usar é o v11.3 RevPromptIA: o RevRankingISIN com o prompt da IA revisto
+  em Instruções!A40 e D19 (MODELOS/criar_rev_prompt_ia.py; texto em
+  DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md). Os cálculos são os do RevRankingISIN, que
+  continua a ser a referência validada. As instruções para a IA ficam só no modelo.
 - A página verifica a integridade do Excel largado (APP/src/integridade.js). As bases do
   modelo são tabelas do Excel: linhas escritas abaixo do fim da tabela não são vistas.
-- Próximo passo: testar no banco o preenchimento por IA com a RevIA
-  (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md); depois, o PDF de performance.
+- Próximo passo: testar no banco o preenchimento por IA com a RevPromptIA; depois,
+  o PDF de performance.
