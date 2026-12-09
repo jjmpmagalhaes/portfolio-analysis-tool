@@ -1,0 +1,8 @@
+Nome	PRA	ISIN	Ticker	Qnt.	Qnt.Liquidar	Moeda	Custo Médio	Variação	Última cotação	Data/Hora	Valor moeda Original	Valor €	Variação Intraday	Ativo
+[SoFi Technologies Inc](https://exemplo.invalid/Login/As?username=&clientId=000000&to=/Ordens/US83406F1021)	NSK	US83406F1021	SOFI	1.000,00	0,00	USD	8.5	67,06%	14,20	09/12/2026 15:58:02	14.200,00	13.064,00€	-1,50%	A
+[Lloyds Banking Group PLC ADR](https://exemplo.invalid/Login/As?username=&clientId=000000&to=/Ordens/US5394391099)	NSK	US5394391099	LYG	3.000,00	0,00	USD	2.95	15,25%	3,40	09/12/2026 15:58:02	10.200,00	9.384,00€	0,93%	A
+[Vanguard S&P 500 ETF](https://exemplo.invalid/Login/As?username=&clientId=000000&to=/Ordens/IE00B3XXRP09)	LOX	IE00B3XXRP09	VUSA	400,00	0,00	EUR	92	14,13%	105,00	09/12/2026 16:09:13		42.000,00€	1,89%	ETF
+[Allianz Global Artificial Intelligence](https://exemplo.invalid/Login/As?username=&clientId=000000&to=/Ordens/LU1548497772)	LUX	LU1548497772	LU1548497772	150,00	0,00	EUR	210.5	27,51%	268,40	08/12/2026		40.260,00€	-4,21%	UP
+[BAE Systems PLC](https://exemplo.invalid/Login/As?username=&clientId=000000&to=/Ordens/GB0002634946)	BLD	GB0002634946	BA	500,00	0,00	GBX	1820.4	16,35%	2.118,00	09/12/2026 15:56:39	1.059.000,00	12.178,50€	0,50%	A
+[Exemplo ISIN com erro SA](https://exemplo.invalid/Login/As?username=&clientId=000000&to=/Ordens/US83406F1022)	NSK	US83406F1022	EXIE	100,00	0,00	USD	20	25,00%	25,00	09/12/2026 15:58:02	2.500,00	2.300,00€	0,00%	A
+Total	119.186,50€

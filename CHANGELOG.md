@@ -2,6 +2,19 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-09 — Colar posições da plataforma
+
+### Adicionado
+
+- [APP/src/posicoes.js](APP/src/posicoes.js): a página lê a tabela de posições copiada da
+  plataforma, retira as ligações (que trazem identificadores internos), verifica ISIN,
+  quantidade × cotação, variação e soma = Total, e cria uma cópia preenchida do modelo
+  (Importação A:J, W e R6; data, referência e liquidez). Recusa um modelo já preenchido.
+- [TESTES/FIXTURES/POSICOES_colagem_ficticia.txt](TESTES/FIXTURES/POSICOES_colagem_ficticia.txt):
+  colagem fictícia com uma linha em GBX e um ISIN errado de propósito.
+- Testes: `APP/tests/test_posicoes.py` e `APP/tests/test_colar_ecra.py` (de ponta a ponta,
+  com recálculo LibreOffice: 321 803 fórmulas, 0 erros).
+
 ## 2026-12-09 — PowerPoint gerado na página
 
 ### Adicionado

@@ -1,0 +1,243 @@
+/*
+ * Posições coladas da plataforma: leitura, verificações e preenchimento do modelo Excel.
+ *
+ * 1. lerColagem(texto ou html) -> { linhas, total, avisos }
+ *    Aceita a tabela copiada da plataforma (colunas separadas por tabulação, ou tabela HTML).
+ *    Retira ligações e endereços (podem conter identificadores internos do cliente).
+ * 2. Cada linha leva verificações: ISIN (dígito de controlo), quantidade × cotação = valor,
+ *    variação = cotação / custo − 1; e no fim, soma dos valores = Total.
+ * 3. preencherModelo(bytes, colagem, extras, JSZip) -> bytes de uma cópia do modelo com a folha
+ *    Importação preenchida (A:J, W, R6) e a data e referência nas Instruções. Edita o XML
+ *    diretamente, para preservar gráficos e fórmulas; o Excel recalcula ao abrir.
+ */
+(function (raiz) {
+  "use strict";
+
+  // ---------- texto ----------
+  const semAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const chave = (s) => semAcentos(String(s || "")).toLowerCase().replace(/€/g, "eur").replace(/[^a-z0-9]/g, "");
+  const limpar = (s) => String(s ?? "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")   // [Nome](ligação) -> Nome
+    .replace(/https?:\/\/\S+/g, "")             // qualquer endereço restante
+    .replace(/\s+/g, " ").trim();
+
+  const COLUNAS = {
+    nome: ["nome"], praca: ["pra", "praca"], isin: ["isin"], ticker: ["ticker"], quantidade: ["qnt", "quantidade"],
+    qnt_liquidar: ["qntliquidar"], moeda: ["moeda"], custo: ["customedio"], variacao: ["variacao"],
+    cotacao: ["ultimacotacao"], data_hora: ["datahora"], valor_original: ["valormoedaoriginal"],
+    valor_eur: ["valoreur", "valor"], variacao_dia: ["variacaointraday"], ativo: ["ativo"],
+  };
+
+  // ---------- números ----------
+  /* Formato pt-PT: 1.309,63 / 30,00 / -1,50% / 36.114,36€. Vazio -> null. */
+  function numPt(s) {
+    const t = String(s ?? "").replace(/[€%\s]/g, "");
+    if (!t) return null;
+    const n = Number(t.replace(/\./g, "").replace(",", "."));
+    return Number.isFinite(n) ? n : NaN;
+  }
+  /* O custo médio vem com ponto decimal (690.1). Se trouxer vírgula, segue o formato pt-PT. */
+  function numCusto(s) {
+    const t = String(s ?? "").replace(/[€\s]/g, "");
+    if (!t) return null;
+    if (t.includes(",")) return numPt(t);
+    const n = Number(t);
+    return Number.isFinite(n) ? n : NaN;
+  }
+  const pct = (s) => { const n = numPt(s); return n === null || Number.isNaN(n) ? n : n / 100; };
+
+  // ---------- ISIN ----------
+  function isinValido(isin) {
+    if (!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(isin || "")) return false;
+    const digitos = isin.split("").map((c) => (/[0-9]/.test(c) ? c : String(c.charCodeAt(0) - 55))).join("");
+    let soma = 0;
+    for (let i = 0; i < digitos.length; i++) {
+      let d = Number(digitos[digitos.length - 1 - i]);
+      if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; }
+      soma += d;
+    }
+    return soma % 10 === 0;
+  }
+
+  // ---------- leitura ----------
+  function tabelaDeHtml(html) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const t = doc.querySelector("table");
+    if (!t) return null;
+    return Array.from(t.querySelectorAll("tr")).map((tr) => Array.from(tr.querySelectorAll("th,td")).map((c) => c.textContent));
+  }
+
+  function lerColagem(entrada, html) {
+    let celulas = html && typeof DOMParser !== "undefined" ? tabelaDeHtml(html) : null;
+    if (!celulas) celulas = String(entrada || "").split(/\r?\n/).filter((l) => l.trim()).map((l) => l.split("\t"));
+    celulas = celulas.map((l) => l.map(limpar));
+
+    const iCab = celulas.findIndex((l) => l.map(chave).includes("isin"));
+    if (iCab < 0) throw new Error("Não encontrei o cabeçalho da tabela (a linha com «ISIN»). Copie a tabela inteira, incluindo os títulos das colunas.");
+    const cab = celulas[iCab].map(chave);
+    const col = {};
+    for (const [campo, nomes] of Object.entries(COLUNAS)) {
+      const j = cab.findIndex((c) => nomes.includes(c));
+      if (j >= 0) col[campo] = j;
+    }
+    for (const obrig of ["nome", "isin", "quantidade", "moeda", "valor_eur"])
+      if (!(obrig in col)) throw new Error(`Falta a coluna «${obrig}» na tabela colada.`);
+
+    const linhas = [];
+    let total = null;
+    for (const l of celulas.slice(iCab + 1)) {
+      if (/^total$/i.test(l[0] || "")) {
+        total = numPt(l.slice(1).find((v) => v) || "");
+        continue;
+      }
+      const v = (campo) => (campo in col ? l[col[campo]] ?? "" : "");
+      if (!v("nome") && !v("isin")) continue;
+      linhas.push(verificar({
+        nome: v("nome"), praca: v("praca"), isin_apresentado: v("isin").toUpperCase(), ticker: v("ticker"),
+        quantidade: numPt(v("quantidade")), qnt_liquidar: numPt(v("qnt_liquidar")), moeda: v("moeda").toUpperCase(),
+        custo: numCusto(v("custo")), variacao: pct(v("variacao")), cotacao: numPt(v("cotacao")), data_hora: v("data_hora"),
+        valor_original: numPt(v("valor_original")), valor_eur: numPt(v("valor_eur")), ativo: v("ativo"),
+      }));
+    }
+
+    const avisos = [];
+    const soma = linhas.reduce((a, x) => a + (Number.isFinite(x.valor_eur) ? x.valor_eur : 0), 0);
+    if (!linhas.length) avisos.push("Não foram encontradas posições na tabela colada.");
+    if (total === null) avisos.push("A tabela não traz a linha «Total»: não foi possível confirmar a soma.");
+    else if (Math.abs(soma - total) > 0.02) avisos.push(`A soma das posições (${fmt(soma)} €) não coincide com o Total da tabela (${fmt(total)} €).`);
+    return { linhas, total, soma, avisos, data_referencia: dataMaisRecente(linhas) };
+  }
+
+  const fmt = (n) => n.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ | /g, ".");
+  const proximo = (a, b, rel = 0.0005, abs = 0.02) => Math.abs(a - b) <= Math.max(abs, Math.abs(b) * rel);
+
+  function verificar(p) {
+    const notas = [];
+    p.isin = isinValido(p.isin_apresentado) ? p.isin_apresentado : "";
+    if (!p.isin) notas.push(p.isin_apresentado ? `ISIN apresentado inválido (${p.isin_apresentado}): confirmar.` : "ISIN em falta.");
+    for (const [campo, nome] of [["quantidade", "Quantidade"], ["valor_eur", "Valor €"], ["custo", "Custo médio"], ["variacao", "Variação"]])
+      if (p[campo] === null) notas.push(`${nome} em falta.`);
+      else if (Number.isNaN(p[campo])) { notas.push(`${nome} ilegível.`); p[campo] = null; }
+    const q = p.quantidade, c = p.cotacao;
+    if (Number.isFinite(q) && Number.isFinite(c)) {
+      if (Number.isFinite(p.valor_original)) {
+        if (!proximo(q * c, p.valor_original)) notas.push(`Quantidade × cotação (${fmt(q * c)}) não coincide com o valor em ${p.moeda} (${fmt(p.valor_original)}).`);
+      } else if (p.moeda === "EUR" && Number.isFinite(p.valor_eur)) {
+        if (!proximo(q * c, p.valor_eur)) notas.push(`Quantidade × cotação (${fmt(q * c)}) não coincide com o valor em € (${fmt(p.valor_eur)}).`);
+      }
+    }
+    if (Number.isFinite(p.custo) && p.custo > 0 && Number.isFinite(c) && Number.isFinite(p.variacao)
+      && Math.abs(c / p.custo - 1 - p.variacao) > 0.0002)
+      notas.push(`Variação (${fmt(p.variacao * 100)}%) não coincide com cotação / custo médio.`);
+    if (p.moeda === "GBX") notas.push("Cotação e custo em pence (GBX).");
+    p.notas = notas;
+    p.ok = !notas.some((n) => !n.startsWith("Cotação e custo em pence"));
+    return p;
+  }
+
+  function dataMaisRecente(linhas) {
+    const datas = linhas.map((l) => /(\d{2})\/(\d{2})\/(\d{4})/.exec(l.data_hora)).filter(Boolean).map((m) => `${m[3]}-${m[2]}-${m[1]}`);
+    return datas.sort().pop() || null;
+  }
+
+  // ---------- preenchimento do modelo ----------
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const serial = (iso) => Math.round((Date.UTC(...iso.split("-").map((x, i) => Number(x) - (i === 1 ? 1 : 0))) - Date.UTC(1899, 11, 30)) / 864e5);
+
+  function celula(ref, estilo, v) {
+    const s = estilo ? ` s="${estilo}"` : "";
+    if (typeof v === "number") return `<c r="${ref}"${s}><v>${v}</v></c>`;
+    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+  }
+
+  /* Escreve valores numa folha. Só aceita células de entrada vazias (sem fórmula). */
+  function escrever(xml, valores, folha) {
+    for (const [ref, v] of Object.entries(valores)) {
+      if (v === null || v === undefined || v === "") continue;
+      const re = new RegExp(`<c r="${ref}"(?: s="(\\d+)")?(?: t="\\w+")?\\s*(?:/>|>([\\s\\S]*?)</c>)`);
+      const m = re.exec(xml);
+      if (!m) throw new Error(`O modelo não tem a célula ${folha}!${ref}. Use o modelo v11.3 limpo.`);
+      if (m[2] && m[2].includes("<f")) throw new Error(`${folha}!${ref} tem uma fórmula: o ficheiro não é o modelo esperado.`);
+      xml = xml.slice(0, m.index) + celula(ref, m[1], v) + xml.slice(m.index + m[0].length);
+    }
+    return xml;
+  }
+
+  async function caminhoDaFolha(zip, nome) {
+    const wb = await zip.file("xl/workbook.xml").async("string");
+    const m = new RegExp(`<sheet [^>]*name="${nome}"[^>]*r:id="(rId\\d+)"`).exec(wb);
+    if (!m) throw new Error(`O ficheiro não tem a folha «${nome}». Use o modelo de diagnóstico v11.3.`);
+    const rels = await zip.file("xl/_rels/workbook.xml.rels").async("string");
+    const alvo = new RegExp(`<Relationship [^>]*Id="${m[1]}"[^>]*Target="([^"]+)"`).exec(rels)
+      || new RegExp(`<Relationship [^>]*Target="([^"]+)"[^>]*Id="${m[1]}"`).exec(rels);
+    return "xl/" + alvo[1].replace(/^\/?xl\//, "");
+  }
+
+  const MAX_LINHAS = 250; // Importação, linhas 2 a 251
+
+  async function preencherModelo(bytes, colagem, extras, JSZip) {
+    const { linhas, total, data_referencia } = colagem;
+    if (linhas.length > MAX_LINHAS) throw new Error(`O modelo aceita até ${MAX_LINHAS} posições.`);
+    const zip = await JSZip.loadAsync(bytes);
+    const pImp = await caminhoDaFolha(zip, "Importação");
+    const pIns = await caminhoDaFolha(zip, "Instruções");
+    const pLiq = await caminhoDaFolha(zip, "Liquidez");
+
+    let imp = await zip.file(pImp).async("string");
+    // O modelo tem de vir vazio: não misturar posições de duas carteiras.
+    const a2 = /<c r="A2"(?: s="\d+")?(?: t="\w+")?\s*(\/>|>[\s\S]*?<\/c>)/.exec(imp);
+    if (a2 && a2[1] !== "/>") throw new Error("O modelo já tem posições na folha Importação. Use o modelo limpo.");
+
+    const data = extras.data_referencia || data_referencia;
+    const valores = {};
+    linhas.forEach((p, i) => {
+      const r = i + 2;
+      const nota = p.notas.join(" ");
+      Object.assign(valores, {
+        [`A${r}`]: p.nome, [`B${r}`]: p.isin, [`C${r}`]: p.moeda, [`D${r}`]: p.quantidade, [`E${r}`]: p.custo,
+        [`F${r}`]: p.valor_eur, [`G${r}`]: p.variacao, [`H${r}`]: p.ticker || p.isin_apresentado,
+        [`J${r}`]: nota,
+        [`W${r}`]: `Colado da plataforma. Praça ${p.praca || "—"}; tipo ${p.ativo || "—"}; cotação ${p.cotacao ?? "—"} ${p.moeda} em ${p.data_hora || "data por confirmar"}`
+          + (p.qnt_liquidar ? `; quantidade a liquidar ${p.qnt_liquidar}` : "") + ".",
+      });
+    });
+    if (total !== null) valores.R6 = total;
+    imp = escrever(imp, valores, "Importação");
+    zip.file(pImp, imp);
+
+    let ins = await zip.file(pIns).async("string");
+    const vIns = { D5: (extras.codigo || "CÓDIGO_CLIENTE") + " · posições coladas da plataforma" };
+    if (data) Object.assign(vIns, { J5: serial(data), D7: serial(data) });
+    if (Number.isFinite(extras.liquidez)) {
+      Object.assign(vIns, { D8: "Saldos fornecidos", D9: extras.liquidez });
+      if (total !== null) vIns.J8 = Math.round((total + extras.liquidez) * 100) / 100;
+    }
+    // D8 já tem «Por confirmar»: substituir só quando há saldo indicado.
+    ins = escrever(ins.replace(/<c r="D8"( s="\d+")? t="inlineStr"><is><t xml:space="preserve">Por confirmar<\/t><\/is><\/c>/,
+      (m0, s) => (vIns.D8 ? `<c r="D8"${s || ""}/>` : m0)), vIns, "Instruções");
+    zip.file(pIns, ins);
+
+    if (Number.isFinite(extras.liquidez)) {
+      let liq = await zip.file(pLiq).async("string");
+      liq = escrever(liq, {
+        A7: "Liquidez em conta (indicada pelo gestor)", B7: "EUR", C7: extras.liquidez,
+        E7: data ? serial(data) : null, F7: "Indicado na página de preparação", I7: extras.liquidez,
+      }, "Liquidez");
+      zip.file(pLiq, liq);
+    }
+
+    // Sem entradas de pasta no ZIP (podem impedir a abertura através do OneDrive ou do SharePoint).
+    const saida = new JSZip();
+    for (const f of Object.values(zip.files)) if (!f.dir) saida.file(f.name, await f.async("uint8array"), { createFolders: false });
+    return saida.generateAsync({ type: "uint8array", compression: "DEFLATE", compressionOptions: { level: 6 } });
+  }
+
+  function nomeModelo(codigo, data = new Date()) {
+    const dd = (n) => String(n).padStart(2, "0");
+    return `${codigo || "CÓDIGO_CLIENTE"}_Modelo_${dd(data.getDate())}${dd(data.getMonth() + 1)}${data.getFullYear()}.xlsx`;
+  }
+
+  const api = { lerColagem, preencherModelo, isinValido, numPt, numCusto, nomeModelo };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else raiz.Posicoes = api;
+})(typeof window !== "undefined" ? window : globalThis);

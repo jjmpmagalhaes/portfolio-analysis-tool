@@ -114,5 +114,10 @@
 - Aplicação no browser (APP/): fase 1 feita e testada em 2026-12-09. O extrator e o
   gerador da página coincidem com o Python nas 5 carteiras de teste
   (APP/tests/comparar_extrator.js e APP/tests/comparar_pptx.py).
-- Próximo passo: experimentar a página no PC do banco; depois, ler os PDFs de
-  carteira e de performance (aguarda exemplos anonimizados).
+- Página BiG testada no PC do banco em 2026-12-09 (Excel -> PowerPoint).
+- As posições só saem da plataforma por cópia da tabela (não há PDF nem Excel):
+  a página lê a colagem e preenche o modelo (APP/src/posicoes.js).
+- Nunca pedir nem guardar dados reais de clientes: exemplos sempre fictícios.
+  A tabela copiada da plataforma traz ligações com o número do cliente.
+- Próximo passo: confirmar «Colar posições» no Excel do banco; depois, o PDF de
+  performance com um PDF fictício do mesmo formato.

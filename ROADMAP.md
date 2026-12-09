@@ -125,8 +125,13 @@ um PowerPoint sem pedidos à rede.
         marca neutra e com um pacote de marca real. Composição n.d. corrigida nos
         diapositivos (Python e página).
   - [ ] Experimentar a página no PC do banco com uma carteira fictícia.
-- [ ] Importar extratos: ler o PDF da carteira (posições e liquidez) e o PDF de
-      performance na página, sem internet. Aguarda exemplos anonimizados.
+- [x] Posições: colar a tabela da plataforma (o extrato não sai em PDF nem Excel), com
+      verificações, e preencher uma cópia do modelo. Testado com dados fictícios e
+      LibreOffice. Falta confirmar no Excel do banco.
+- [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
+- [ ] Performance: ler o PDF de performance na página e usar os gráficos do banco no
+      PowerPoint. Construir com um PDF fictício com o mesmo formato. Por esclarecer: no PDF,
+      a rentabilidade anualizada total difere entre a tabela por classe e a tabela por ativo.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
       separado do código, mantido pela equipa; ISIN fora da base fica pendente.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.

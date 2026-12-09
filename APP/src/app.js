@@ -235,6 +235,74 @@
   }
   $("codigo").addEventListener("input", atualizarNome);
 
+  // ---------- colar posições da plataforma ----------
+
+  let colagem = null;
+  const fmtEur = (v) => (Number.isFinite(v) ? R.nf(v, 2) : "—");
+
+  $("colar").addEventListener("paste", (e) => {
+    e.preventDefault(); // o texto colado não fica na caixa: só a tabela lida, já sem ligações
+    const cd = e.clipboardData;
+    try {
+      colagem = Posicoes.lerColagem(cd.getData("text/plain"), cd.getData("text/html"));
+      mostrarColagem();
+    } catch (err) {
+      colagem = null;
+      ["passo-rever", "passo-modelo", "passo-final"].forEach((id) => { $(id).hidden = true; });
+      mostrarErro("Não foi possível ler a tabela colada.", err.message);
+    }
+  });
+
+  function mostrarColagem() {
+    esconderErro();
+    const c = colagem;
+    const problemas = c.linhas.filter((l) => !l.ok).length;
+    const partes = [`${c.linhas.length} posições, ${fmtEur(c.soma)} €.`];
+    if (!c.avisos.length) partes.push("A soma coincide com o Total da tabela.");
+    $("resumo-colagem").replaceChildren(...partes.map((t) => t + " "),
+      ...c.avisos.map((t) => el("span", { class: "pendente", text: t + " " })),
+      ...(problemas ? [el("span", { class: "pendente", text: `${problemas} linha(s) por confirmar: ficam assinaladas no Excel (coluna J).` })] : []));
+    $("linhas-colagem").replaceChildren(...c.linhas.map((l) => el("tr", {},
+      el("td", { text: l.nome }), el("td", { text: l.isin || l.isin_apresentado || "—" }),
+      el("td", { class: "num", text: fmtEur(l.valor_eur) }),
+      el("td", {}, l.notas.length ? el("span", { class: l.ok ? "bem" : "pendente", text: l.notas.join(" ") }) : el("span", { class: "bem", text: "Confere" })),
+    )));
+    if (c.data_referencia) $("data-colar").value = c.data_referencia;
+    if (!$("codigo-colar").value && $("codigo").value) $("codigo-colar").value = $("codigo").value;
+    $("passo-rever").hidden = false;
+    $("passo-modelo").hidden = false;
+    $("passo-final").hidden = true;
+    $("colar").placeholder = `Tabela lida (${c.linhas.length} posições). Para trocar, cole de novo aqui.`;
+  }
+
+  $("criar-modelo").addEventListener("click", () => $("modelo-colar").click());
+  $("modelo-colar").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f || !colagem) return;
+    const liqTxt = $("liquidez-colar").value.trim();
+    const liquidez = liqTxt ? Posicoes.numPt(liqTxt) : null;
+    if (liqTxt && !Number.isFinite(liquidez)) { $("estado-modelo").textContent = "A liquidez não é um número (ex.: 16.802,00)."; return; }
+    const codigo = $("codigo-colar").value.trim().toUpperCase().replace(/[^A-Z0-9_*-]/g, "") || null;
+    $("estado-modelo").textContent = "A preencher o modelo…";
+    $("criar-modelo").disabled = true;
+    await new Promise((r) => setTimeout(r, 50));
+    try {
+      const bytes = await Posicoes.preencherModelo(new Uint8Array(await f.arrayBuffer()), colagem,
+        { codigo, liquidez, data_referencia: $("data-colar").value || null }, JSZip);
+      const nome = Posicoes.nomeModelo(codigo);
+      descarregar(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), nome);
+      $("estado-modelo").textContent = `Excel criado: ${nome}. Veja as transferências do browser.`;
+      $("passo-final").hidden = false;
+      if (codigo) $("codigo").value = codigo;
+    } catch (err) {
+      console.error(err);
+      $("estado-modelo").textContent = "Não foi possível criar o Excel: " + err.message;
+    } finally {
+      $("criar-modelo").disabled = false;
+    }
+  });
+
   // ---------- gerar e guardar ----------
 
   function externosAtuais() {

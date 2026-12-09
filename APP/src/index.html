@@ -54,10 +54,10 @@
 
   /* ---------- estado vazio ---------- */
   .vazio {
-    max-width: 40rem; padding: clamp(3rem, 12vh, 8rem) clamp(1rem, 4vw, 3rem);
+    max-width: 60rem; padding: clamp(3rem, 12vh, 8rem) clamp(1rem, 4vw, 3rem);
   }
   .vazio h2 {
-    font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.25rem;
+    max-width: 38rem; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.1; font-weight: 400; margin-bottom: 1.25rem;
   }
   .vazio p { color: var(--tinta-suave); max-width: 34rem; }
   .vazio .linha { display: flex; gap: 1rem; align-items: center; margin: 1.75rem 0; flex-wrap: wrap; }
@@ -66,6 +66,27 @@
     max-width: 34rem; margin-top: 1.5rem;
   }
   .erro strong { display: block; }
+
+  /* colar posições */
+  .colar { margin-top: 3.5rem; border-top: 1px solid var(--traco); padding-top: 1.75rem; max-width: 52rem; }
+  .colar h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+  .passos { padding-left: 1.4rem; margin: 0; }
+  .passos > li { margin-bottom: 1.5rem; padding-left: .25rem; }
+  .passos > li::marker { font-family: var(--numeros); color: var(--caneta); }
+  .passos p { color: var(--tinta); max-width: none; }
+  #colar {
+    width: 100%; border: 1px dashed var(--caneta); border-radius: 2px; padding: .75rem; background: var(--folha);
+    resize: vertical; color: var(--tinta-suave);
+  }
+  .verificacoes { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--folha); }
+  .verificacoes th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--tinta); padding: .4rem .5rem; }
+  .verificacoes td { border-bottom: 1px solid var(--traco); padding: .4rem .5rem; vertical-align: top; }
+  .verificacoes .num { text-align: right; font-family: var(--numeros); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .verificacoes .bem { color: var(--tinta-suave); }
+  .grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1.5rem; }
+  .grelha input { width: 100%; border: 0; border-bottom: 1px solid var(--traco); padding: .35rem 0; background: transparent; color: var(--caneta); font-size: 1.05rem; }
+  .grelha input:focus { outline: none; border-bottom: 2px solid var(--caneta); }
+  #codigo-colar { text-transform: uppercase; }
 
   /* área de largar: a página inteira */
   .largar {
@@ -185,6 +206,38 @@
   </div>
   <p>O ficheiro é lido apenas neste computador. Nada é enviado nem guardado.</p>
   <div class="erro" id="erro" role="alert" hidden></div>
+
+  <section class="colar" aria-labelledby="titulo-colar">
+    <h3 id="titulo-colar">Ainda não tem o Excel? Comece pelas posições da plataforma</h3>
+    <ol class="passos">
+      <li>
+        <p>Na plataforma, selecione a tabela das posições com o rato, incluindo os títulos das colunas e a linha Total, e copie (Ctrl+C).</p>
+        <textarea id="colar" rows="3" placeholder="Clique aqui e cole (Ctrl+V)" aria-label="Colar a tabela de posições"></textarea>
+        <p class="ajuda">As ligações da plataforma são retiradas ao colar.</p>
+      </li>
+      <li id="passo-rever" hidden>
+        <p id="resumo-colagem"></p>
+        <table class="verificacoes">
+          <thead><tr><th>Posição</th><th>ISIN</th><th class="num">Valor €</th><th>Verificação</th></tr></thead>
+          <tbody id="linhas-colagem"></tbody>
+        </table>
+      </li>
+      <li id="passo-modelo" hidden>
+        <div class="grelha">
+          <label class="campo"><span>Código de cliente</span><input id="codigo-colar" autocomplete="off" spellcheck="false" placeholder="ex.: JP705123"></label>
+          <label class="campo"><span>Data de referência</span><input id="data-colar" type="date"></label>
+          <label class="campo"><span>Liquidez em conta (€)</span><input id="liquidez-colar" inputmode="decimal" placeholder="Vazio se não souber"></label>
+        </div>
+        <p>Escolha o modelo de diagnóstico v11.3 <strong>limpo</strong>. A página cria uma cópia preenchida; o original não é alterado.</p>
+        <input type="file" id="modelo-colar" accept=".xlsx" hidden>
+        <button class="botao principal" type="button" id="criar-modelo">Escolher o modelo e criar o Excel</button>
+        <p class="ajuda" id="estado-modelo" role="status"></p>
+      </li>
+      <li id="passo-final" hidden>
+        <p>Abra o Excel criado, espere que termine de calcular, grave e arraste-o para esta página.</p>
+      </li>
+    </ol>
+  </section>
 </main>
 
 <!-- Depois de abrir o ficheiro -->
@@ -251,6 +304,7 @@
 <!-- MARCA -->
 <!-- INLINE:extrair.js -->
 <!-- INLINE:regras.js -->
+<!-- INLINE:posicoes.js -->
 <!-- INLINE:gerar_pptx.js -->
 <!-- INLINE:app.js -->
 </body>

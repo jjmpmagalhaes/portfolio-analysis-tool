@@ -16,3 +16,11 @@ Todos os ficheiros usam carteiras fictícias.
 
 As carteiras DEMO não foram executadas no Excel. Serve para testar o extrator,
 não como validação do modelo.
+
+## POSICOES_colagem_ficticia.txt
+
+Tabela de posições no formato copiado da plataforma, com dados fictícios: quantidades,
+preços e câmbios inventados (USD 0,92 e GBX 0,0115 por pence). Os ISIN são de
+instrumentos públicos; a última linha tem um ISIN com o dígito de controlo errado, de
+propósito. As ligações usam `exemplo.invalid` e `clientId=000000`, para testar que a
+página as retira. Usada por `APP/tests/test_posicoes.py` e `APP/tests/test_colar_ecra.py`.
