@@ -1,18 +1,22 @@
 """Teste da página montada num browser real, sem internet.
 
 Verifica: a página abre sem erros, lê as carteiras de teste (botão e arrastar),
-os dados guardados coincidem com o extrator Python, e um Excel por calcular é recusado.
+os dados guardados coincidem com o extrator Python, o botão gera o PowerPoint
+e um Excel por calcular é recusado.
 
 Uso (depois de `node APP/build.js`):
     python APP/tests/test_pagina.py [pasta_para_capturas]
 Requer: pip install playwright && playwright install chromium
 """
 import asyncio
+import base64
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 from playwright.async_api import async_playwright
+from pptx import Presentation
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
@@ -46,10 +50,10 @@ def diferencas(a, b, caminho=""):
 
 async def largar(page, ficheiro: Path):
     """Simula arrastar o ficheiro para um ponto qualquer da página."""
-    dados = list(ficheiro.read_bytes())
+    dados = base64.b64encode(ficheiro.read_bytes()).decode()
     await page.evaluate(
-        """([nome, bytes]) => {
-            const f = new File([new Uint8Array(bytes)], nome);
+        """([nome, b64]) => {
+            const f = new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], nome);
             const dt = new DataTransfer(); dt.items.add(f);
             const alvo = document.elementFromPoint(window.innerWidth - 40, window.innerHeight - 40) || document.body;
             for (const tipo of ["dragenter", "dragover", "drop"])
@@ -110,6 +114,18 @@ async def main(capturas: Path | None):
             if dif or not nome_ok:
                 falhas.append(f.name)
                 print("    ", dif[:10])
+            # Botão «Gerar PowerPoint»: nome do ficheiro, código na capa e ficheiro sem pastas no ZIP.
+            async with page.expect_download(timeout=60000) as dl2:
+                await page.click("#gerar")
+            ppt = await dl2.value
+            prs = Presentation(await ppt.path())
+            capa = " ".join(sh.text_frame.text for sh in prs.slides[0].shapes if sh.has_text_frame)
+            pastas = [n for n in zipfile.ZipFile(await ppt.path()).namelist() if n.endswith("/")]
+            ppt_ok = ppt.suggested_filename.startswith("TC001_AnaliseCarteira_") and "TC001" in capa and not pastas
+            estado = await page.inner_text("#estado-gerar")
+            print(f"     PowerPoint: {ppt.suggested_filename}, {len(prs.slides)} diapositivos, estado: {estado}")
+            if not ppt_ok:
+                falhas.append(f"{f.name} PowerPoint")
             if capturas:
                 await page.screenshot(path=str(capturas / f"2_{f.stem}.png"), full_page=True)
 

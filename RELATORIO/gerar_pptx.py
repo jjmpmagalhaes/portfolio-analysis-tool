@@ -415,7 +415,23 @@ class Relatorio:
         return self.d["concentracao"]["ranking_minimo"]["valor"] is True
 
     def maior_pos(self):
-        return max(self.pos, key=lambda p: num(p.get("peso")) or 0) if self.pos else None
+        """Maior posição segundo o ranking por ISIN do modelo (validado), não a maior linha.
+
+        Devolve a primeira linha com esse nome (para instrumento e ISIN) e o campo de peso do
+        ranking, que pode ser um mínimo («≥»). None se o ranking não tiver nome."""
+        conc = self.d["concentracao"]["maior_posicao"]
+        nome = conc["nome"]["valor"]
+        if not nome:
+            return None
+        linha = next((p for p in self.pos if p.get("nome") == nome), {})
+        return {**linha, "nome": nome, "peso_campo": conc["peso"]}
+
+    def peso_maior(self, d=0) -> str:
+        return mostrar(self.maior_pos()["peso_campo"], lambda v: pct(v, d))
+
+    def cl_txt(self, nome, d=0) -> str:
+        """Peso de uma classe para mostrar: n.d. quando a composição não é conhecida."""
+        return pct(self.cl(nome), d) if self.composicao_conhecida() else "n.d."
 
     def fundos(self):
         return {f["isin"]: f for f in self.d["fundos"]}
@@ -530,13 +546,17 @@ class Relatorio:
             destaque.append("concentrada nas maiores posições")
         if fx:
             destaque.append("com exposição cambial sem cobertura")
-        msg = f"Carteira {perfil}" + (", mas " + " e ".join(destaque) if destaque else "")
+        base_msg = f"Carteira {perfil}" if self.composicao_conhecida() else "Carteira com composição por classe por confirmar"
+        msg = base_msg + (", mas " + " e ".join(destaque) if destaque else "")
         s = k.base("Sumário Executivo", msg)
-        pontos = [[perfil[0].upper() + perfil[1:], self.frase_composicao().capitalize() + "."]]
+        if self.composicao_conhecida():
+            pontos = [[perfil[0].upper() + perfil[1:], self.frase_composicao().capitalize() + "."]]
+        else:
+            pontos = [["Composição por confirmar", "Há posições sem classe atribuída no modelo."]]
         if mp:
             pontos.append(["Concentração",
                            f"As 3 maiores posições valem {mostrar(conc['top3']['peso'], lambda v: pct(v, 0))}. "
-                           f"A maior é {curto(mp['nome'])}, com {mostrar(conc['maior_posicao']['peso'], lambda v: pct(v, 0))}."])
+                           f"A maior é {curto(mp['nome'])}, com {self.peso_maior()}."])
         if fx:
             m, v = max(fx.items(), key=lambda kv: kv[1])
             pontos.append([f"{m} sem cobertura", f"{pct(v, 0)} da carteira depende do {m}, incluindo fundos e ETF cotados em EUR."])
@@ -561,7 +581,7 @@ class Relatorio:
         if fx:
             k.kpi(s, 10.8, 3.3, 2.1, 1.35, pct(sum(fx.values()), 0), "Exposição cambial sem cobertura", self.C["destaque"])
         else:
-            k.kpi(s, 10.8, 3.3, 2.1, 1.35, pct(self.cl("Obrigações"), 0), "Em obrigações", self.C["destaque"])
+            k.kpi(s, 10.8, 3.3, 2.1, 1.35, self.cl_txt("Obrigações"), "Em obrigações", self.C["destaque"])
         k.rect(s, 8.55, 4.85, 4.35, 1.25, self.C["tint"], redondo=True)
         k.text(s, 8.75, 4.97, 4.0, 1.05, [[("Para decidir na reunião", {"bold": True, "color": self.C["primaria"]})],
                "Se o perfil, o horizonte e as necessidades de liquidez do cliente pedem ajustes à carteira atual."], size=12)
@@ -598,7 +618,7 @@ class Relatorio:
         k, d = self.k, self.d
         mp = self.maior_pos()
         msg = f"Carteira de {mil(self.total)} em {len(self.pos)} títulos e liquidez" + \
-              (f", com {curto(mp['nome'])} como maior posição ({pct(mp['peso'], 0)})" if mp else "")
+              (f", com {curto(mp['nome'])} como maior posição ({self.peso_maior()})" if mp else "")
         s = k.base("Análise de Carteira | Visão Geral", msg)
         linhas, cores = [], {}
         for i, p in enumerate(d["posicoes"][:12]):
@@ -617,7 +637,7 @@ class Relatorio:
         liq = d["resumo"]["liquidez_peso"]
         k.kpi(s, 9.85, 1.7, 2.9, 1.05, mil(self.total), "Património total")
         k.kpi(s, 9.85, 2.9, 2.9, 1.05, f"{len(self.pos)} + {len(d['posicoes']) - len(self.pos)}", "Títulos + contas de liquidez")
-        k.kpi(s, 9.85, 4.1, 2.9, 1.05, pct(self.cl("Ações"), 0), "Exposição a ações (sem misto)")
+        k.kpi(s, 9.85, 4.1, 2.9, 1.05, self.cl_txt("Ações"), "Exposição a ações (sem misto)")
         k.kpi(s, 9.85, 5.3, 2.9, 1.05, mostrar(liq, lambda v: pct(v, 0)), "Liquidez em conta")
         extra = " Tabela limitada às 12 primeiras posições." if len(d["posicoes"]) > 12 else ""
         k.nota(s, self.fonte("* Variação face ao custo médio, em EUR, conforme o extrato." + extra))
@@ -625,7 +645,8 @@ class Relatorio:
     def exposicao(self):
         k, d = self.k, self.d
         s = k.base("Análise de Carteira | Exposição",
-                   f"Carteira {self.perfil_carteira()}: {self.frase_composicao()}")
+                   f"Carteira {self.perfil_carteira()}: {self.frase_composicao()}" if self.composicao_conhecida()
+                   else "Composição por classe por confirmar: há posições sem classe atribuída no modelo")
         cls = [(r, v) for r, v in self.classes.items() if v and v > 0.0005]
         paleta = [self.C["primaria"], self.C["destaque"], self.C["aux2"], self.C["aux1"], self.C["cinza"], self.C["linha"]]
         k.subtitulo(s, 0.6, 1.65, 4, "Classe de ativos  (% da carteira)")
@@ -688,7 +709,7 @@ class Relatorio:
                 cat = (f.get(mp["isin"]) or {}).get("categoria") or "carteira diversificada"
                 pts.append(["Concentração de veículo, não de empresa", f"{curto(mp['nome'])} investe em {cat[0].lower() + cat[1:] if cat[:2] != cat[:2].upper() else cat}: o risco está na estratégia e na região, não num só emitente."])
             else:
-                pts.append(["Concentração num emitente", f"{curto(mp['nome'])} pesa {pct(mp['peso'], 0)}: risco específico relevante."])
+                pts.append(["Concentração num emitente", f"{curto(mp['nome'])} pesa {self.peso_maior()}: risco específico relevante."])
         g = conc["principal_gestora"]
         if g["nome"]["valor"]:
             pts.append([f"Uma gestora com {mostrar(g['peso'], lambda v: pct(v, 0))}", f"{g['nome']['valor']} gere a maior parte dos fundos e ETF. Os ativos de fundos UCITS estão segregados dos da gestora."])
@@ -793,12 +814,15 @@ class Relatorio:
         prazos = {p["isin"]: p["anos"] for p in d["derivados"]["prazo_residual_anos"]}
         tot_ob = self.cl("Obrigações") * self.total
         tot_bd = sum(p["valor"] for p in bd)
-        s = k.base("Análise de Carteira | Componente Obrigacionista",
-                   f"Obrigações valem {pct(self.cl('Obrigações'), 0)}: {pct(tot_bd / tot_ob, 0) if tot_ob else '—'} do bloco em {len(bd)} emissões diretas")
+        if tot_ob:
+            msg = f"Obrigações valem {pct(self.cl('Obrigações'), 0)}: {pct(tot_bd / tot_ob, 0)} do bloco em {len(bd)} emissões diretas"
+        else:
+            msg = f"{len(bd)} emissões diretas, no valor de {mil(tot_bd)}; peso do bloco obrigacionista por confirmar"
+        s = k.base("Análise de Carteira | Componente Obrigacionista", msg)
         partes = [("Obrigações diretas", tot_bd)] + [((self.fundos().get(p["isin"]) or {}).get("categoria") or curto(p["nome"]), p["valor"])
                                                        for p in self.pos if p.get("classe") == "Obrigações" and p.get("instrumento") != "Obrigação"]
-        k.subtitulo(s, 0.6, 1.65, 5.5, f"Bloco obrigacionista: {mil(tot_ob)}  (% do bloco)")
         if tot_ob:
+            k.subtitulo(s, 0.6, 1.65, 5.5, f"Bloco obrigacionista: {mil(tot_ob)}  (% do bloco)")
             k.grafico_barras(s, 0.5, 1.95, 5.4, 2.0, [curto(p[0]) for p in partes], [round(p[1] / tot_ob * 100, 1) for p in partes],
                              self.C["primaria"], maximo=max(p[1] for p in partes) / tot_ob * 130, gap=40)
         linhas, cores = [], {}
@@ -909,7 +933,7 @@ class Relatorio:
         fx = self.exposicao_cambial()
         diag = [f"{self.frase_composicao().capitalize()}"]
         if self.maior_pos():
-            diag.append(f"Maior posição: {pct(self.maior_pos()['peso'], 0)} da carteira")
+            diag.append(f"Maior posição: {self.peso_maior()} da carteira")
         if fx:
             diag.append(f"{pct(sum(fx.values()), 0)} com exposição cambial sem cobertura")
         m = self.x.get("enquadramento_mercado") or {}

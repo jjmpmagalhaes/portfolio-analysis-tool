@@ -93,3 +93,15 @@ def test_composicao_nd_nao_vira_zero_e_tema_usa_ranking_por_isin():
     assert not any("em ações está alinhado" in t for t in temas)
     # Empates arredondam como o Excel.
     assert (nf(22.5), nf(-0.5), pct(0.225, 0)) == ("23", "−1", "23%")
+
+
+def test_tc12a_diapositivos_sem_zeros_inventados(tmp_path):
+    """Composição n.d. aparece como n.d.; a maior posição vem do ranking por ISIN, com «≥»."""
+    dados = extrair(FIX / "TC12A_RevRankingISIN_excel.xlsx")
+    caminho = gerar(dados, codigo="TC12A", pasta=tmp_path, data=None)
+    tudo = "\n".join(textos(caminho)[1])
+    assert "Carteira com composição por classe por confirmar" in tudo
+    assert "Composição por confirmar" in tudo
+    assert "A maior é EDP, S.A., com ≥ 30%" in tudo
+    assert "Obrigações valem 0%" not in tudo
+    assert "Sonae SGPS SA (25%)" not in tudo

@@ -228,8 +228,8 @@
     </section>
 
     <section class="gerar">
-      <button class="botao principal" type="button" id="gerar" disabled>Gerar PowerPoint</button>
-      <p class="ajuda">A geração do PowerPoint nesta página chega no passo seguinte.</p>
+      <button class="botao principal" type="button" id="gerar">Gerar PowerPoint</button>
+      <p class="ajuda" id="estado-gerar" role="status"></p>
       <div class="linha">
         <button class="botao" type="button" id="guardar-dados">Guardar dados (.json)</button>
       </div>
@@ -238,9 +238,12 @@
 </main>
 
 <!-- INLINE:../vendor/xlsx.full.min.js -->
+<!-- INLINE:../vendor/pptxgen.bundle.js -->
 <!-- CONTRATO -->
+<!-- MARCA -->
 <!-- INLINE:extrair.js -->
 <!-- INLINE:regras.js -->
+<!-- INLINE:gerar_pptx.js -->
 <!-- INLINE:app.js -->
 </body>
 </html>

@@ -72,8 +72,9 @@
   Fase 2: os cálculos passam para dentro da página, por partes,
   comparados com o Excel.
 - O Python fica como verificador: o resultado da página tem de coincidir
-  com o do extrator Python nas carteiras de teste. RELATORIO/gerar_pptx.py
-  é a referência das regras do relatório até o gerador da página o igualar.
+  com o do extrator e do gerador Python nas carteiras de teste. Qualquer
+  alteração às regras do relatório é feita nos dois e confirmada com
+  APP/tests/comparar_pptx.py.
 - A aplicação segue as fases do ROADMAP: v1 diagnóstico e relatório,
   v1.5 simulação, v2 proposta de realocação.
 - A aplicação e o código são neutros, sem marca de nenhuma instituição.
@@ -110,6 +111,8 @@
   2026-12-07 (TESTES/EVIDENCIA_RANKING_ISIN_2026-12-03.json).
 - O extrator e o gerador têm testes automáticos em RELATORIO/tests,
   com ficheiros fictícios em TESTES/FIXTURES.
-- Aplicação no browser (APP/): leitura do Excel e ecrã feitos e testados em
-  2026-12-09; o extrator da página coincide com o Python nas 5 carteiras de teste.
-- Próximo passo: gerar o PowerPoint na página (fase 1, passo 3).
+- Aplicação no browser (APP/): fase 1 feita e testada em 2026-12-09. O extrator e o
+  gerador da página coincidem com o Python nas 5 carteiras de teste
+  (APP/tests/comparar_extrator.js e APP/tests/comparar_pptx.py).
+- Próximo passo: experimentar a página no PC do banco; depois, ler os PDFs de
+  carteira e de performance (aguarda exemplos anonimizados).

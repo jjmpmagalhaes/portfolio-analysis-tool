@@ -166,6 +166,7 @@
     desenharSeccoes();
     desenharTemas();
     atualizarNome();
+    avisoCodigo();
   }
 
   // ---------- folha do relatório ----------
@@ -219,26 +220,61 @@
   }
   $("codigo").addEventListener("input", atualizarNome);
 
-  // ---------- guardar dados ----------
+  // ---------- gerar e guardar ----------
+
+  function externosAtuais() {
+    const perfil = $("perfil").value.trim();
+    return {
+      ...dados.externos,
+      perfil_mifid: perfil || null,
+      temas_reuniao: temas.filter((t) => t[1].trim()).map((t) => [t[0], t[1].trim()]),
+    };
+  }
+
+  function avisoCodigo() {
+    $("estado-gerar").textContent = codigoLimpo()
+      ? ""
+      : "Sem código de cliente: o ficheiro fica com CÓDIGO_CLIENTE. Preencha o código antes de gerar.";
+  }
+  $("codigo").addEventListener("input", avisoCodigo);
+
+  $("gerar").addEventListener("click", async () => {
+    if (!dados) return;
+    const botao = $("gerar");
+    botao.disabled = true;
+    $("estado-gerar").textContent = "A gerar o PowerPoint…";
+    try {
+      const codigo = codigoLimpo() || null;
+      const pres = GeradorPPTX.construir(PptxGenJS, dados, window.MARCA, externosAtuais(), codigo, escolhas);
+      const nome = R.nomeFicheiro(codigo);
+      const bytes = await GeradorPPTX.ficheiro(pres, JSZip);
+      descarregar(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" }), nome);
+      $("estado-gerar").textContent = `PowerPoint gerado: ${nome}. Veja as transferências do browser.`;
+    } catch (err) {
+      console.error(err);
+      $("estado-gerar").textContent = "Não foi possível gerar o PowerPoint: " + err.message;
+    } finally {
+      botao.disabled = false;
+    }
+  });
 
   $("guardar-dados").addEventListener("click", () => {
     if (!dados) return;
-    const perfil = $("perfil").value.trim();
     const saida = {
       ...dados,
-      externos: {
-        ...dados.externos,
-        perfil_mifid: perfil || null,
-        temas_reuniao: temas.filter((t) => t[1].trim()).map((t) => [t[0], t[1].trim()]),
-      },
+      externos: externosAtuais(),
       escolhas: { codigo: codigoLimpo() || null, seccoes: { ...escolhas } },
     };
     const nome = R.nomeFicheiro(codigoLimpo() || null).replace(/\.pptx$/, "_dados.json");
-    const url = URL.createObjectURL(new Blob([JSON.stringify(saida, null, 1)], { type: "application/json" }));
+    descarregar(new Blob([JSON.stringify(saida, null, 1)], { type: "application/json" }), nome);
+  });
+
+  function descarregar(blob, nome) {
+    const url = URL.createObjectURL(blob);
     const a = el("a", { href: url, download: nome });
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-  });
+  }
 })();

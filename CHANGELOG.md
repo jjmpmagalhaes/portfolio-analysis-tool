@@ -2,6 +2,25 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-09 — PowerPoint gerado na página
+
+### Adicionado
+
+- [APP/src/gerar_pptx.js](APP/src/gerar_pptx.js): a página gera o PowerPoint, sem internet,
+  com as mesmas secções, textos, tabelas e gráficos do gerador Python.
+- [APP/tests/comparar_pptx.py](APP/tests/comparar_pptx.py): compara os dois PowerPoints
+  diapositivo a diapositivo. Resultado: iguais nas 5 carteiras de teste, com a marca neutra
+  e com um pacote de marca real; ficheiros válidos.
+- `APP/build.js --marca --saida`: página com marca, gravada fora do repositório.
+
+### Corrigido
+
+- Diapositivos com composição n.d.: o Sumário, a Visão Geral, a Exposição e as Obrigações
+  diretas mostram «n.d.» ou «por confirmar» em vez de 0%.
+- A maior posição nos diapositivos vem do ranking por ISIN, com «≥» quando é um mínimo.
+- O ficheiro gerado não leva entradas de pasta no ZIP, que podem impedir a abertura
+  através do OneDrive ou do SharePoint.
+
 ## 2026-12-09 — Aplicação no browser
 
 ### Adicionado

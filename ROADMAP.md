@@ -120,9 +120,10 @@ um PowerPoint sem pedidos à rede.
         (5 carteiras de teste, 0 diferenças).
   - [x] Passo 2: ecrã neutro com resumo, pendências, secções, código, perfil e temas;
         testado sem internet (APP/tests/test_pagina.py).
-  - [ ] Passo 3: gerar o PowerPoint na página, com as regras de gerar_pptx.py.
-        Inclui tratar a composição n.d. em todos os diapositivos (hoje os KPIs do
-        gerador Python mostram 0% quando a classe está n.d.).
+  - [x] Passo 3: gerar o PowerPoint na página, com as regras de gerar_pptx.py.
+        Igual ao Python nas 5 carteiras de teste (APP/tests/comparar_pptx.py), com a
+        marca neutra e com um pacote de marca real. Composição n.d. corrigida nos
+        diapositivos (Python e página).
   - [ ] Experimentar a página no PC do banco com uma carteira fictícia.
 - [ ] Importar extratos: ler o PDF da carteira (posições e liquidez) e o PDF de
       performance na página, sem internet. Aguarda exemplos anonimizados.
@@ -132,5 +133,6 @@ um PowerPoint sem pedidos à rede.
 
 Objetivo final (pedido em 2026-12-09): largar os PDFs na página e receber o
 relatório, sem abrir o Excel. O Excel fica como referência de verificação.
-- [ ] Retirar RELATORIO/gerar_pptx.py quando o gerador da página o igualar.
+- [ ] Decidir se RELATORIO/gerar_pptx.py é retirado ou fica como verificador do gerador
+      da página (hoje é ele que confirma, em comparar_pptx.py, que a página está certa).
 
