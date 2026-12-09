@@ -2,6 +2,20 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-09 — Controlo de integridade do Excel
+
+### Adicionado
+
+- [APP/src/integridade.js](APP/src/integridade.js): ao largar um Excel, a página confirma que
+  tem as folhas, as fórmulas (contagem por folha igual ou superior à do modelo limpo) e os
+  5 gráficos do modelo; se não, mostra um erro e não usa os números. Avisa quando há
+  instrumentos escritos abaixo do fim das tabelas das bases (o modelo não os vê) e lista as
+  classificações com fonte «IA» para rever, assinalando valores fora das listas do modelo.
+- `APP/tests/test_integridade.py`: quatro ficheiros estragados de propósito são apanhados;
+  o íntegro passa.
+- Instruções da IA (e folha da RevIA): as linhas novas das bases têm de ficar dentro das
+  tabelas do Excel, com as fórmulas copiadas.
+
 ## 2026-12-09 — Modelo v11.3 RevIA (instruções para IA dentro do Excel)
 
 ### Adicionado

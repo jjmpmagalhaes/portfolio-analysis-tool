@@ -121,5 +121,7 @@
   A tabela copiada da plataforma traz ligações com o número do cliente.
 - O modelo v11.3 RevIA é o RevRankingISIN mais a folha de texto «Instruções IA»
   (MODELOS/criar_rev_ia.py). O RevRankingISIN continua a ser a referência validada.
-- Próximo passo: testar o preenchimento por IA (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md)
-  e o controlo de integridade na página; depois, o PDF de performance.
+- A página verifica a integridade do Excel largado (APP/src/integridade.js). As bases do
+  modelo são tabelas do Excel: linhas escritas abaixo do fim da tabela não são vistas.
+- Próximo passo: testar no banco o preenchimento por IA com a RevIA
+  (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md); depois, o PDF de performance.

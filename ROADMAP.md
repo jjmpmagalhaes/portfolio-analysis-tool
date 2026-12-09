@@ -134,7 +134,9 @@ um PowerPoint sem pedidos à rede.
       falta e a página escreve no modelo, sem dados do cliente nem risco para as fórmulas.
 - [x] Modelo v11.3 RevIA com a folha «Instruções IA» (cálculos iguais ao RevRankingISIN;
       falta abrir no Excel do banco).
-- [ ] Página: confirmar que um Excel devolvido por uma IA tem as fórmulas e os gráficos intactos.
+- [x] Página: controlo de integridade do Excel largado (fórmulas, folhas, gráficos, linhas
+      fora das tabelas das bases, classificações por IA a rever).
+- [ ] Testar no banco o preenchimento por IA com o modelo RevIA (carteira hipotética).
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
 - [ ] Performance: ler o PDF de performance na página e usar os gráficos do banco no
       PowerPoint. Construir com um PDF fictício com o mesmo formato. Por esclarecer: no PDF,

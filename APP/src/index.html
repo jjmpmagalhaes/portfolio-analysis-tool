@@ -247,6 +247,18 @@
     <p class="frase" id="frase"></p>
     <dl class="numeros" id="numeros"></dl>
 
+    <section class="bloco" id="bloco-integridade" hidden>
+      <h2>Verificação do ficheiro</h2>
+      <div id="avisos-integridade"></div>
+      <div id="lista-ia" hidden>
+        <p>Instrumentos classificados por IA, a confirmar antes da reunião:</p>
+        <table class="verificacoes">
+          <thead><tr><th>Instrumento</th><th>Tipo</th><th>Classe</th><th>Setor</th><th>Região</th><th>País</th><th>Verificação</th></tr></thead>
+          <tbody id="linhas-ia"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="bloco">
       <h2>Composição por classe</h2>
       <div class="barras" id="barras"></div>
@@ -305,6 +317,7 @@
 <!-- INLINE:extrair.js -->
 <!-- INLINE:regras.js -->
 <!-- INLINE:posicoes.js -->
+<!-- INLINE:integridade.js -->
 <!-- INLINE:gerar_pptx.js -->
 <!-- INLINE:app.js -->
 </body>

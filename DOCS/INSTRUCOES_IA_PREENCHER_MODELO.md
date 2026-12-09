@@ -85,12 +85,19 @@ REGRAS OBRIGATÓRIAS
      Obrigação corporate, Obrigação soberana, Produto estruturado, Outro, Note ou
      Nota estruturada
    Não escrevas em N, O, Q, R, S e T (têm fórmulas).
+   IMPORTANTE: a Base ativos é uma tabela do Excel (tblbaseativos) que termina na última
+   linha preenchida. As linhas novas têm de ficar DENTRO da tabela, senão o modelo não as
+   vê: alarga a tabela para as incluir e copia para cada linha nova as fórmulas das
+   colunas N, O, Q, R, S e T da linha de cima, ajustando o número da linha.
+   Se não conseguires alargar a tabela, diz isso claramente no fim.
 
 5) FOLHA «Base Fundos ETF» — só para fundos e ETF que ainda não estão na coluna A
    A ISIN | B Categoria | C Gestora | D Ativa, Passiva ou PENDENTE | E Benchmark
    F Moeda da unidade | G Moeda-base | H Cobertura cambial («Não» ou «Sim, para EUR»)
    I Acumulação, Distribuição ou PENDENTE | J TER | L Fonte (como na Base ativos)
    W Data da fonte. Não escrevas em K, M, N, X e Y (têm fórmulas).
+   Tal como na Base ativos, as linhas novas têm de ficar DENTRO da tabela tblBaseFundosETF:
+   alarga-a e copia as fórmulas das colunas K, M, N, X e Y da linha de cima.
 
 NO FIM, além do ficheiro, escreve uma lista curta:
 - posições escritas e total;
@@ -101,9 +108,14 @@ NO FIM, além do ficheiro, escreve uma lista curta:
 ## O que verificar no ficheiro devolvido
 
 1. O Excel abre **sem** a mensagem «Encontrámos um problema com algum conteúdo».
-2. Os 5 gráficos continuam no ficheiro.
-3. Depois de calcular e gravar, a página lê o ficheiro e o total bate com a plataforma.
-4. As classificações novas da Base ativos estão certas (país, setor, região).
+2. Depois de calcular e gravar, largar na página. A página confirma sozinha:
+   - fórmulas, folhas e gráficos iguais aos do modelo (se não, mostra um erro e não usa
+     os números);
+   - instrumentos escritos fora das tabelas das bases (aviso: o modelo não os vê);
+   - classificações feitas pela IA, numa lista para rever, com os valores fora das listas
+     do modelo assinalados.
+3. O total bate com a plataforma.
+4. As classificações novas estão certas (país, setor, região).
 
 Se algum destes pontos falhar, usar a opção «Colar posições» da página, que preenche as
 posições sem mexer nas fórmulas.

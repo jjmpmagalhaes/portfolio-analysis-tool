@@ -171,6 +171,7 @@
     }
     for (const t of contrato.tabelas) f.add(t.origem.split("!")[0]);
     for (const l of contrato.listas) f.add(l.folha);
+    f.add("Base ativos"); // para o controlo das classificações feitas por IA
     return [...f];
   }
 

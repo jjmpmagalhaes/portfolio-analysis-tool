@@ -10,6 +10,7 @@
   let dados = null;      // resultado do extrator
   let escolhas = null;   // secções escolhidas
   let temas = [];        // [sinal, texto]
+  let integridade = null; // resultado do controlo do ficheiro
 
   // ---------- abrir ficheiro ----------
 
@@ -66,7 +67,14 @@
     await new Promise((r) => setTimeout(r, 50));
     try {
       const bytes = new Uint8Array(await ficheiro.arrayBuffer());
+      // Antes de confiar nos números: o ficheiro tem as fórmulas, folhas e gráficos do modelo?
+      integridade = await Integridade.verificarFicheiro(bytes, JSZip);
+      if (integridade.erros.length) {
+        return mostrarErro("O ficheiro não está íntegro: os números não são fiáveis.",
+          integridade.erros.join(" ") + " Volte a preencher a partir do modelo limpo.");
+      }
       const livro = Extrator.lerLivro(bytes, XLSX, window.CONTRATO);
+      integridade.ia = Integridade.classificacoesIA(livro, XLSX);
       const d = Extrator.extrair(livro, window.CONTRATO, XLSX);
       d.meta.ficheiro = ficheiro.name;
       d.meta.ficheiro_sha256 = await sha256(bytes);
@@ -178,10 +186,23 @@
       el("p", { text: p.campo || "" }),
     )) : [el("li", { text: "Sem pendências registadas no modelo." })]));
 
+    desenharIntegridade();
     desenharSeccoes();
     desenharTemas();
     atualizarNome();
     avisoCodigo();
+  }
+
+  function desenharIntegridade() {
+    const avisos = (integridade && integridade.avisos) || [], ia = (integridade && integridade.ia) || [];
+    $("bloco-integridade").hidden = !avisos.length && !ia.length;
+    $("avisos-integridade").replaceChildren(...avisos.map((t) => el("p", {}, el("span", { class: "pendente", text: t }))));
+    $("lista-ia").hidden = !ia.length;
+    $("linhas-ia").replaceChildren(...ia.map((l) => el("tr", {},
+      el("td", { text: l.nome || l.isin }), el("td", { text: l.tipo || "—" }), el("td", { text: l.classe || "—" }),
+      el("td", { text: l.setor || "—" }), el("td", { text: l.regiao || "—" }), el("td", { text: l.pais || "—" }),
+      el("td", {}, el("span", { class: l.problemas.length ? "pendente" : "bem", text: l.problemas.length ? l.problemas.join("; ") : "Rever" })),
+    )));
   }
 
   // ---------- folha do relatório ----------

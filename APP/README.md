@@ -41,6 +41,7 @@ Um ISIN que não esteja na base fica pendente.
 | Ecrã: resumo, secções, código, perfil, temas | Feito. Secções sugeridas e temas iguais ao gerador Python |
 | Gerar o PowerPoint na página (`src/gerar_pptx.js`) | Feito. Igual ao gerador Python nas 5 carteiras de teste, com a marca neutra e com um pacote de marca real |
 | Colar posições e preencher o modelo (`src/posicoes.js`) | Feito. Testado com uma colagem fictícia: leitura, verificações, preenchimento, recálculo (LibreOffice) e PowerPoint. Falta confirmar no Excel do banco |
+| Controlo de integridade do Excel (`src/integridade.js`) | Feito. Apanha fórmula apagada, gráfico em falta, instrumento fora da tabela e classificação por IA fora das listas |
 | Cálculos dentro da página | Fase 2 |
 
 ## Estrutura
@@ -50,6 +51,8 @@ Um ISIN que não esteja na base fica pendente.
 - `src/regras.js`: formatação pt-PT, secções sugeridas, frase da carteira e temas.
 - `src/gerar_pptx.js`: gerador do PowerPoint, porte de `RELATORIO/gerar_pptx.py`.
 - `src/posicoes.js`: leitura da tabela colada, verificações e preenchimento do modelo.
+- `src/integridade.js`: controlo do Excel largado (fórmulas, folhas e gráficos do modelo,
+  instrumentos fora das tabelas das bases, classificações feitas por IA).
 - `src/app.js`: comportamento do ecrã.
 - `vendor/`: SheetJS 0.18.5 e PptxGenJS 4.0.1, com as licenças.
 - `build.js`: junta tudo num único ficheiro em `dist/`.
@@ -72,6 +75,7 @@ python APP/tests/comparar_pptx.py      # PowerPoint da página = PowerPoint do P
 python APP/tests/test_pagina.py        # browser real, sem internet, incluindo o botão
 python APP/tests/test_posicoes.py      # colar posições: leitura, verificações e modelo preenchido
 python APP/tests/test_colar_ecra.py    # colar -> Excel -> recalcular -> página -> PowerPoint
+python APP/tests/test_integridade.py   # ficheiros estragados de propósito são apanhados
 ```
 
 O teste do browser precisa de `pip install playwright` e `playwright install chromium`.
