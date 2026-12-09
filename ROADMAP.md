@@ -124,6 +124,13 @@ um PowerPoint sem pedidos à rede.
         Inclui tratar a composição n.d. em todos os diapositivos (hoje os KPIs do
         gerador Python mostram 0% quando a classe está n.d.).
   - [ ] Experimentar a página no PC do banco com uma carteira fictícia.
+- [ ] Importar extratos: ler o PDF da carteira (posições e liquidez) e o PDF de
+      performance na página, sem internet. Aguarda exemplos anonimizados.
+- [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
+      separado do código, mantido pela equipa; ISIN fora da base fica pendente.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.
+
+Objetivo final (pedido em 2026-12-09): largar os PDFs na página e receber o
+relatório, sem abrir o Excel. O Excel fica como referência de verificação.
 - [ ] Retirar RELATORIO/gerar_pptx.py quando o gerador da página o igualar.
 
