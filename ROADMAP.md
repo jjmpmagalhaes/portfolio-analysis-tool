@@ -136,7 +136,16 @@ um PowerPoint sem pedidos à rede.
       cálculos iguais ao RevRankingISIN (falta abrir no Excel do banco).
 - [x] Página: controlo de integridade do Excel largado (fórmulas, folhas, gráficos, linhas
       fora das tabelas das bases, classificações por IA a rever).
-- [ ] Testar no banco o preenchimento por IA com o modelo RevPromptIA (carteira hipotética).
+- [x] Testar no banco o preenchimento por IA com o modelo RevPromptIA (carteira hipotética,
+      2026-12-09): 0 pendências críticas, 8 classificações por IA a rever, PowerPoint válido.
+- [ ] Correções ao relatório vistas nesse teste (Python e página, com comparar_pptx.py):
+  - [ ] Texto da exposição cambial conforme a origem (ações diretas em moeda estrangeira
+        ou fundos/ETF), em vez de «sobretudo através de fundos e ETF».
+  - [ ] «Maior emitente direto» só com obrigações, sem «exposição de crédito» para ações
+        nem repetir a maior posição.
+  - [ ] Gráfico da valorização: barras negativas por cima dos nomes.
+  - [ ] Visão geral: não mostrar contas de liquidez a zero nem contá-las.
+  - [ ] Mostrar GBX como GBP ao cliente.
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
 - [ ] Performance: ler o PDF de performance na página e usar os gráficos do banco no
       PowerPoint. Construir com um PDF fictício com o mesmo formato. Por esclarecer: no PDF,

@@ -125,5 +125,6 @@
   continua a ser a referência validada. As instruções para a IA ficam só no modelo.
 - A página verifica a integridade do Excel largado (APP/src/integridade.js). As bases do
   modelo são tabelas do Excel: linhas escritas abaixo do fim da tabela não são vistas.
-- Próximo passo: testar no banco o preenchimento por IA com a RevPromptIA; depois,
-  o PDF de performance.
+- Preenchimento por IA com a RevPromptIA testado no banco em 2026-12-09 (funcionou).
+- Próximo passo: as 5 correções ao relatório listadas no ROADMAP; depois, o PDF de
+  performance.
