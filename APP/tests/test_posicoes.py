@@ -67,12 +67,22 @@ async def no_browser():
             }""",
             [COLAGEM.read_text(encoding="utf-8"), b64],
         )
+        # Formatos reais da linha Total: palavra noutra coluna (texto) e célula fundida (HTML).
+        linhas_txt = COLAGEM.read_text(encoding="utf-8").strip().split("\n")
+        variantes = {}
+        variantes["texto"] = await page.evaluate("(t) => Posicoes.lerColagem(t)",
+            "\n".join(linhas_txt[:-1] + ["\t" * 11 + "Total\t119.186,50€\t\t"]))
+        variantes["texto_curto"] = await page.evaluate("(t) => Posicoes.lerColagem(t)",
+            "\n".join(linhas_txt[:-1] + ["\tTotal\t119.186,50€\t"]))
+        html = "<table>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in l.split("\t")) + "</tr>" for l in linhas_txt[:-1]) \
+            + '<tr><td colspan="11"></td><td>Total</td><td>119.186,50€</td><td></td><td></td></tr></table>'
+        variantes["html"] = await page.evaluate("([t, h]) => Posicoes.lerColagem(t, h)", ["", html])
         await b.close()
-        return lida, base64.b64decode(b64), recusa, erros
+        return lida, base64.b64decode(b64), recusa, erros, variantes
 
 
 def main():
-    lida, preenchido, recusa, erros = asyncio.run(no_browser())
+    lida, preenchido, recusa, erros, variantes = asyncio.run(no_browser())
     linhas = lida["linhas"]
 
     # 1. Leitura
@@ -86,6 +96,9 @@ def main():
     verificar(any("pence" in n for n in linhas[4]["notas"]), "linha em GBX assinalada")
     verificar(lida["data_referencia"] == "2026-12-09", "data de referência = cotação mais recente")
     verificar(recusa.startswith("O modelo já tem posições"), "modelo já preenchido é recusado")
+    for nome, v in variantes.items():
+        verificar(len(v["linhas"]) == 6 and v["total"] == 119186.5 and not v["avisos"],
+                  f"linha Total fora da 1.ª coluna ({nome}): 6 posições e Total lido")
     verificar(not erros, f"sem erros na página {erros}")
 
     # 2. Preenchimento (valores e fórmulas)

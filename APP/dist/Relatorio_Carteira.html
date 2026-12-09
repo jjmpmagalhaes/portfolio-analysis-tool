@@ -822,14 +822,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (!(obrig in col)) throw new Error(`Falta a coluna «${obrig}» na tabela colada.`);
 
     const linhas = [];
-    let total = null;
+    let total = null, ignoradas = 0;
     for (const l of celulas.slice(iCab + 1)) {
-      if (/^total$/i.test(l[0] || "")) {
-        total = numPt(l.slice(1).find((v) => v) || "");
+      // A linha «Total» pode ter a palavra em qualquer coluna (na plataforma está mais à direita,
+      // com células vazias ou fundidas antes); o valor é a primeira célula numérica a seguir.
+      const iTotal = l.findIndex((c) => /^total$/i.test(c));
+      if (iTotal >= 0) {
+        const n = l.slice(iTotal + 1).map(numPt).find((x) => Number.isFinite(x));
+        total = n ?? null;
         continue;
       }
       const v = (campo) => (campo in col ? l[col[campo]] ?? "" : "");
-      if (!v("nome") && !v("isin")) continue;
+      if (!l.some((c) => c)) continue;
+      if (!v("nome")) { ignoradas++; continue; } // linha sem nome: não é uma posição
       linhas.push(verificar({
         nome: v("nome"), praca: v("praca"), isin_apresentado: v("isin").toUpperCase(), ticker: v("ticker"),
         quantidade: numPt(v("quantidade")), qnt_liquidar: numPt(v("qnt_liquidar")), moeda: v("moeda").toUpperCase(),
@@ -841,6 +846,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const avisos = [];
     const soma = linhas.reduce((a, x) => a + (Number.isFinite(x.valor_eur) ? x.valor_eur : 0), 0);
     if (!linhas.length) avisos.push("Não foram encontradas posições na tabela colada.");
+    if (ignoradas) avisos.push(`${ignoradas} linha(s) sem nome ignorada(s): confirme se faltam posições.`);
     if (total === null) avisos.push("A tabela não traz a linha «Total»: não foi possível confirmar a soma.");
     else if (Math.abs(soma - total) > 0.02) avisos.push(`A soma das posições (${fmt(soma)} €) não coincide com o Total da tabela (${fmt(total)} €).`);
     return { linhas, total, soma, avisos, data_referencia: dataMaisRecente(linhas) };

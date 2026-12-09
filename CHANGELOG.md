@@ -15,6 +15,12 @@ Histórico resumido das alterações ao projeto.
 - Testes: `APP/tests/test_posicoes.py` e `APP/tests/test_colar_ecra.py` (de ponta a ponta,
   com recálculo LibreOffice: 321 803 fórmulas, 0 erros).
 
+### Corrigido
+
+- A linha «Total» da plataforma (palavra fora da 1.ª coluna, com células fundidas) era lida
+  como uma posição e o total dos títulos (R6) ficava vazio. Detetado no primeiro teste no
+  PC do banco; os testes passam a cobrir este formato.
+
 ## 2026-12-09 — PowerPoint gerado na página
 
 ### Adicionado
