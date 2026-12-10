@@ -155,9 +155,11 @@ um PowerPoint sem pedidos à rede.
   - [x] Secção O3 «Composição por ativo», da tabela do PDF até Juros/Dividendos (pedido do
         responsável), Python e página iguais (2026-12-10).
   - [x] Testar a O3 no PC do banco com um PDF real (2026-12-10): diapositivo igual à tabela do PDF.
-- [ ] v1.5 Simulação para clientes novos (pedido do responsável, 2026-12-10): escolher
-      produtos e pesos e gerar o relatório como proposta, marcado «Simulação ilustrativa».
-      Junta-se à Fase 2. Confirmar o formato com compliance.
+- [ ] v1.5 Simulação para clientes novos (pedido do responsável, 2026-12-10). Decisões e
+      dados em falta em [DOCS/SIMULACAO.md](DOCS/SIMULACAO.md): cálculos pelo Excel validado,
+      carteiras-modelo por perfil de risco (DMIF II) editáveis, montante total + percentagens.
+  - [ ] Receber os perfis de risco do banco e as carteiras-modelo (Fund/ETF Advisor).
+  - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
       separado do código, mantido pela equipa; ISIN fora da base fica pendente.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.

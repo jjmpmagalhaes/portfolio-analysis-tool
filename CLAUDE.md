@@ -136,4 +136,6 @@
   erro conhecido do extrato (sem aviso).
 - Secção O3 «Composição por ativo» (tabela da pág. 3 do PDF até Juros/Dividendos) feita em
   2026-12-10, Python e página iguais. Testada no banco em 2026-12-10 (igual à tabela do PDF).
-- Próximo passo: v1.5 simulação para clientes novos (ROADMAP), ligada à Fase 2.
+- Próximo passo: v1.5 simulação para clientes novos. Decisões em DOCS/SIMULACAO.md
+  (Excel validado, carteiras-modelo por perfil DMIF II, total + %). Perfis e carteiras-modelo
+  do banco ficam fora do repositório. Aguarda os perfis de risco do utilizador.
