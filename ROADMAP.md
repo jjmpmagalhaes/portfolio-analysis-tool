@@ -164,7 +164,12 @@ um PowerPoint sem pedidos à rede.
 - [ ] v1.5 Simulação para clientes novos (pedido do responsável, 2026-12-10). Decisões e
       dados em falta em [DOCS/SIMULACAO.md](DOCS/SIMULACAO.md): cálculos pelo Excel validado,
       carteiras-modelo por perfil de risco (DMIF II) editáveis, montante total + percentagens.
-  - [ ] Receber os perfis de risco do banco e as carteiras-modelo (Fund/ETF Advisor).
+  - [x] Perfis de risco do BiG recebidos (2026-12-10): 5 perfis, sem limites por classe; fora do repositório.
+  - [x] Prova de conceito: o Excel validado calcula uma carteira simulada só com valores (test_simulacao.py).
+  - [x] Módulo `simulacao.js` (verificação e preparação das linhas) e configuração fictícia.
+  - [ ] Receber as carteiras-modelo (Fund/ETF Advisor) e eventuais limites por perfil.
+  - [ ] Ecrã «Simular carteira» na página.
+  - [ ] Relatório em modo simulação.
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
       separado do código, mantido pela equipa; ISIN fora da base fica pendente.

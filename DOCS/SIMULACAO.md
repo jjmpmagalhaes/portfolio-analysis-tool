@@ -25,10 +25,43 @@ Perfis de risco e carteiras-modelo são informação interna do banco: ficam **f
 num ficheiro de configuração (como o pacote de marca), embutido na página BiG ao montar.
 O repositório só tem um exemplo fictício, para os testes.
 
+## Prova de conceito (2026-12-10): o Excel validado calcula uma simulação
+
+Carteira fictícia de 250 000 € (5 instrumentos da base do modelo + 10% de liquidez) escrita no modelo
+limpo RevPromptIA só com nome, ISIN, moeda e valor (sem quantidade, custo nem variação). Recalculado no
+LibreOffice: 321 803 fórmulas, 0 erros. Composição, concentração e pesos certos; mais/menos-valia n.d.
+(não zero); 0 pendências críticas e 5 revisões recomendadas (quantidade e custo em falta, normais numa
+simulação). O stress total fica n.d. quando há fundos mistos sem composição: é a regra do modelo.
+Teste automático: `APP/tests/test_simulacao.py`.
+
+## Configuração (perfis e carteiras-modelo)
+
+Ficheiro JSON fora do repositório (exemplo fictício em `TESTES/FIXTURES/SIMULACAO_config_ficticia.json`):
+
+- `fonte`, `data`: origem da informação e data.
+- `perfis`: `id`, `nome`, `subtitulo`, `pontuacao` [mín, máx] do questionário, `descricao`, `nota`,
+  `limites` por classe {classe: [mín, máx]} em fração. **Só o que o banco definir**; vazio = sem controlo.
+- `carteiras_modelo`: {id do perfil: [{nome, isin, moeda, classe, peso, fonte}]}; liquidez sem ISIN.
+
+`APP/src/simulacao.js`: `validarConfig`, `verificar` (soma 100%, ISIN, classe, moeda, limites do perfil)
+e `paraModelo` (valor = total × percentagem; o arredondamento vai para a maior linha). O preenchimento
+usa `Posicoes.preencherModelo` com `origem: "simulacao"` (Instruções!D5 «… · simulação ilustrativa»).
+
+## Perfis do BiG (recebidos em 2026-12-10)
+
+Cinco perfis DMIF II com pontuação do questionário: Conservador 0–24, Moderado 25–41, Equilibrado 42–62,
+Dinâmico 63–83, Agressivo 84–117, e a descrição de cada um. Guardados fora do repositório. **O documento
+não define limites de alocação por classe**: a página não controla limites até o banco os indicar.
+
 ## Em falta (pedido ao utilizador)
 
-1. Perfis de risco DMIF II do banco: nomes e regras (por exemplo, limites por classe de ativos).
+1. Limites ou alocações indicativas por perfil, se existirem (ex.: ações mín./máx., risco SRI máximo).
 2. Carteiras-modelo por perfil: produto, ISIN e peso. Origem: Fund Advisor, ETF Advisor, etc.
 3. Confirmação de compliance sobre o que o relatório da simulação pode mostrar.
+
+## Próximos passos
+
+1. Ecrã «Simular carteira» na página: perfil, montante, produtos e percentagens editáveis, verificação.
+2. Relatório em modo simulação: marcado «Simulação ilustrativa», sem performance, valias nem custo médio.
 
 Sem estes dados nada é inventado: os exemplos do repositório são fictícios.

@@ -140,4 +140,6 @@
   PPR, plataformas) ficam fora dos cálculos e o relatório di-lo. Upgrade com ficha do produto em IDEAS.md.
 - Próximo passo: v1.5 simulação para clientes novos. Decisões em DOCS/SIMULACAO.md
   (Excel validado, carteiras-modelo por perfil DMIF II, total + %). Perfis e carteiras-modelo
-  do banco ficam fora do repositório. Aguarda os perfis de risco do utilizador.
+  do banco ficam fora do repositório. Perfis do BiG recebidos (5, sem limites por classe), em
+  /home/claude/work/config_big/simulacao_big.json fora do repositório. Base feita (simulacao.js,
+  test_simulacao.py). Faltam as carteiras-modelo, o ecrã e o relatório em modo simulação.

@@ -2,6 +2,20 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Simulação: base (v1.5)
+
+### Adicionado
+
+- `APP/src/simulacao.js`: verifica uma carteira simulada (soma 100%, ISIN, classe, moeda, limites do
+  perfil) e prepara as linhas para o modelo (valor = total × percentagem).
+- `Posicoes.preencherModelo` aceita `origem: "simulacao"` (referência «simulação ilustrativa»).
+- Configuração fictícia de perfis e carteiras-modelo para testes; formato em DOCS/SIMULACAO.md.
+
+### Verificado
+
+- `APP/tests/test_simulacao.py`: carteira-modelo fictícia → modelo limpo → recálculo (0 erros) →
+  extrator: composição, total e concentração certos; mais/menos-valia n.d.
+
 ## 2026-12-10 — Revisão do protótipo para o responsável
 
 ### Alterado (Python e página)

@@ -203,7 +203,7 @@
         [`A${r}`]: p.nome, [`B${r}`]: p.isin, [`C${r}`]: p.moeda, [`D${r}`]: p.quantidade, [`E${r}`]: p.custo,
         [`F${r}`]: p.valor_eur, [`G${r}`]: p.variacao, [`H${r}`]: p.ticker || p.isin_apresentado,
         [`J${r}`]: nota,
-        [`W${r}`]: `Colado da plataforma. Praça ${p.praca || "—"}; tipo ${p.ativo || "—"}; cotação ${p.cotacao ?? "—"} ${p.moeda} em ${p.data_hora || "data por confirmar"}`
+        [`W${r}`]: p.origem_txt || `Colado da plataforma. Praça ${p.praca || "—"}; tipo ${p.ativo || "—"}; cotação ${p.cotacao ?? "—"} ${p.moeda} em ${p.data_hora || "data por confirmar"}`
           + (p.qnt_liquidar ? `; quantidade a liquidar ${p.qnt_liquidar}` : "") + ".",
       });
     });
@@ -212,7 +212,8 @@
     zip.file(pImp, imp);
 
     let ins = await zip.file(pIns).async("string");
-    const vIns = { D5: (extras.codigo || "CÓDIGO_CLIENTE") + " · posições coladas da plataforma" };
+    // A referência diz de onde vêm as posições; «simulação ilustrativa» marca uma carteira simulada.
+    const vIns = { D5: (extras.codigo || "CÓDIGO_CLIENTE") + (extras.origem === "simulacao" ? " · simulação ilustrativa" : " · posições coladas da plataforma") };
     if (data) Object.assign(vIns, { J5: serial(data), D7: serial(data) });
     if (Number.isFinite(extras.liquidez)) {
       Object.assign(vIns, { D8: "Saldos fornecidos", D9: extras.liquidez });
@@ -226,8 +227,8 @@
     if (Number.isFinite(extras.liquidez)) {
       let liq = await zip.file(pLiq).async("string");
       liq = escrever(liq, {
-        A7: "Liquidez em conta (indicada pelo gestor)", B7: "EUR", C7: extras.liquidez,
-        E7: data ? serial(data) : null, F7: "Indicado na página de preparação", I7: extras.liquidez,
+        A7: extras.origem === "simulacao" ? "Liquidez (simulação)" : "Liquidez em conta (indicada pelo gestor)", B7: "EUR", C7: extras.liquidez,
+        E7: data ? serial(data) : null, F7: extras.origem === "simulacao" ? "Simulação na página" : "Indicado na página de preparação", I7: extras.liquidez,
       }, "Liquidez");
       zip.file(pLiq, liq);
     }
