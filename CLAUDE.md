@@ -131,5 +131,6 @@
 - PDF de performance lido na página (APP/src/performance.js, pdf.js) em 2026-12-10: números,
   classes e os gráficos do banco no diapositivo, Python e página iguais. Formato em
   DOCS/FORMATO_PDF_PERFORMANCE.md. Fonte das medidas: linha TOTAL da tabela por ativo.
-  Falta o teste no banco com um PDF real.
+  Testado no banco com um PDF real em 2026-12-10 (funcionou). Ajustes visuais ficam
+  para o acabamento final (ROADMAP).
 - Próximo passo: v1.5 simulação para clientes novos (ROADMAP), ligada à Fase 2.
