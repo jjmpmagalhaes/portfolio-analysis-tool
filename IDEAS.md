@@ -120,3 +120,11 @@ produto agrupado (secção C5, que já existe) ou com a composição repartida p
 Precisa de: ficha do produto com data e fonte; decidir como o modelo trata uma linha sem ISIN
 mas com composição conhecida (hoje dá pendência crítica). Pedido de 2026-12-10.
 
+## 10. Regiões «Japão» e «China» no Excel (divergência do v11.3)
+
+A lista de validação da Base ativos (coluna Região) aceita «Japão» e «China», mas a nota de validação
+e a distribuição por região (Indicadores I31:I37) só conhecem EUA, Europa, Reino Unido, Emergentes,
+Global e Outros. Um instrumento com Japão ou China fica «Região por confirmar» e entra em «Por
+classificar». Hoje: usar Emergentes (China) e Outros (Japão). Opção futura (v11.4, com revalidação):
+acrescentar Japão e China à distribuição ou retirá-los da lista de validação.
+

@@ -139,5 +139,41 @@
         ]
       ]
     }
+  },
+  "bases": {
+    "nota": "FICTÍCIO. Linhas das bases para fundos que não estão no modelo (prefixo XX: ISIN que não existem). Só colunas de dados; as colunas calculadas ficam com as fórmulas do modelo.",
+    "data": "2026-12-10",
+    "ativos": [
+      {
+        "ISIN": "XX0000000010",
+        "Código original": "XX0000000010",
+        "Nome normalizado": "Fundo Fictício Obrigações Globais",
+        "Tipo de instrumento": "Fundo",
+        "Classe económica": "Obrigações",
+        "Setor": "Diversificado",
+        "Tema": "Obrigações globais (fictício)",
+        "Região": "Global",
+        "País": "Luxemburgo",
+        "Moeda": "EUR",
+        "Emitente": "Gestora Fictícia",
+        "Fonte": "Exemplo fictício do repositório",
+        "Data da fonte": "2026-12-10",
+        "Subtipo": "Fundo obrigacionista"
+      }
+    ],
+    "fundos": [
+      {
+        "ISIN": "XX0000000010",
+        "Categoria": "Obrigações globais (fictício)",
+        "Gestora": "Gestora Fictícia",
+        "Gestão ativa/passiva": "Ativa",
+        "Moeda da unidade": "EUR",
+        "Moeda-base": "EUR",
+        "Cobertura cambial": "Não aplicável",
+        "Acumulação/distribuição": "Acumulação",
+        "Fonte": "Exemplo fictício do repositório",
+        "Data da fonte": "2026-12-10"
+      }
+    ]
   }
 }

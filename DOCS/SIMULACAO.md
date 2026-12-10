@@ -42,6 +42,9 @@ Ficheiro JSON fora do repositório (exemplo fictício em `TESTES/FIXTURES/SIMULA
 - `perfis`: `id`, `nome`, `subtitulo`, `pontuacao` [mín, máx] do questionário, `descricao`, `nota`,
   `limites` por classe {classe: [mín, máx]} em fração. **Só o que o banco definir**; vazio = sem controlo.
 - `carteiras_modelo`: {id do perfil: [{nome, isin, moeda, classe, peso, fonte}]}; liquidez sem ISIN.
+- `bases` (opcional): `{nota, data, ativos: [...], fundos: [...]}`. Cada linha é um objeto com os
+  **nomes das colunas** da Base ativos (`tblbaseativos`) ou da Base Fundos ETF (`tblBaseFundosETF`).
+  Só colunas de dados: uma coluna calculada é recusada. Datas em `AAAA-MM-DD`.
 
 `APP/src/simulacao.js`: `validarConfig`, `verificar` (soma 100%, ISIN, classe, moeda, limites do perfil)
 e `paraModelo` (valor = total × percentagem; o arredondamento vai para a maior linha). O preenchimento
@@ -94,12 +97,35 @@ realmente usada pelo banco) antes de uso com clientes.
   de largar o Excel (o ecrã di-lo no passo final). Primeiro teste no banco (2026-12-10): sem esse
   passo, 10 de 10 fundos ficaram «Não classificado», como esperado pela verificação de integridade.
 
-### Próxima melhoria: bases dos fundos das carteiras-modelo (automação)
+### Bases dos fundos das carteiras-modelo (feito em 2026-12-10)
 
-Os fundos das carteiras-modelo são sempre os mesmos 12. Plano: classificar os 12 uma vez com o
-prompt da IA, rever, e guardar as linhas da Base ativos e da Base Fundos ETF na configuração do
-banco (fora do repositório). A página escreve essas linhas no modelo ao criar a simulação, e a IA
-só é precisa para produtos acrescentados à mão. Pendente: o ficheiro com os 12 fundos classificados.
+Os fundos das carteiras-modelo são sempre os mesmos 12. Foram classificados uma vez com o prompt da
+IA (ficheiro FUNDOS_MODELO), revistos, e as linhas ficaram em `bases` na configuração do banco (fora
+do repositório). Ao criar a simulação, a página (`Posicoes.preencherModelo`, `extras.bases`):
+
+- acrescenta as linhas no fim da tabela e alarga a tabela (Base ativos e Base Fundos ETF);
+- escreve só as colunas de dados; as colunas calculadas recebem a fórmula da própria tabela
+  (`calculatedColumnFormula`) com a linha certa; o estilo vem da última linha;
+- não mexe em ISIN que já estão na base;
+- diz no ecrã quantos fundos acrescentou e quais continuam por classificar (só esses precisam da IA).
+
+Decisões do utilizador na revisão (2026-12-10):
+
+- Região: China → Emergentes; Japão → Outros. Motivo: a Base ativos aceita «Japão» e «China», mas a
+  nota de validação e a distribuição por região do Excel v11.3 só conhecem EUA, Europa, Reino Unido,
+  Emergentes, Global e Outros; Japão e China ficavam «Por classificar» (divergência registada em IDEAS.md).
+- Setor: Threadneedle Global Focus e Schroder Euro Credit Conviction SD → Diversificado.
+- Cobertura cambial e acumulação/distribuição pela classe do ISIN candidato (a confirmar na plataforma).
+- Subtipo pela classe económica (Fundo acionista / Fundo obrigacionista): a IA escreveu «Fundo de
+  investimento», fora da lista do modelo.
+
+Observado no ficheiro da IA: nas 12 linhas novas da Base Fundos ETF não ficaram as fórmulas das
+colunas calculadas (Linha da base, Estado e Modo do look-through, Data da composição, Nota). A página
+escreve-as; no fluxo das posições coladas com IA isto pode repetir-se (ver ROADMAP).
+
+Verificado (2026-12-10): Moderado e Dinâmico de 300.000 € criados na página BiG → recálculo sem
+erros → 0 «Não classificado», regiões sem «Por classificar», 0 pendências críticas, PowerPoint
+gerado na página. Teste fictício em `test_simulacao.py` (fundo XX0000000010).
 - Teste: `APP/tests/test_simular_ecra.py`.
 
 ## Em falta (pedido ao utilizador)

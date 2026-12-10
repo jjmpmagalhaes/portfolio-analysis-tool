@@ -2,6 +2,22 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Simulação: bases dos fundos das carteiras-modelo
+
+### Adicionado
+
+- `Posicoes.preencherModelo` com `extras.bases`: acrescenta linhas à Base ativos e à Base Fundos ETF,
+  alarga as tabelas e escreve as fórmulas das colunas calculadas. ISIN já na base não são tocados.
+- Configuração do banco (fora do repositório) com as linhas revistas dos 12 fundos: a simulação das
+  carteiras-modelo já não precisa do passo da IA. O ecrã só pede a IA para fundos sem linha.
+- Configuração fictícia com um fundo XX0000000010 (ISIN fictício) para testes.
+
+### Verificado
+
+- `test_simulacao.py`: tabelas alargadas, fórmulas na linha nova, recálculo sem erros, Estado
+  VALIDADO, ligação Base Fundos ETF → Base ativos, fundo classificado, 0 pendências críticas.
+- Página BiG: Moderado e Dinâmico de 300.000 € → recálculo → extrator → PowerPoint sem erros.
+
 ## 2026-12-10 — Simulação: correções do primeiro teste no banco
 
 ### Corrigido

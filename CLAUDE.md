@@ -144,4 +144,5 @@
   ficheiro de configuração fora do repositório (como o pacote de marca); pedir se faltar. Base feita (simulacao.js,
   test_simulacao.py). Ecrã «Simular carteira» feito em 2026-12-10 (test_simular_ecra.py); página BiG
   montada com `--simulacao` (configuração fora do repositório, ISIN candidatos por confirmar).
-  Falta o relatório em modo simulação.
+  As linhas revistas das bases dos 12 fundos estão na configuração (`bases`) e a página escreve-as
+  no modelo (sem passo da IA para as carteiras-modelo). Falta o relatório em modo simulação.

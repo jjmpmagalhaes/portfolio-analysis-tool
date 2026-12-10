@@ -12,6 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from openpyxl import load_workbook
 from playwright.async_api import async_playwright
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -24,13 +25,13 @@ CONFIG = json.loads((RAIZ / "TESTES" / "FIXTURES" / "SIMULACAO_config_ficticia.j
 RECALC = next(Path("/root/.claude/skills").rglob("xlsx/scripts/recalc.py"), None)
 
 # Como o ecrã: sem linha de liquidez, a liquidez da simulação é um zero confirmado (m.liquidez ?? 0).
-JS = """async ([cfg, modelo, linhas]) => {
+JS = """async ([cfg, modelo, linhas, bases]) => {
   const pf = cfg.perfis.find((p) => p.id === "intermedio");
   const sim = { total: 250000, linhas: linhas || cfg.carteiras_modelo.intermedio };
   const v = Simulacao.verificar(sim, pf), m = Simulacao.paraModelo(sim, pf);
   const out = await Posicoes.preencherModelo(Uint8Array.from(atob(modelo), (c) => c.charCodeAt(0)),
     { linhas: m.linhas, total: m.total, data_referencia: "2026-12-10" },
-    { codigo: "SIM001", liquidez: m.liquidez ?? 0, data_referencia: "2026-12-10", origem: "simulacao" }, JSZip);
+    { codigo: "SIM001", liquidez: m.liquidez ?? 0, data_referencia: "2026-12-10", origem: "simulacao", ...(bases ? { bases } : {}) }, JSZip);
   let s = ""; for (let i = 0; i < out.length; i += 0x8000) s += String.fromCharCode(...out.subarray(i, i + 0x8000));
   return { config: Simulacao.validarConfig(cfg), verificacao: v, ficheiro: btoa(s) };
 }"""
@@ -90,6 +91,35 @@ async def main():
     ver(liq.get("peso") == 0 and liq.get("estado", "ok") == "ok", f"sem liquidez: liquidez 0% confirmada ({liq})")
     ver(d["concentracao"]["maior_posicao"]["peso"]["valor"] == 0.55, "sem liquidez: maior posição 55%")
     ver(d["pendencias"]["resumo"]["valor"].startswith("0 críticas"), f"sem liquidez: sem pendências críticas ({d['pendencias']['resumo']['valor']})")
+
+    # Fundo fora do modelo, com linhas das bases na configuração: a página acrescenta-as às tabelas
+    # (sem passo da IA) e o modelo classifica-o como os outros.
+    com_base = [dict(l) for l in CONFIG["carteiras_modelo"]["intermedio"]]
+    com_base[1] = {"nome": "Fundo Fictício Obrigações Globais", "isin": "XX0000000010", "moeda": "EUR", "classe": "Obrigações", "peso": 0.25}
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        page = await b.new_page()
+        await page.goto(PAGINA.as_uri())
+        r = await page.evaluate(JS, [CONFIG, base64.b64encode(MODELO.read_bytes()).decode(), com_base, CONFIG["bases"]])
+        await b.close()
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "SIM003_Modelo.xlsx"
+        f.write_bytes(base64.b64decode(r["ficheiro"]))
+        wb = load_workbook(f)
+        refs = {t.name: t.ref for ws in wb.worksheets for t in ws.tables.values()}
+        ver(refs["tblbaseativos"] == "A1:T71" and refs["tblBaseFundosETF"] == "A1:Y47",
+            f"bases: tabelas alargadas uma linha ({refs['tblbaseativos']}, {refs['tblBaseFundosETF']})")
+        ver(str(wb["Base ativos"]["N71"].value).startswith("=IF(COUNTA(A71:M71"), "bases: colunas calculadas com a fórmula da linha 71")
+        out = json.loads(subprocess.run([sys.executable, str(RECALC), str(f), "300"], capture_output=True, text=True).stdout)
+        ver(out.get("status") == "success" and out.get("total_errors") == 0, "bases: recálculo sem erros")
+        v = load_workbook(f, data_only=True)
+        ver(v["Base ativos"]["N71"].value == "VALIDADO" and not v["Base ativos"]["O71"].value,
+            f"bases: Estado {v['Base ativos']['N71'].value!r}, nota {v['Base ativos']['O71'].value!r}")
+        ver(v["Base Fundos ETF"]["Y47"].value == 70, f"bases: Base Fundos ETF liga à linha da Base ativos ({v['Base Fundos ETF']['Y47'].value})")
+        d = extrair(f)
+    cl = {c["rotulo"]: c["peso"] for c in d["composicao"]["por_classe"]}
+    ver(round(cl.get("Obrigações", 0), 4) == 0.45 and not cl.get("Não classificado"), f"bases: fundo novo classificado ({cl})")
+    ver(d["pendencias"]["resumo"]["valor"].startswith("0 críticas"), "bases: sem pendências críticas")
     print("\nRESULTADO:", "tudo certo" if not falhas else f"{len(falhas)} falha(s)")
     return 1 if falhas else 0
 

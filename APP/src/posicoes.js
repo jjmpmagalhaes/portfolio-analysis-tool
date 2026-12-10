@@ -181,6 +181,87 @@
 
   const MAX_LINHAS = 250; // Importação, linhas 2 a 251
 
+  /* ---------- acrescentar instrumentos às bases (tabelas do Excel) ----------
+     Usado pela simulação: as linhas das carteiras-modelo já revistas vêm da configuração do banco.
+     Escreve só as colunas de dados; as colunas calculadas da tabela recebem a fórmula da própria
+     tabela (calculatedColumnFormula) com a linha certa. A tabela é alargada para incluir as linhas
+     novas (linhas abaixo do fim da tabela não seriam vistas pelo modelo). ISIN já na base: não mexe. */
+  const desesc = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+  const letra = (n) => { let t = ""; for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) t = String.fromCharCode(65 + ((n - 1) % 26)) + t; return t; };
+  const numCol = (l) => [...l].reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1;
+  // Fórmula escrita para a linha 2 → mesma fórmula na linha r (referências relativas da própria linha).
+  const formulaNaLinha = (f, r) => f.replace(/(^|[^A-Za-z0-9_\[\]$.])(\$?[A-Z]{1,3})2(?![0-9(])/g, `$1$2${r}`);
+
+  async function textosPartilhados(zip) {
+    const f = zip.file("xl/sharedStrings.xml");
+    if (!f) return [];
+    const xml = await f.async("string");
+    return [...xml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => desesc([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join("")));
+  }
+
+  // Devolve { acrescentados: [ISIN], existentes: Set de ISIN já na tabela antes de acrescentar }.
+  async function acrescentarTabela(zip, folha, linhas, partilhados) {
+    const pFolha = await caminhoDaFolha(zip, folha);
+    const pRels = pFolha.replace(/([^/]+)$/, "_rels/$1.rels");
+    const rels = zip.file(pRels) ? await zip.file(pRels).async("string") : "";
+    const alvo = /Type="[^"]*\/table"[^>]*Target="([^"]+)"|Target="([^"]+)"[^>]*Type="[^"]*\/table"/.exec(rels);
+    if (!alvo) throw new Error(`A folha «${folha}» não tem a tabela esperada. Use o modelo v11.3 limpo.`);
+    const pTab = "xl/" + (alvo[1] || alvo[2]).replace(/^\.\.\//, "").replace(/^\/?xl\//, "");
+    let tab = await zip.file(pTab).async("string");
+    const ref = /<table\b[^>]*\bref="([A-Z]+)(\d+):([A-Z]+)(\d+)"/.exec(tab);
+    const [c0, r0, c1, r1] = [numCol(ref[1]), Number(ref[2]), numCol(ref[3]), Number(ref[4])];
+    const colunas = [...tab.matchAll(/<tableColumn\b([^>]*?)(?:\/>|>([\s\S]*?)<\/tableColumn>)/g)].map((m) => ({
+      nome: desesc(/\bname="([^"]*)"/.exec(m[1])[1]),
+      formula: m[2] ? (/<calculatedColumnFormula>([\s\S]*?)<\/calculatedColumnFormula>/.exec(m[2]) || [])[1] || null : null,
+    }));
+    if (colunas.length !== c1 - c0 + 1) throw new Error(`Tabela da folha «${folha}» com colunas inesperadas.`);
+    let xml = await zip.file(pFolha).async("string");
+
+    // ISIN já existentes na coluna da tabela chamada «ISIN».
+    const iIsin = colunas.findIndex((c) => c.nome === "ISIN");
+    const L = letra(c0 + iIsin), existentes = new Set();
+    for (const m of xml.matchAll(new RegExp(`<c r="${L}(\\d+)"([^>]*?)(?:/>|>([\\s\\S]*?)</c>)`, "g"))) {
+      const r = Number(m[1]);
+      if (r <= r0 || r > r1 || !m[3]) continue;
+      const v = /<v>([\s\S]*?)<\/v>/.exec(m[3]), t = /<t[^>]*>([\s\S]*?)<\/t>/.exec(m[3]);
+      const txt = /t="s"/.test(m[2]) && v ? partilhados[Number(v[1])] : t ? desesc(t[1]) : v ? desesc(v[1]) : "";
+      if (txt) existentes.add(String(txt).trim().toUpperCase());
+    }
+    const novas = linhas.filter((l) => l.ISIN && !existentes.has(String(l.ISIN).trim().toUpperCase()));
+    if (!novas.length) return { acrescentados: [], existentes };
+    for (const l of novas) for (const k of Object.keys(l)) {
+      const c = colunas.find((x) => x.nome === k);
+      if (!c) throw new Error(`Base «${folha}»: a coluna «${k}» não existe no modelo.`);
+      if (c.formula) throw new Error(`Base «${folha}»: a coluna «${k}» é calculada pelo modelo e não pode ser escrita.`);
+    }
+
+    const ultima = new RegExp(`<row r="${r1}"([^>]*)>([\\s\\S]*?)</row>`).exec(xml);
+    if (!ultima) throw new Error(`Base «${folha}»: última linha da tabela não encontrada.`);
+    const atrib = ultima[1];
+    const estilo = (col) => (new RegExp(`<c r="${col}${r1}"(?: s="(\\d+)")?`).exec(ultima[2]) || [])[1];
+    const novasXml = novas.map((l, i) => {
+      const r = r1 + 1 + i;
+      const cels = colunas.map((c, j) => {
+        const col = letra(c0 + j), s = estilo(col), sAttr = s ? ` s="${s}"` : "";
+        if (c.formula) return `<c r="${col}${r}"${sAttr} t="str"><f>${formulaNaLinha(c.formula, r)}</f></c>`;
+        let v = l[c.nome];
+        if (v === undefined || v === null || v === "") return `<c r="${col}${r}"${sAttr}/>`;
+        if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) v = serial(v);
+        return celula(`${col}${r}`, s, v);
+      }).join("");
+      return `<row r="${r}"${atrib}>${cels}</row>`;
+    }).join("");
+    const fim = ultima.index + ultima[0].length;
+    xml = xml.slice(0, fim) + novasXml + xml.slice(fim);
+    const nova = r1 + novas.length;
+    xml = xml.replace(/<dimension ref="([A-Z]+\d+):([A-Z]+)(\d+)"\/>/, (m0, a, b, n) => `<dimension ref="${a}:${b}${Math.max(Number(n), nova)}"/>`);
+    const novaRef = `${ref[1]}${r0}:${ref[3]}${nova}`;
+    tab = tab.replace(/(<table\b[^>]*\bref=")[^"]+"/, `$1${novaRef}"`).replace(/(<autoFilter\b[^>]*\bref=")[^"]+"/, `$1${novaRef}"`);
+    zip.file(pFolha, xml);
+    zip.file(pTab, tab);
+    return { acrescentados: novas.map((l) => l.ISIN), existentes };
+  }
+
   async function preencherModelo(bytes, colagem, extras, JSZip) {
     const { linhas, total, data_referencia } = colagem;
     if (linhas.length > MAX_LINHAS) throw new Error(`O modelo aceita até ${MAX_LINHAS} posições.`);
@@ -224,6 +305,7 @@
       (m0, s) => (vIns.D8 ? `<c r="D8"${s || ""}/>` : m0)), vIns, "Instruções");
     zip.file(pIns, ins);
 
+    // Também com saldo 0: o modelo só confirma a liquidez (D8 «Saldos fornecidos») com uma linha na folha.
     if (Number.isFinite(extras.liquidez)) {
       let liq = await zip.file(pLiq).async("string");
       liq = escrever(liq, {
@@ -231,6 +313,21 @@
         E7: data ? serial(data) : null, F7: extras.origem === "simulacao" ? "Simulação na página" : "Indicado na página de preparação", I7: extras.liquidez,
       }, "Liquidez");
       zip.file(pLiq, liq);
+    }
+
+    // Bases dos instrumentos (simulação: linhas revistas das carteiras-modelo, da configuração do banco).
+    // Devolve em extras.bases_resultado o que foi acrescentado e os ISIN que continuam fora da Base ativos.
+    if ("bases" in extras) {
+      const partilhados = await textosPartilhados(zip);
+      const isins = linhas.map((p) => String(p.isin).trim().toUpperCase());
+      const so = (lista) => ((extras.bases && lista) || []).filter((l) => isins.includes(String(l.ISIN).trim().toUpperCase()));
+      const a = await acrescentarTabela(zip, "Base ativos", so(extras.bases && extras.bases.ativos), partilhados);
+      const f = await acrescentarTabela(zip, "Base Fundos ETF", so(extras.bases && extras.bases.fundos), partilhados);
+      const naBase = new Set([...a.existentes, ...a.acrescentados]);
+      extras.bases_resultado = {
+        ativos: a.acrescentados, fundos: f.acrescentados,
+        fora: linhas.filter((p) => !naBase.has(String(p.isin).trim().toUpperCase())).map((p) => p.nome || p.isin),
+      };
     }
 
     // Sem entradas de pasta no ZIP (podem impedir a abertura através do OneDrive ou do SharePoint).

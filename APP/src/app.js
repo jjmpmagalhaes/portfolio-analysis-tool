@@ -538,12 +538,17 @@
     try {
       const m = Simulacao.paraModelo({ total, linhas: simLinhas }, pf);
       const data = $("sim-data").value || null;
+      const extras = { codigo, liquidez: m.liquidez ?? 0, data_referencia: data, origem: "simulacao", bases: CFG && CFG.bases };
       const bytes = await Posicoes.preencherModelo(new Uint8Array(await f.arrayBuffer()),
-        { linhas: m.linhas, total: m.total, data_referencia: data },
-        { codigo, liquidez: m.liquidez ?? 0, data_referencia: data, origem: "simulacao" }, JSZip);
+        { linhas: m.linhas, total: m.total, data_referencia: data }, extras, JSZip);
       const nome = Posicoes.nomeModelo(codigo).replace("_Modelo_", "_Simulacao_");
       descarregar(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), nome);
-      $("sim-estado").textContent = `Excel criado: ${nome}. Veja as transferências do browser.`;
+      // Fundos que continuam fora da Base ativos (nem no modelo, nem na configuração): a IA tem de os classificar.
+      const res = extras.bases_resultado, porClassificar = res.fora;
+      $("sim-estado").textContent = `Excel criado: ${nome}. Veja as transferências do browser.`
+        + (res.ativos.length ? ` ${res.ativos.length} fundo(s) das carteiras-modelo acrescentado(s) às bases do modelo.` : "");
+      $("sim-ia").hidden = !porClassificar.length;
+      $("sim-ia-lista").textContent = porClassificar.join(", ");
       $("sim-final").hidden = false;
       if (codigo) $("codigo").value = codigo;
     } catch (err) {

@@ -174,8 +174,11 @@ um PowerPoint sem pedidos à rede.
         produtos e percentagens editáveis, verificação e Excel da simulação (test_simular_ecra.py).
   - [x] Testar o ecrã no PC do banco (2026-12-10): Excel criado; faltava classificar os fundos
         (passo da IA) e a liquidez ficava «Por confirmar» sem linha de liquidez (corrigido).
-  - [ ] Bases dos 12 fundos das carteiras-modelo na configuração do banco, escritas pela página
-        (sem passo da IA para as carteiras-modelo). Falta o ficheiro com os fundos classificados.
+  - [x] Bases dos 12 fundos das carteiras-modelo na configuração do banco, escritas pela página
+        (sem passo da IA para as carteiras-modelo), 2026-12-10. Teste fictício em test_simulacao.py.
+  - [ ] Testar no PC do banco: simulação Moderado → abrir no Excel → gravar → página → PowerPoint.
+- [ ] Verificação de integridade: avisar quando linhas das bases não têm as fórmulas das colunas
+      calculadas (a IA deixou-as vazias na Base Fundos ETF no ficheiro FUNDOS_MODELO, 2026-12-10).
   - [ ] Relatório em modo simulação.
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
