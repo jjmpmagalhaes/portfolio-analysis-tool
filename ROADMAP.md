@@ -181,6 +181,10 @@ um PowerPoint sem pedidos à rede.
       calculadas (a IA deixou-as vazias na Base Fundos ETF no ficheiro FUNDOS_MODELO, 2026-12-10).
   - [ ] Relatório em modo simulação.
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
+  - [ ] Realocação (pedido do utilizador, 2026-12-10): botão «Importar carteira atual» no ecrã de
+        simulação (posições coladas ou Excel do cliente); o colega muda %, acrescenta e retira ações,
+        ETF, obrigações e fundos; dashboards e relatório como hoje. Desenho: reutilizar a mesma tabela
+        do ecrã e o mesmo caminho (modelo → Excel → página); depois comparar antes/depois.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
       separado do código, mantido pela equipa; ISIN fora da base fica pendente.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.
