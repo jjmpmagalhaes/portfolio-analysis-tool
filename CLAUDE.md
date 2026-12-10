@@ -135,5 +135,5 @@
   para o acabamento final (ROADMAP). O «Anualizado» do Total por classe = acumulado é um
   erro conhecido do extrato (sem aviso).
 - Secção O3 «Composição por ativo» (tabela da pág. 3 do PDF até Juros/Dividendos) feita em
-  2026-12-10, Python e página iguais. Falta testar no banco.
+  2026-12-10, Python e página iguais. Testada no banco em 2026-12-10 (igual à tabela do PDF).
 - Próximo passo: v1.5 simulação para clientes novos (ROADMAP), ligada à Fase 2.

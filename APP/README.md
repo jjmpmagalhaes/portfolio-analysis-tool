@@ -45,7 +45,7 @@ Um ISIN que não esteja na base fica pendente.
 | Gerar o PowerPoint na página (`src/gerar_pptx.js`) | Feito. Igual ao gerador Python nas 5 carteiras de teste, com a marca neutra e com um pacote de marca real |
 | Colar posições e preencher o modelo (`src/posicoes.js`) | Feito. Testado com uma colagem fictícia: leitura, verificações, preenchimento, recálculo (LibreOffice) e PowerPoint. Falta confirmar no Excel do banco |
 | Controlo de integridade do Excel (`src/integridade.js`) | Feito. Apanha fórmula apagada, gráfico em falta, instrumento fora da tabela e classificação por IA fora das listas |
-| PDF de performance (`src/performance.js`) | Feito: números, gráficos do banco e tabela por ativo (secção O3). Testado com PDF fictícios e com dois PDF reais lidos localmente; diapositivos iguais ao Python. Performance testada no PC do banco; falta testar lá a O3 |
+| PDF de performance (`src/performance.js`) | Feito: números, gráficos do banco e tabela por ativo (secção O3). Testado com PDF fictícios e com dois PDF reais lidos localmente; diapositivos iguais ao Python. Performance e O3 testadas no PC do banco |
 | Cálculos dentro da página | Fase 2 |
 
 ## Estrutura

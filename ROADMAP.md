@@ -154,7 +154,7 @@ um PowerPoint sem pedidos à rede.
         é um erro comum destes extratos. A página usa a tabela por ativo, sem aviso.
   - [x] Secção O3 «Composição por ativo», da tabela do PDF até Juros/Dividendos (pedido do
         responsável), Python e página iguais (2026-12-10).
-  - [ ] Testar a O3 no PC do banco com um PDF real.
+  - [x] Testar a O3 no PC do banco com um PDF real (2026-12-10): diapositivo igual à tabela do PDF.
 - [ ] v1.5 Simulação para clientes novos (pedido do responsável, 2026-12-10): escolher
       produtos e pesos e gerar o relatório como proposta, marcado «Simulação ilustrativa».
       Junta-se à Fase 2. Confirmar o formato com compliance.
