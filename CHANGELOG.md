@@ -2,6 +2,22 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Controlos do preenchimento (teste com a carteira do Nuno)
+
+### Corrigido
+
+- Campo numérico com texto (ex.: liquidez «Por confirmar») passa a pendente: a página mostrava «€NaN»
+  e o extrator Python parava com erro.
+
+### Adicionado
+
+- A página avisa quando títulos da Importação não estão na Base ativos (a IA não fez o passo 4) e
+  quando há saldos na folha Liquidez com Instruções!D8 «Por confirmar», com o passo a corrigir.
+
+### Verificado
+
+- Teste de integridade com duas variantes novas; teste Python do extrator; restantes testes iguais.
+
 ## 2026-12-10 — PDF de outros períodos e ativos fora do Excel (Unit Linked)
 
 ### Adicionado

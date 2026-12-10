@@ -92,3 +92,28 @@ def test_tc13_isin_sem_base_ranking_exato():
     assert d["concentracao"]["ranking_minimo"]["valor"] is False
     assert d["stress"]["total"]["estado"] == "indisponivel"
     assert d["pendencias"]["lista"][0]["isin"] == "ZZ000TC13005"
+
+
+def test_texto_em_campo_numerico_fica_pendente():
+    """«Por confirmar» numa célula de valor (ex.: liquidez com Instruções!D8 por confirmar) não é um número:
+    fica pendente, em vez de passar como texto (que dava «€NaN» na página e erro no Python)."""
+    from RELATORIO.extrair import _campos
+
+    class Celula:
+        def __init__(self, v):
+            self.value = v
+
+    class Folha(dict):
+        def __getitem__(self, ref):
+            return Celula(self.get(ref))
+
+    wb = {"Indicadores": Folha(G9="Por confirmar", G10="n.d.", G6=1000.0)}
+    contrato = {"campos": [
+        {"chave": "resumo.liquidez", "origem": "Indicadores!G9", "tipo": "eur"},
+        {"chave": "resumo.liquidez_peso", "origem": "Indicadores!G10", "tipo": "fracao"},
+        {"chave": "resumo.valor_total", "origem": "Indicadores!G6", "tipo": "eur"},
+    ]}
+    r = _campos(wb, contrato)["resumo"]
+    assert r["liquidez"] == {"valor": None, "estado": "pendente"}
+    assert r["liquidez_peso"] == {"valor": None, "estado": "indisponivel"}
+    assert r["valor_total"] == {"valor": 1000.0, "estado": "ok"}

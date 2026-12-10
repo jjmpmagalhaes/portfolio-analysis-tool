@@ -30,6 +30,7 @@ class CarteiraVazia(Exception):
 
 
 INDISPONIVEL = {"n.d.", "—", "-"}
+NUMERICOS = {"eur", "fracao", "inteiro"}
 
 
 # ---------- leitura de células ----------
@@ -83,7 +84,11 @@ def _campos(wb, contrato) -> dict:
     out: dict = {}
     for c in contrato["campos"]:
         minimo = bool(c.get("minimo_se")) and _celula(wb, c["minimo_se"]) is True
-        _colocar(out, c["chave"], _estado(_celula(wb, c["origem"]), minimo))
+        v = _celula(wb, c["origem"])
+        # Um campo numérico com texto (ex.: «Por confirmar» quando falta confirmar a liquidez) fica pendente.
+        if c.get("tipo") in NUMERICOS and isinstance(v, str) and v.strip().lower() not in INDISPONIVEL:
+            v = None
+        _colocar(out, c["chave"], _estado(v, minimo))
     return out
 
 

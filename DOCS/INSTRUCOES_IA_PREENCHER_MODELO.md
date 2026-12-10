@@ -6,6 +6,20 @@ partir dos prints, extratos ou tabelas copiadas da plataforma. Não é preciso o
 
 Estado: prompt revisto em 2026-12-09 (revisão **v11.3 RevPromptIA**), **em teste**.
 
+## Quando a IA salta passos (visto em 2026-12-10)
+
+Num teste, a IA preencheu a Importação e a Liquidez mas não acrescentou os ISIN às bases nem mudou
+Instruções!D8. A página avisa destes dois casos. Pedido de correção à mesma IA, com o ficheiro:
+
+> No ficheiro que devolveste falta o passo 4: os ISIN da folha Importação não estão na Base ativos.
+> Para cada ISIN da Importação (coluna B), acrescenta uma linha DENTRO da tabela tblbaseativos
+> (alarga a tabela e prolonga as fórmulas das colunas N, O e Q a T) e preenche A ISIN, B código
+> original, C nome, D tipo, E classe, F setor, G tema, H região, I país, J moeda, K emitente, L fonte,
+> M data da fonte e P subtipo, usando em D, E, H e P só valores das listas de validação. Para os
+> fundos e ETF, faz o mesmo na tabela tblBaseFundosETF, sem escrever em K, M, N, X e Y. Se a
+> classificação vier do teu conhecimento, escreve em L «Classificação por IA, a confirmar» e a data
+> de hoje. Em Instruções, muda D8 para «Saldos fornecidos». Não alteres mais nada e devolve o ficheiro.
+
 ## Como usar
 
 1. Fazer uma cópia do modelo limpo `Modelo_Diagnostico_Carteira_v11.3_RevPromptIA.xlsx`.

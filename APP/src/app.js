@@ -77,6 +77,7 @@
       }
       const livro = Extrator.lerLivro(bytes, XLSX, window.CONTRATO);
       integridade.ia = Integridade.classificacoesIA(livro, XLSX);
+      integridade.avisos = [...Integridade.verificarPreenchimento(livro, XLSX), ...integridade.avisos];
       const d = Extrator.extrair(livro, window.CONTRATO, XLSX);
       d.meta.ficheiro = ficheiro.name;
       d.meta.ficheiro_sha256 = await sha256(bytes);

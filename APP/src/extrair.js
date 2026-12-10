@@ -7,6 +7,7 @@
   "use strict";
 
   const INDISPONIVEL = new Set(["n.d.", "—", "-"]);
+  const NUMERICOS = new Set(["eur", "fracao", "inteiro"]);
 
   class ExcelNaoCalculado extends Error {}
   class CarteiraVazia extends Error {}
@@ -64,7 +65,10 @@
     const out = {};
     for (const c of contrato.campos) {
       const minimo = Boolean(c.minimo_se) && cel(c.minimo_se) === true;
-      colocar(out, c.chave, estado(cel(c.origem), minimo));
+      let v = cel(c.origem);
+      // Um campo numérico com texto (ex.: «Por confirmar» quando falta confirmar a liquidez) fica pendente.
+      if (NUMERICOS.has(c.tipo) && typeof v === "string" && !INDISPONIVEL.has(v.toLowerCase())) v = null;
+      colocar(out, c.chave, estado(v, minimo));
     }
 
     for (const t of contrato.tabelas) {
@@ -171,7 +175,8 @@
     }
     for (const t of contrato.tabelas) f.add(t.origem.split("!")[0]);
     for (const l of contrato.listas) f.add(l.folha);
-    f.add("Base ativos"); // para o controlo das classificações feitas por IA
+    // Para os controlos do preenchimento (classificações por IA, ISIN sem classificação, estado dos saldos).
+    for (const extra of ["Base ativos", "Importação", "Instruções", "Liquidez"]) f.add(extra);
     return [...f];
   }
 

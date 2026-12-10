@@ -110,7 +110,36 @@
     });
   }
 
-  const api = { verificarFicheiro, classificacoesIA, FORMULAS_V113 };
+  /* Controlos do preenchimento (feito pela IA ou à mão), com o passo a corrigir:
+     - títulos da Importação cujo ISIN não está na Base ativos: ficam «Não classificado» e com
+       pendência crítica, e a composição, a concentração e o stress ficam por confirmar;
+     - saldos registados na folha Liquidez com Instruções!D8 ainda «Por confirmar»: a liquidez
+       fica por confirmar. Devolve uma lista de avisos (texto). */
+  function verificarPreenchimento(livro, XLSX) {
+    const avisos = [];
+    const linhas = (nome) => (livro.Sheets[nome] ? XLSX.utils.sheet_to_json(livro.Sheets[nome], { header: "A", defval: null, raw: true }) : null);
+    const imp = linhas("Importação"), base = linhas("Base ativos");
+    if (imp && base) {
+      const naBase = new Set(base.filter((l) => l.__rowNum__ >= 1).map((l) => String(l.A || "").trim().toUpperCase()).filter(Boolean));
+      const titulos = imp.filter((l) => l.__rowNum__ >= 1 && l.B && l.I !== "Liquidez");
+      const faltam = titulos.filter((l) => !naBase.has(String(l.B).trim().toUpperCase()));
+      if (faltam.length) {
+        const total = titulos.length;
+        avisos.push(`${faltam.length} de ${total} títulos não estão na Base ativos (${faltam.slice(0, 4).map((l) => l.A || l.B).join(", ")}`
+          + `${faltam.length > 4 ? "…" : ""}): ficam sem classificação e a composição, a concentração e o stress ficam por confirmar. `
+          + "Falta o passo 4 das instruções da IA: acrescentar cada ISIN à tabela da Base ativos (e dos fundos e ETF à Base Fundos ETF), dentro da tabela.");
+      }
+    }
+    const ins = livro.Sheets["Instruções"], liq = linhas("Liquidez");
+    const d8 = ins && ins.D8 ? String(ins.D8.v).trim() : "";
+    const saldos = liq ? liq.filter((l) => l.__rowNum__ >= 6).filter((l) => typeof l.G === "number" || typeof l.I === "number").length : 0;
+    if (d8 === "Por confirmar" && saldos)
+      avisos.push(`Há ${saldos} saldo(s) na folha Liquidez, mas Instruções!D8 continua «Por confirmar»: a liquidez fica por confirmar. `
+        + "Escolha «Saldos fornecidos» em D8 (lista da célula), grave e volte a largar o ficheiro.");
+    return avisos;
+  }
+
+  const api = { verificarFicheiro, classificacoesIA, verificarPreenchimento, FORMULAS_V113 };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Integridade = api;
 })(typeof window !== "undefined" ? window : globalThis);
