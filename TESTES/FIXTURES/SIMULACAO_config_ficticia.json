@@ -1,38 +1,143 @@
 {
-  "nota": "Configuração FICTÍCIA para testes. Perfis, limites e pesos inventados; os produtos são instrumentos que já estão na base do modelo v11.3. A configuração real do banco fica fora do repositório.",
+  "nota": "Configuração FICTÍCIA para testes. Perfis, limites e pesos inventados; os produtos são instrumentos que já estão na base do modelo v11.3. A configuração real do banco fica fora do repositório. A carteira «crescimento» é uma mistura 50/50 de outras duas, para testar misturas.",
   "fonte": "Exemplo fictício do repositório",
   "data": "2026-12-10",
   "perfis": [
     {
       "id": "prudente",
       "nome": "Prudente (fictício)",
-      "pontuacao": [0, 30],
+      "pontuacao": [
+        0,
+        30
+      ],
       "descricao": "Perfil fictício para testes: preservação do capital e baixa volatilidade.",
-      "limites": { "Ações": [0, 0.25], "Liquidez": [0.05, 1] }
+      "limites": {
+        "Ações": [
+          0,
+          0.25
+        ],
+        "Liquidez": [
+          0.05,
+          1
+        ]
+      }
     },
     {
       "id": "intermedio",
       "nome": "Intermédio (fictício)",
-      "pontuacao": [31, 70],
+      "pontuacao": [
+        31,
+        70
+      ],
       "descricao": "Perfil fictício para testes: crescimento moderado com rendimento.",
-      "limites": { "Ações": [0.2, 0.5] }
+      "limites": {
+        "Ações": [
+          0.2,
+          0.5
+        ]
+      }
     },
     {
       "id": "crescimento",
       "nome": "Crescimento (fictício)",
-      "pontuacao": [71, 117],
+      "pontuacao": [
+        71,
+        117
+      ],
       "descricao": "Perfil fictício para testes: crescimento do capital, maior volatilidade.",
       "limites": {}
     }
   ],
   "carteiras_modelo": {
     "intermedio": [
-      { "nome": "Vanguard S&P 500 ETF", "isin": "IE00B3XXRP09", "moeda": "EUR", "classe": "Ações", "peso": 0.25 },
-      { "nome": "Vanguard EUR Eurozone Government Bond", "isin": "IE00BH04GL39", "moeda": "EUR", "classe": "Obrigações", "peso": 0.25 },
-      { "nome": "Amundi Funds - Euro Corporate Bond Select", "isin": "LU0119099819", "moeda": "EUR", "classe": "Obrigações", "peso": 0.2 },
-      { "nome": "BlackRock Global Allocation Fund", "isin": "LU0147396450", "moeda": "USD", "classe": "Misto", "peso": 0.1 },
-      { "nome": "CT (Lux) Pan European Equities", "isin": "LU0096368971", "moeda": "EUR", "classe": "Ações", "peso": 0.1 },
-      { "nome": "Liquidez", "isin": null, "moeda": "EUR", "classe": "Liquidez", "peso": 0.1 }
-    ]
+      {
+        "nome": "Vanguard S&P 500 ETF",
+        "isin": "IE00B3XXRP09",
+        "moeda": "EUR",
+        "classe": "Ações",
+        "peso": 0.25
+      },
+      {
+        "nome": "Vanguard EUR Eurozone Government Bond",
+        "isin": "IE00BH04GL39",
+        "moeda": "EUR",
+        "classe": "Obrigações",
+        "peso": 0.25
+      },
+      {
+        "nome": "Amundi Funds - Euro Corporate Bond Select",
+        "isin": "LU0119099819",
+        "moeda": "EUR",
+        "classe": "Obrigações",
+        "peso": 0.2
+      },
+      {
+        "nome": "BlackRock Global Allocation Fund",
+        "isin": "LU0147396450",
+        "moeda": "USD",
+        "classe": "Misto",
+        "peso": 0.1
+      },
+      {
+        "nome": "CT (Lux) Pan European Equities",
+        "isin": "LU0096368971",
+        "moeda": "EUR",
+        "classe": "Ações",
+        "peso": 0.1
+      },
+      {
+        "nome": "Liquidez",
+        "isin": null,
+        "moeda": "EUR",
+        "classe": "Liquidez",
+        "peso": 0.1
+      }
+    ],
+    "prudente": [
+      {
+        "nome": "Vanguard EUR Eurozone Government Bond",
+        "isin": "IE00BH04GL39",
+        "moeda": "EUR",
+        "classe": "Obrigações",
+        "peso": 0.5,
+        "fonte": "Exemplo fictício A"
+      },
+      {
+        "nome": "Amundi Funds - Euro Corporate Bond Select",
+        "isin": "LU0119099819",
+        "moeda": "EUR",
+        "classe": "Obrigações",
+        "peso": 0.3,
+        "fonte": "Exemplo fictício A"
+      },
+      {
+        "nome": "Vanguard S&P 500 ETF",
+        "isin": "IE00B3XXRP09",
+        "moeda": "EUR",
+        "classe": "Ações",
+        "peso": 0.1,
+        "fonte": "Exemplo fictício A"
+      },
+      {
+        "nome": "Liquidez",
+        "isin": null,
+        "moeda": "EUR",
+        "classe": "Liquidez",
+        "peso": 0.1,
+        "fonte": "Exemplo fictício A"
+      }
+    ],
+    "crescimento": {
+      "mistura": [
+        [
+          "prudente",
+          0.5
+        ],
+        [
+          "intermedio",
+          0.5
+        ]
+      ]
+    }
   }
 }

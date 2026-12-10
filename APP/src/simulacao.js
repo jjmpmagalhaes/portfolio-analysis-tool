@@ -15,6 +15,28 @@
   const r2 = (v) => Math.round(v * 100) / 100;
   const pctTxt = (v) => `${(Math.round(v * 1000) / 10).toLocaleString("pt-PT", { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`;
 
+  /* Carteira-modelo de um perfil. Pode ser uma lista de produtos ou uma mistura de outras carteiras-modelo:
+     { mistura: [["conservador", 0.5], ["equilibrado", 0.5]] }. Na mistura, o mesmo produto (mesmo ISIN, ou
+     mesmo nome se não houver ISIN) soma os pesos. Devolve [{nome, isin, moeda, classe, peso, fonte}] ou null. */
+  function carteiraModelo(cfg, id, _visto = new Set()) {
+    const def = (cfg.carteiras_modelo || {})[id];
+    if (!def) return null;
+    if (Array.isArray(def)) return def.map((l) => ({ ...l }));
+    if (_visto.has(id)) throw new Error(`Mistura circular na carteira-modelo ${id}.`);
+    _visto.add(id);
+    const out = [];
+    for (const [base, frac] of def.mistura || []) {
+      for (const l of carteiraModelo(cfg, base, _visto) || []) {
+        const chave = l.isin || l.nome;
+        const ja = out.find((x) => (x.isin || x.nome) === chave);
+        const peso = Math.round(l.peso * frac * 1e6) / 1e6;
+        if (ja) { ja.peso = Math.round((ja.peso + peso) * 1e6) / 1e6; if (l.fonte && !ja.fonte.includes(l.fonte)) ja.fonte += " + " + l.fonte; }
+        else out.push({ ...l, peso, fonte: l.fonte || "" });
+      }
+    }
+    return out;
+  }
+
   /* Confirma a estrutura da configuração. Devolve a lista de problemas (vazia se estiver bem). */
   function validarConfig(cfg) {
     const p = [];
@@ -29,7 +51,7 @@
         if (!CLASSES.includes(cl)) p.push(`${pf.nome}: classe desconhecida nos limites («${cl}»).`);
         if (!Array.isArray(lim) || lim.length !== 2 || !(lim[0] <= lim[1])) p.push(`${pf.nome}: limite de ${cl} inválido.`);
       }
-      const modelo = (cfg.carteiras_modelo || {})[pf.id];
+      const modelo = carteiraModelo(cfg, pf.id);
       if (modelo) {
         const v = verificar({ total: 100000, linhas: modelo }, pf);
         for (const e of v.erros) p.push(`Carteira-modelo ${pf.nome}: ${e}`);
@@ -93,7 +115,7 @@
     };
   }
 
-  const api = { CLASSES, validarConfig, verificar, paraModelo };
+  const api = { CLASSES, carteiraModelo, validarConfig, verificar, paraModelo };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Simulacao = api;
 })(typeof window !== "undefined" ? window : globalThis);

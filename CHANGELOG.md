@@ -10,6 +10,7 @@ Histórico resumido das alterações ao projeto.
   perfil) e prepara as linhas para o modelo (valor = total × percentagem).
 - `Posicoes.preencherModelo` aceita `origem: "simulacao"` (referência «simulação ilustrativa»).
 - Configuração fictícia de perfis e carteiras-modelo para testes; formato em DOCS/SIMULACAO.md.
+- Carteiras-modelo por mistura de outras (ex.: Moderado = 50% Conservador + 50% Equilibrado).
 
 ### Verificado
 

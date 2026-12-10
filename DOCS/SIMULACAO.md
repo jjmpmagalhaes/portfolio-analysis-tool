@@ -55,16 +55,24 @@ Dinâmico 63–83, Agressivo 84–117, e a descrição de cada um. Guardados for
 diretas num perfil conservador, se a equipa achar que faz sentido). A página mostra o perfil e a sua
 descrição como contexto; não bloqueia nem avisa por limites. O campo `limites` fica vazio.
 
-## Carteiras-modelo mudam ao longo do ano
+## Carteiras-modelo (decisão de 2026-12-10)
 
-As carteiras do Fund Advisor, ETF Advisor, etc. são revistas durante o ano. Por isso não ficam fixas
-na página: são trazidas no momento da simulação (colar a tabela da ferramenta ou largar um ficheiro),
-com a data e a fonte, que aparecem no relatório. Formato a definir com exemplos reais.
+- Fonte: PDF do Fund Advisor (Conservador, Equilibrado, Agressivo), tabela «Nova Alocação»: fundo, SFDR,
+  peso, moeda, estratégia e geografia. **Não trazem ISIN**: o ISIN (classe do fundo que o banco usa) tem de
+  ser indicado pelo utilizador. Copiar a tabela do PDF não funciona (texto desformatado).
+- Moderado = 50% Conservador + 50% Equilibrado; Dinâmico = 50% Equilibrado + 50% Agressivo
+  (`{"mistura": [...]}` na configuração; o mesmo fundo soma os pesos). Indicado pelo utilizador.
+- Classe para a verificação na página: «Equity…» = Ações; «Bond…» e «Securitised Credit» = Obrigações.
+  A classificação final é a do modelo, pela Base ativos.
+- Atualização: quando o Fund Advisor muda, o banco envia um email; o utilizador avisa e a configuração
+  (fora do repositório) é atualizada e a página BiG montada de novo. A página mostra a data das
+  carteiras-modelo e avisa se tiverem mais de 120 dias.
+- Verificação feita: Conservador soma 100% com 80% obrigações e 20% ações, como o gráfico «Classe de
+  Ativos Agregada» do PDF; Equilibrado e Agressivo somam 100%.
 
 ## Em falta (pedido ao utilizador)
 
-1. Exemplos das carteiras-modelo do Fund Advisor, ETF Advisor, etc. (print ou cópia da tabela), para
-   definir a leitura.
+1. ISIN de cada um dos 12 fundos das carteiras-modelo (classe que o banco usa).
 3. Confirmação de compliance sobre o que o relatório da simulação pode mostrar.
 
 ## Próximos passos
