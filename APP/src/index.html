@@ -86,7 +86,20 @@
   .grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1.5rem; }
   .grelha input { width: 100%; border: 0; border-bottom: 1px solid var(--traco); padding: .35rem 0; background: transparent; color: var(--caneta); font-size: 1.05rem; }
   .grelha input:focus { outline: none; border-bottom: 2px solid var(--caneta); }
-  #codigo-colar { text-transform: uppercase; }
+  #codigo-colar, #sim-codigo { text-transform: uppercase; }
+  .grelha select { width: 100%; border: 0; border-bottom: 1px solid var(--traco); padding: .35rem 0; background: transparent; color: var(--caneta); font-size: 1.05rem; }
+  .sim-tabela input, .sim-tabela select { width: 100%; border: 0; border-bottom: 1px solid var(--traco); background: transparent; color: var(--caneta); font: inherit; padding: .15rem 0; }
+  .sim-tabela input:focus, .sim-tabela select:focus { outline: none; border-bottom: 2px solid var(--caneta); }
+  .sim-tabela td:nth-child(2) input { font-family: var(--numeros); text-transform: uppercase; min-width: 9rem; }
+  .sim-tabela td:nth-child(5) input { text-align: right; font-family: var(--numeros); width: 4.5rem; }
+  .sim-tabela td:first-child { min-width: 17rem; }
+  .sim-tabela td:nth-child(4) select { min-width: 7.5rem; }
+  #simular { max-width: none; }
+  .sim-tabela td:nth-child(6) { min-width: 6.5rem; white-space: nowrap; }
+  .linha-botoes { display: flex; gap: 1.5rem; margin: .6rem 0; }
+  #sim-mistura { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: baseline; margin: .4rem 0; }
+  #sim-mistura input { width: 4rem; text-align: right; border: 0; border-bottom: 1px solid var(--traco); background: transparent; color: var(--caneta); font-family: var(--numeros); font-size: 1rem; }
+  .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   /* área de largar: a página inteira */
   .largar {
@@ -243,6 +256,47 @@
       </li>
     </ol>
   </section>
+
+  <section class="colar" aria-labelledby="titulo-simular" id="simular">
+    <h3 id="titulo-simular">Cliente novo? Simule uma carteira</h3>
+    <ol class="passos">
+      <li>
+        <div class="grelha">
+          <label class="campo"><span>Perfil de investidor</span><select id="sim-perfil"></select></label>
+          <label class="campo"><span>Montante total (€)</span><input id="sim-total" inputmode="decimal" placeholder="ex.: 250.000"></label>
+        </div>
+        <p class="ajuda" id="sim-perfil-desc"></p>
+        <div id="sim-mistura" hidden></div>
+        <p class="ajuda" id="sim-origem"></p>
+      </li>
+      <li>
+        <p>Ajuste os produtos e as percentagens. O perfil é indicativo: pode acrescentar ou retirar o que fizer sentido.</p>
+        <table class="verificacoes sim-tabela">
+          <thead><tr><th>Produto</th><th>ISIN</th><th>Moeda</th><th>Classe</th><th class="num">%</th><th class="num">Valor €</th><th><span class="visualmente-oculto">Retirar</span></th></tr></thead>
+          <tbody id="sim-linhas"></tbody>
+        </table>
+        <div class="linha-botoes">
+          <button class="ligacao" type="button" id="sim-mais">Acrescentar produto</button>
+          <button class="ligacao" type="button" id="sim-liquidez">Acrescentar liquidez</button>
+        </div>
+        <p id="sim-resumo" role="status"></p>
+        <div id="sim-problemas"></div>
+      </li>
+      <li>
+        <div class="grelha">
+          <label class="campo"><span>Código de cliente</span><input id="sim-codigo" autocomplete="off" spellcheck="false" placeholder="ex.: JP705123"></label>
+          <label class="campo"><span>Data</span><input id="sim-data" type="date"></label>
+        </div>
+        <p>Escolha o modelo de diagnóstico v11.3 <strong>limpo</strong>. A página cria uma cópia com a simulação; o original não é alterado.</p>
+        <input type="file" id="sim-modelo" accept=".xlsx" hidden>
+        <button class="botao principal" type="button" id="sim-criar">Escolher o modelo e criar o Excel da simulação</button>
+        <p class="ajuda" id="sim-estado" role="status"></p>
+      </li>
+      <li id="sim-final" hidden>
+        <p>Abra o Excel criado, espere que termine de calcular, grave e arraste-o para esta página. Fundos que ainda não estão na base do modelo são classificados pela IA, como nas posições.</p>
+      </li>
+    </ol>
+  </section>
 </main>
 
 <!-- Depois de abrir o ficheiro -->
@@ -336,6 +390,7 @@
 <!-- INLINE:../vendor/pdf.worker.min.js -->
 <!-- CONTRATO -->
 <!-- MARCA -->
+<!-- SIMULACAO -->
 <!-- INLINE:extrair.js -->
 <!-- INLINE:regras.js -->
 <!-- INLINE:posicoes.js -->

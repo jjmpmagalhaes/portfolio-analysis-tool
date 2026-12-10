@@ -72,12 +72,22 @@ node APP/build.js --marca <pasta_da_marca> --saida <fora_do_repositorio>/Relator
 
 O script recusa gravar uma página com marca dentro do repositório.
 
+Perfis de investidor e carteiras-modelo do banco (ecrã «Simular carteira») também ficam fora do
+repositório, num ficheiro de configuração (formato em DOCS/SIMULACAO.md):
+
+```bash
+node APP/build.js --marca <pasta_da_marca> --simulacao <config.json> --saida <fora_do_repositorio>/Relatorio_Carteira.html
+```
+
+Sem `--simulacao`, o ecrã existe na mesma, sem perfis: os produtos acrescentam-se à mão.
+
 ## Montar e testar
 
 ```bash
 node APP/build.js                      # cria dist/Relatorio_Carteira.html
 node APP/tests/comparar_extrator.js    # extrator da página = extrator Python
 python APP/tests/comparar_pptx.py      # PowerPoint da página = PowerPoint do Python
+python APP/tests/test_simular_ecra.py  # ecrã «Simular carteira» com a configuração fictícia
 python APP/tests/test_pagina.py        # browser real, sem internet, incluindo o botão
 python APP/tests/test_posicoes.py      # colar posições: leitura, verificações e modelo preenchido
 python APP/tests/test_colar_ecra.py    # colar -> Excel -> recalcular -> página -> PowerPoint

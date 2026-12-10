@@ -400,6 +400,161 @@
     }
   });
 
+  // ---------- simular carteira (cliente novo) ----------
+  // Perfis e carteiras-modelo vêm da configuração do banco embutida na página (window.SIMULACAO);
+  // a página neutra não tem nenhuma e começa com a tabela vazia. Ver DOCS/SIMULACAO.md.
+
+  const CFG = window.SIMULACAO || null;
+  const MOEDAS = ["EUR", "USD", "GBP", "CHF", "JPY"];
+  let simLinhas = [], simMistura = {};
+  const numPct = (t) => { const v = Posicoes.numPt(String(t).replace("%", "")); return Number.isFinite(v) ? v / 100 : NaN; };
+  const txtPct = (f) => (Number.isFinite(f) ? R.nf(f * 100, 2).replace(/,?0+$/, "") : "");
+
+  function perfilSim() { return CFG ? CFG.perfis.find((p) => p.id === $("sim-perfil").value) || null : null; }
+  function cfgComMistura() {
+    if (!CFG) return null;
+    const cm = { ...CFG.carteiras_modelo };
+    for (const [id, frs] of Object.entries(simMistura)) cm[id] = { mistura: Object.entries(frs) };
+    return { ...CFG, carteiras_modelo: cm };
+  }
+
+  function iniciarSimulacao() {
+    const sel = $("sim-perfil");
+    if (!CFG) {
+      sel.replaceChildren(el("option", { value: "", text: "Sem perfis nesta página" }));
+      sel.disabled = true;
+      $("sim-origem").textContent = "Esta página não tem carteiras-modelo: acrescente os produtos à mão.";
+    } else {
+      sel.replaceChildren(el("option", { value: "", text: "Escolha o perfil" }),
+        ...CFG.perfis.map((p) => el("option", { value: p.id, text: p.nome + (p.subtitulo ? ` (${p.subtitulo})` : "") })));
+    }
+    $("sim-data").value = new Date().toISOString().slice(0, 10);
+    desenharSimulacao();
+  }
+
+  function carregarPerfil() {
+    const pf = perfilSim();
+    $("sim-perfil-desc").textContent = pf ? `${pf.descricao || ""}${pf.pontuacao ? ` Pontuação do questionário: ${pf.pontuacao[0]} a ${pf.pontuacao[1]}.` : ""}` : "";
+    const def = pf && CFG.carteiras_modelo[pf.id];
+    // Mistura de carteiras-modelo: proporções editáveis (ex.: Moderado = Conservador + Equilibrado).
+    if (def && def.mistura && !simMistura[pf.id]) simMistura[pf.id] = Object.fromEntries(def.mistura);
+    const mx = $("sim-mistura");
+    mx.hidden = !(def && def.mistura);
+    if (def && def.mistura) {
+      const nome = (id) => (CFG.perfis.find((p) => p.id === id) || { nome: id }).nome;
+      mx.replaceChildren(el("span", { text: "Mistura:" }), ...Object.entries(simMistura[pf.id]).map(([base, f]) => {
+        const inp = el("input", { value: txtPct(f), inputmode: "decimal", "aria-label": `Peso de ${nome(base)} na mistura` });
+        inp.addEventListener("change", () => {
+          const v = numPct(inp.value);
+          if (!(v >= 0 && v <= 1)) { inp.value = txtPct(simMistura[pf.id][base]); return; }
+          const outras = Object.keys(simMistura[pf.id]).filter((b) => b !== base);
+          simMistura[pf.id][base] = v;
+          if (outras.length === 1) simMistura[pf.id][outras[0]] = Math.round((1 - v) * 1e6) / 1e6;
+          carregarPerfil();
+        });
+        return el("label", {}, inp, ` % ${nome(base)}`);
+      }));
+    }
+    simLinhas = pf ? (Simulacao.carteiraModelo(cfgComMistura(), pf.id) || []) : [];
+    let origem = "";
+    if (pf && CFG) {
+      const fontes = [...new Set(simLinhas.map((l) => l.fonte).filter(Boolean).flatMap((f) => f.split(" + ")))];
+      origem = `Carteira-modelo: ${fontes.join(" + ") || CFG.fonte}.`;
+      if (CFG.carteiras_modelo_data) {
+        const dias = (Date.now() - new Date(CFG.carteiras_modelo_data + (CFG.carteiras_modelo_data.length === 7 ? "-01" : ""))) / 864e5;
+        if (dias > 120) origem += ` Atenção: as carteiras-modelo têm mais de 120 dias (${CFG.carteiras_modelo_data}); confirme se ainda estão em vigor.`;
+      }
+      if (simLinhas.some((l) => l.isin_estado)) origem += " Os ISIN são candidatos: confirme a classe na plataforma.";
+    }
+    $("sim-origem").textContent = origem;
+    desenharSimulacao();
+  }
+
+  // Redesenha a tabela (perfil novo, linha acrescentada ou retirada). As edições numa célula só
+  // atualizam valores e resumo (atualizarSimulacao), para o cursor não saltar ao mudar de campo.
+  let simValores = [];
+  function desenharSimulacao() {
+    const campo = (l, k, attrs = {}) => {
+      const inp = el("input", { value: k === "peso" ? txtPct(l.peso) : l[k] || "", ...attrs });
+      inp.addEventListener("change", () => {
+        if (k === "peso") l.peso = numPct(inp.value);
+        else l[k] = k === "isin" ? inp.value.trim().toUpperCase() : inp.value.trim();
+        atualizarSimulacao();
+      });
+      return inp;
+    };
+    const escolha = (l, k, opcoes) => {
+      const s = el("select", { "aria-label": k }, ...opcoes.map((o) => el("option", { value: o, text: o })));
+      s.value = l[k] || "";
+      s.addEventListener("change", () => { l[k] = s.value; atualizarSimulacao(); });
+      return s;
+    };
+    simValores = [];
+    $("sim-linhas").replaceChildren(...simLinhas.map((l, i) => {
+      const tirar = el("button", { class: "ligacao", type: "button", text: "×", "aria-label": `Retirar ${l.nome || "linha"}` });
+      tirar.addEventListener("click", () => { simLinhas.splice(i, 1); desenharSimulacao(); });
+      return el("tr", {},
+        el("td", {}, campo(l, "nome", { "aria-label": "Produto", title: l.nome || "" })),
+        el("td", {}, l.classe === "Liquidez" && !l.isin ? el("span", { class: "bem", text: "—" }) : campo(l, "isin", { "aria-label": "ISIN", spellcheck: "false" })),
+        el("td", {}, escolha(l, "moeda", MOEDAS)),
+        el("td", {}, escolha(l, "classe", Simulacao.CLASSES)),
+        el("td", { class: "num" }, campo(l, "peso", { inputmode: "decimal", "aria-label": "Percentagem" })),
+        (simValores[i] = el("td", { class: "num", text: "—" })),
+        el("td", {}, tirar));
+    }));
+    return atualizarSimulacao();
+  }
+
+  function atualizarSimulacao() {
+    const total = Posicoes.numPt($("sim-total").value);
+    simLinhas.forEach((l, i) => {
+      if (simValores[i]) simValores[i].textContent = Number.isFinite(total) && Number.isFinite(l.peso) ? R.nf(total * l.peso, 2) : "—";
+    });
+    const v = Simulacao.verificar({ total, linhas: simLinhas }, perfilSim());
+    const soma = simLinhas.reduce((a, l) => a + (Number(l.peso) || 0), 0);
+    const cls = Object.entries(v.por_classe).sort((a, b) => b[1] - a[1]).map(([c, f]) => `${c} ${txtPct(f)}%`).join(", ");
+    $("sim-resumo").textContent = simLinhas.length ? `${simLinhas.length} linhas, ${txtPct(soma)}% no total. ${cls ? cls + "." : ""}` : "Sem produtos.";
+    $("sim-problemas").replaceChildren(...[...v.erros, ...v.avisos].map((t) => el("p", {}, el("span", { class: "pendente", text: t }))));
+    $("sim-criar").disabled = Boolean(v.erros.length);
+    return v;
+  }
+
+  $("sim-perfil").addEventListener("change", carregarPerfil);
+  $("sim-total").addEventListener("change", atualizarSimulacao);
+  $("sim-mais").addEventListener("click", () => { simLinhas.push({ nome: "", isin: "", moeda: "EUR", classe: "Ações", peso: NaN }); desenharSimulacao(); });
+  $("sim-liquidez").addEventListener("click", () => { simLinhas.push({ nome: "Liquidez", isin: null, moeda: "EUR", classe: "Liquidez", peso: NaN }); desenharSimulacao(); });
+  $("sim-criar").addEventListener("click", () => $("sim-modelo").click());
+  $("sim-modelo").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    const total = Posicoes.numPt($("sim-total").value), pf = perfilSim();
+    const v = atualizarSimulacao();
+    if (v.erros.length) return;
+    const codigo = $("sim-codigo").value.trim().toUpperCase().replace(/[^A-Z0-9_*-]/g, "") || null;
+    $("sim-estado").textContent = "A preencher o modelo…";
+    $("sim-criar").disabled = true;
+    await new Promise((r) => setTimeout(r, 50));
+    try {
+      const m = Simulacao.paraModelo({ total, linhas: simLinhas }, pf);
+      const data = $("sim-data").value || null;
+      const bytes = await Posicoes.preencherModelo(new Uint8Array(await f.arrayBuffer()),
+        { linhas: m.linhas, total: m.total, data_referencia: data },
+        { codigo, liquidez: m.liquidez, data_referencia: data, origem: "simulacao" }, JSZip);
+      const nome = Posicoes.nomeModelo(codigo).replace("_Modelo_", "_Simulacao_");
+      descarregar(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), nome);
+      $("sim-estado").textContent = `Excel criado: ${nome}. Veja as transferências do browser.`;
+      $("sim-final").hidden = false;
+      if (codigo) $("codigo").value = codigo;
+    } catch (err) {
+      console.error(err);
+      $("sim-estado").textContent = "Não foi possível criar o Excel: " + err.message;
+    } finally {
+      $("sim-criar").disabled = false;
+    }
+  });
+  iniciarSimulacao();
+
   // ---------- gerar e guardar ----------
 
   function externosBase() {

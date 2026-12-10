@@ -2,6 +2,24 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Simulação: ecrã «Simular carteira» (v1.5)
+
+### Adicionado
+
+- Página: secção «Cliente novo? Simule uma carteira». Perfil → carteira-modelo; montante total →
+  valores em €; mistura de carteiras-modelo regulável (a outra parte acompanha); produtos, ISIN,
+  moeda, classe e percentagens editáveis; linhas acrescentadas ou retiradas; resumo por classe;
+  erros (soma ≠ 100%, ISIN inválido, etc.) bloqueiam a criação do Excel.
+- O botão escolhe o modelo limpo e descarrega `<código>_Simulacao_<data>.xlsx`, marcado
+  «simulação ilustrativa». Depois segue o caminho normal (abrir, gravar, largar na página).
+- `build.js --simulacao <config.json>`: embute perfis e carteiras-modelo (fora do repositório).
+  Aviso quando as carteiras-modelo têm mais de 120 dias e quando os ISIN são candidatos.
+
+### Verificado
+
+- `APP/tests/test_simular_ecra.py` (configuração fictícia): valores, soma, bloqueio, mistura,
+  Excel criado (D5 e Importação) e página neutra sem perfis. Restantes testes da página sem alterações.
+
 ## 2026-12-10 — Simulação: base (v1.5)
 
 ### Adicionado

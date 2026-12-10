@@ -3,8 +3,9 @@
  *
  *   node APP/build.js
  *       -> APP/dist/Relatorio_Carteira.html, com a marca neutra (vai para o repositório).
- *   node APP/build.js --marca <pasta_da_marca> --saida <ficheiro.html>
+ *   node APP/build.js --marca <pasta_da_marca> --saida <ficheiro.html> [--simulacao <config.json>]
  *       -> página com a marca de uma instituição. A saída tem de ficar FORA do repositório.
+ *          --simulacao junta os perfis e as carteiras-modelo do banco (ficheiro fora do repositório).
  *
  * O contrato de dados vem de RELATORIO/contrato_dados_v1.json e a marca neutra de
  * RELATORIO/marcas/neutra (fontes únicas, partilhadas com o Python).
@@ -21,10 +22,10 @@ function argumento(nome) {
 }
 const pastaMarca = path.resolve(argumento("--marca") || path.join(RAIZ, "RELATORIO", "marcas", "neutra"));
 let saida = argumento("--saida");
-if (argumento("--marca")) {
-  if (!saida) throw new Error("Com --marca, indique --saida <ficheiro.html> fora do repositório.");
+if (argumento("--marca") || argumento("--simulacao")) {
+  if (!saida) throw new Error("Com --marca ou --simulacao, indique --saida <ficheiro.html> fora do repositório.");
   saida = path.resolve(saida);
-  if (!path.relative(RAIZ, saida).startsWith("..")) throw new Error("A página com marca não pode ficar dentro do repositório.");
+  if (!path.relative(RAIZ, saida).startsWith("..")) throw new Error("A página com marca ou configuração do banco não pode ficar dentro do repositório.");
 } else {
   saida = path.join(__dirname, "dist", "Relatorio_Carteira.html");
 }
@@ -57,8 +58,11 @@ html = html.replace(/<!-- INLINE:(.+?) -->/g, (_, ficheiro) =>
   `<script>\n${seguro(fs.readFileSync(path.join(SRC, ficheiro), "utf8"))}\n</script>`);
 html = html.replace("<!-- CONTRATO -->", `<script>window.CONTRATO = ${seguro(JSON.stringify(contrato))};</script>`);
 html = html.replace("<!-- MARCA -->", `<script>window.MARCA = ${seguro(JSON.stringify(marca))};</script>`);
+// Perfis e carteiras-modelo para a simulação: do banco (fora do repositório) ou nenhum na página neutra.
+const cfgSim = argumento("--simulacao") ? JSON.parse(fs.readFileSync(path.resolve(argumento("--simulacao")), "utf8")) : null;
+html = html.replace("<!-- SIMULACAO -->", `<script>window.SIMULACAO = ${seguro(JSON.stringify(cfgSim))};</script>`);
 
-if (/<!-- (INLINE|CONTRATO|MARCA)/.test(html)) throw new Error("Ficou uma marca por substituir.");
+if (/<!-- (INLINE|CONTRATO|MARCA|SIMULACAO)/.test(html)) throw new Error("Ficou uma marca por substituir.");
 fs.mkdirSync(path.dirname(saida), { recursive: true });
 fs.writeFileSync(saida, html);
 console.log(`Gravado ${saida} (marca: ${marca.nome}, ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB)`);

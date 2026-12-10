@@ -70,14 +70,34 @@ descrição como contexto; não bloqueia nem avisa por limites. O campo `limites
 - Verificação feita: Conservador soma 100% com 80% obrigações e 20% ações, como o gráfico «Classe de
   Ativos Agregada» do PDF; Equilibrado e Agressivo somam 100%.
 
+## ISIN das carteiras-modelo (2026-12-10)
+
+O Fund Advisor não traz ISIN. Foram procurados ISIN **candidatos** em fontes públicas (fichas e
+documentos das gestoras, Morningstar, FT), com a regra: classe de retalho em EUR quando existe, de
+acumulação, coberta quando o nome no PDF indica cobertura. Cada linha da configuração guarda
+`isin_estado: "candidato: confirmar na plataforma do banco"`, `isin_fonte` e `isin_alternativa`.
+A página avisa que os ISIN são candidatos. **Têm de ser confirmados na plataforma** (classe
+realmente usada pelo banco) antes de uso com clientes.
+
+## Ecrã «Simular carteira» (2026-12-10)
+
+- Página montada com `--simulacao <config.json>`: lista de perfis, descrição e pontuação, fonte e
+  data das carteiras-modelo. Sem configuração: sem perfis, linhas à mão.
+- Mistura regulável: com duas carteiras, mudar uma percentagem acerta a outra para somar 100%.
+- Cada célula editada atualiza só valores e resumo (o cursor não salta).
+- Erros (`Simulacao.verificar`) bloqueiam o botão; os limites por perfil só geram avisos e só
+  se existirem na configuração (o BiG não tem).
+- Excel: `<código>_Simulacao_<DDmmAAAA>.xlsx`, D5 «<código> · simulação ilustrativa».
+- Teste: `APP/tests/test_simular_ecra.py`.
+
 ## Em falta (pedido ao utilizador)
 
-1. ISIN de cada um dos 12 fundos das carteiras-modelo (classe que o banco usa).
+1. Confirmar na plataforma os 12 ISIN candidatos.
 3. Confirmação de compliance sobre o que o relatório da simulação pode mostrar.
 
 ## Próximos passos
 
-1. Ecrã «Simular carteira» na página: perfil, montante, produtos e percentagens editáveis, verificação.
+1. Ecrã «Simular carteira» na página: feito (2026-12-10).
 2. Relatório em modo simulação: marcado «Simulação ilustrativa», sem performance, valias nem custo médio.
 
 Sem estes dados nada é inventado: os exemplos do repositório são fictícios.

@@ -142,4 +142,6 @@
   (Excel validado, carteiras-modelo por perfil DMIF II, total + %). Perfis e carteiras-modelo
   do banco ficam fora do repositório. Perfis do BiG recebidos (5, sem limites por classe), em
   ficheiro de configuração fora do repositório (como o pacote de marca); pedir se faltar. Base feita (simulacao.js,
-  test_simulacao.py). Faltam as carteiras-modelo, o ecrã e o relatório em modo simulação.
+  test_simulacao.py). Ecrã «Simular carteira» feito em 2026-12-10 (test_simular_ecra.py); página BiG
+  montada com `--simulacao` (configuração fora do repositório, ISIN candidatos por confirmar).
+  Falta o relatório em modo simulação.

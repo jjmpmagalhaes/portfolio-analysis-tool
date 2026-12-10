@@ -167,8 +167,12 @@ um PowerPoint sem pedidos à rede.
   - [x] Perfis de risco do BiG recebidos (2026-12-10): 5 perfis, sem limites por classe; fora do repositório.
   - [x] Prova de conceito: o Excel validado calcula uma carteira simulada só com valores (test_simulacao.py).
   - [x] Módulo `simulacao.js` (verificação e preparação das linhas) e configuração fictícia.
-  - [ ] Receber as carteiras-modelo (Fund/ETF Advisor) e eventuais limites por perfil.
-  - [ ] Ecrã «Simular carteira» na página.
+  - [x] Carteiras-modelo do Fund Advisor (outubro 2026) na configuração fora do repositório;
+        Moderado e Dinâmico como misturas 50/50 reguláveis.
+  - [ ] Confirmar na plataforma os ISIN candidatos dos 12 fundos (classe que o banco usa).
+  - [x] Ecrã «Simular carteira» na página (2026-12-10): perfil, montante, mistura regulável,
+        produtos e percentagens editáveis, verificação e Excel da simulação (test_simular_ecra.py).
+  - [ ] Testar o ecrã no PC do banco.
   - [ ] Relatório em modo simulação.
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados

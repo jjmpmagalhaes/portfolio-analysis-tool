@@ -86,7 +86,19 @@
   .grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1.5rem; }
   .grelha input { width: 100%; border: 0; border-bottom: 1px solid var(--traco); padding: .35rem 0; background: transparent; color: var(--caneta); font-size: 1.05rem; }
   .grelha input:focus { outline: none; border-bottom: 2px solid var(--caneta); }
-  #codigo-colar { text-transform: uppercase; }
+  #codigo-colar, #sim-codigo { text-transform: uppercase; }
+  .grelha select { width: 100%; border: 0; border-bottom: 1px solid var(--traco); padding: .35rem 0; background: transparent; color: var(--caneta); font-size: 1.05rem; }
+  .sim-tabela input, .sim-tabela select { width: 100%; border: 0; border-bottom: 1px solid var(--traco); background: transparent; color: var(--caneta); font: inherit; padding: .15rem 0; }
+  .sim-tabela input:focus, .sim-tabela select:focus { outline: none; border-bottom: 2px solid var(--caneta); }
+  .sim-tabela td:nth-child(2) input { font-family: var(--numeros); text-transform: uppercase; min-width: 9rem; }
+  .sim-tabela td:nth-child(5) input { text-align: right; font-family: var(--numeros); width: 4.5rem; }
+  .sim-tabela td:first-child { min-width: 19rem; }
+  .sim-tabela td:nth-child(4) select { min-width: 7.5rem; }
+  #simular { max-width: 68rem; }
+  .linha-botoes { display: flex; gap: 1.5rem; margin: .6rem 0; }
+  #sim-mistura { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: baseline; margin: .4rem 0; }
+  #sim-mistura input { width: 4rem; text-align: right; border: 0; border-bottom: 1px solid var(--traco); background: transparent; color: var(--caneta); font-family: var(--numeros); font-size: 1rem; }
+  .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   /* área de largar: a página inteira */
   .largar {
@@ -240,6 +252,47 @@
       </li>
       <li id="passo-final" hidden>
         <p>Abra o Excel criado, espere que termine de calcular, grave e arraste-o para esta página.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="colar" aria-labelledby="titulo-simular" id="simular">
+    <h3 id="titulo-simular">Cliente novo? Simule uma carteira</h3>
+    <ol class="passos">
+      <li>
+        <div class="grelha">
+          <label class="campo"><span>Perfil de investidor</span><select id="sim-perfil"></select></label>
+          <label class="campo"><span>Montante total (€)</span><input id="sim-total" inputmode="decimal" placeholder="ex.: 250.000"></label>
+        </div>
+        <p class="ajuda" id="sim-perfil-desc"></p>
+        <div id="sim-mistura" hidden></div>
+        <p class="ajuda" id="sim-origem"></p>
+      </li>
+      <li>
+        <p>Ajuste os produtos e as percentagens. O perfil é indicativo: pode acrescentar ou retirar o que fizer sentido.</p>
+        <table class="verificacoes sim-tabela">
+          <thead><tr><th>Produto</th><th>ISIN</th><th>Moeda</th><th>Classe</th><th class="num">%</th><th class="num">Valor €</th><th><span class="visualmente-oculto">Retirar</span></th></tr></thead>
+          <tbody id="sim-linhas"></tbody>
+        </table>
+        <div class="linha-botoes">
+          <button class="ligacao" type="button" id="sim-mais">Acrescentar produto</button>
+          <button class="ligacao" type="button" id="sim-liquidez">Acrescentar liquidez</button>
+        </div>
+        <p id="sim-resumo" role="status"></p>
+        <div id="sim-problemas"></div>
+      </li>
+      <li>
+        <div class="grelha">
+          <label class="campo"><span>Código de cliente</span><input id="sim-codigo" autocomplete="off" spellcheck="false" placeholder="ex.: JP705123"></label>
+          <label class="campo"><span>Data</span><input id="sim-data" type="date"></label>
+        </div>
+        <p>Escolha o modelo de diagnóstico v11.3 <strong>limpo</strong>. A página cria uma cópia com a simulação; o original não é alterado.</p>
+        <input type="file" id="sim-modelo" accept=".xlsx" hidden>
+        <button class="botao principal" type="button" id="sim-criar">Escolher o modelo e criar o Excel da simulação</button>
+        <p class="ajuda" id="sim-estado" role="status"></p>
+      </li>
+      <li id="sim-final" hidden>
+        <p>Abra o Excel criado, espere que termine de calcular, grave e arraste-o para esta página. Fundos que ainda não estão na base do modelo são classificados pela IA, como nas posições.</p>
       </li>
     </ol>
   </section>
@@ -504,6 +557,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>window.CONTRATO = {"versao":"1.1","modelo_compativel":"Excel v11.3, revisão RevRankingISIN","regras_de_estado":{"ok":"Valor numérico, texto ou data presente.","minimo":"Valor do ranking quando concentracao.ranking_minimo é verdadeiro; apresentar com «≥».","indisponivel":"A célula mostra «n.d.» ou o modelo suspendeu o cálculo.","pendente":"Célula vazia onde se esperava um valor. Nunca converter em zero."},"tipos":{"eur":"Número em EUR","fracao":"Número entre 0 e 1 (0,29 = 29%)","inteiro":"Número inteiro","texto":"Texto","data":"Data AAAA-MM-DD","booleano":"Verdadeiro ou falso"},"campos":[{"chave":"meta.referencia","origem":"Instruções!D5","tipo":"texto","descricao":"Referência interna da carteira. Usar sempre o código de cliente, nunca o nome."},{"chave":"meta.data_referencia","origem":"Instruções!J5","tipo":"data","descricao":"Data de referência da carteira."},{"chave":"meta.moeda_base","origem":"Instruções!D6","tipo":"texto","descricao":"Moeda de reporte."},{"chave":"meta.versao_modelo","origem":"Instruções!J7","tipo":"texto","descricao":"Versão interna do modelo Excel."},{"chave":"resumo.valor_total","origem":"Indicadores!G6","tipo":"eur","descricao":"Valor total da carteira."},{"chave":"resumo.numero_posicoes","origem":"Indicadores!G7","tipo":"inteiro","descricao":"Número de posições, incluindo saldos de liquidez."},{"chave":"resumo.pl_estimado","origem":"Indicadores!G8","tipo":"eur","descricao":"Ganho ou perda não realizado estimado face ao custo médio. Não inclui rendimentos, custos nem fiscalidade."},{"chave":"resumo.liquidez","origem":"Indicadores!G9","tipo":"eur","descricao":"Liquidez em EUR."},{"chave":"resumo.liquidez_peso","origem":"Indicadores!G10","tipo":"fracao","descricao":"Liquidez em % da carteira."},{"chave":"resumo.ativos_por_validar","origem":"Indicadores!G11","tipo":"inteiro","descricao":"Número de ativos com pendências."},{"chave":"resumo.soma_pesos","origem":"Indicadores!G12","tipo":"fracao","descricao":"Controlo: soma dos pesos."},{"chave":"concentracao.maior_posicao.valor","origem":"Indicadores!M7","tipo":"eur","descricao":"Maior posição por ISIN.","minimo_se":"Distribuições técnicas!JS25"},{"chave":"concentracao.maior_posicao.peso","origem":"Indicadores!O7","tipo":"fracao","descricao":"Peso da maior posição por ISIN.","minimo_se":"Distribuições técnicas!JS25"},{"chave":"concentracao.maior_posicao.nome","origem":"Indicadores!M11","tipo":"texto","descricao":"Nome da maior posição."},{"chave":"concentracao.top3.valor","origem":"Indicadores!M8","tipo":"eur","descricao":"Soma das 3 maiores posições por ISIN.","minimo_se":"Distribuições técnicas!JS25"},{"chave":"concentracao.top3.peso","origem":"Indicadores!O8","tipo":"fracao","descricao":"Peso das 3 maiores posições.","minimo_se":"Distribuições técnicas!JS25"},{"chave":"concentracao.top5.valor","origem":"Indicadores!M9","tipo":"eur","descricao":"Soma das 5 maiores posições por ISIN.","minimo_se":"Distribuições técnicas!JS25"},{"chave":"concentracao.top5.peso","origem":"Indicadores!O9","tipo":"fracao","descricao":"Peso das 5 maiores posições.","minimo_se":"Distribuições técnicas!JS25"},{"chave":"concentracao.maior_emitente.valor","origem":"Indicadores!M10","tipo":"eur","descricao":"Maior exposição a um emitente direto."},{"chave":"concentracao.maior_emitente.peso","origem":"Indicadores!O10","tipo":"fracao","descricao":"Peso do maior emitente direto."},{"chave":"concentracao.maior_emitente.nome","origem":"Indicadores!M12","tipo":"texto","descricao":"Nome do maior emitente direto."},{"chave":"concentracao.principal_gestora.valor","origem":"Indicadores!M13","tipo":"eur","descricao":"Valor na principal gestora ou promotor."},{"chave":"concentracao.principal_gestora.peso","origem":"Indicadores!O13","tipo":"fracao","descricao":"Peso da principal gestora ou promotor."},{"chave":"concentracao.principal_gestora.nome","origem":"Indicadores!M14","tipo":"texto","descricao":"Nome da principal gestora ou promotor."},{"chave":"concentracao.ranking_suspenso","origem":"Distribuições técnicas!JS23","tipo":"booleano","descricao":"Ranking suspenso (denominador comprometido ou divergência de reconciliação)."},{"chave":"concentracao.valor_sem_isin","origem":"Distribuições técnicas!JS24","tipo":"eur","descricao":"Valor com valorização positiva e sem ISIN, fora do ranking."},{"chave":"concentracao.ranking_minimo","origem":"Distribuições técnicas!JS25","tipo":"booleano","descricao":"Ranking apresentado como mínimo («≥»)."},{"chave":"risco.metricas_suspensas","origem":"Distribuições técnicas!JS7","tipo":"booleano","descricao":"Métricas de risco suspensas por pendências críticas."},{"chave":"stress.total","origem":"Indicadores!G25","tipo":"eur","descricao":"Impacto total estimado do cenário de stress."},{"chave":"stress.total_peso","origem":"Indicadores!G26","tipo":"fracao","descricao":"Impacto total em % da carteira."},{"chave":"stress.ano_cenario","origem":"Instruções!E90","tipo":"texto","descricao":"Ano civil do cenário de referência (mínimo)."},{"chave":"pendencias.resumo","origem":"Pendências!A3","tipo":"texto","descricao":"Resumo das pendências (críticas, revisões, complementares)."},{"chave":"reconciliacao.titulos.diferenca","origem":"Pendências!E7","tipo":"eur","descricao":"Diferença de reconciliação dos títulos."},{"chave":"reconciliacao.titulos.estado","origem":"Pendências!F7","tipo":"texto","descricao":"Estado e origem da referência dos títulos."},{"chave":"reconciliacao.liquidez.diferenca","origem":"Pendências!E8","tipo":"eur","descricao":"Diferença de reconciliação da liquidez."},{"chave":"reconciliacao.liquidez.estado","origem":"Pendências!F8","tipo":"texto","descricao":"Estado e origem da referência da liquidez."},{"chave":"reconciliacao.carteira.diferenca","origem":"Pendências!E9","tipo":"eur","descricao":"Diferença de reconciliação da carteira."},{"chave":"reconciliacao.carteira.estado","origem":"Pendências!F9","tipo":"texto","descricao":"Estado e origem da referência da carteira."}],"tabelas":[{"chave":"composicao.por_instrumento","origem":"Relatorio!A11:E18","colunas":{"rotulo":"A","peso":"E"},"descricao":"Peso por instrumento financeiro."},{"chave":"composicao.por_classe","origem":"Relatorio!G11:K18","colunas":{"rotulo":"G","peso":"K"},"descricao":"Peso por classe económica, com look-through quando documentado."},{"chave":"composicao.por_setor","origem":"Indicadores!E31:H37","colunas":{"rotulo":"E","valor":"G","peso":"H"},"descricao":"Valor e peso por setor."},{"chave":"composicao.por_regiao","origem":"Indicadores!I31:L37","colunas":{"rotulo":"I","valor":"K","peso":"L"},"descricao":"Valor e peso por região de investimento."},{"chave":"composicao.por_moeda_cotacao","origem":"Indicadores!M31:P37","colunas":{"rotulo":"M","valor":"O","peso":"P"},"descricao":"Valor e peso por moeda de cotação ou de saldo (não é exposição cambial)."},{"chave":"stress.grupos","origem":"Indicadores!A18:G27","colunas":{"rotulo":"A","valor":"D","choque":"F","impacto":"G"},"excluir_rotulos":["Impacto total em euros","Impacto em % da carteira"],"descricao":"Valor, choque editável e impacto por grupo de stress."}],"listas":[{"chave":"posicoes","folha":"Posições da carteira","linha_inicial":8,"parar_quando_vazio":"A","colunas":{"nome":"A","isin":"B","instrumento":"C","subtipo":"D","classe":"E","setor":"F","regiao":"G","pais":"H","emitente":"I","moeda":"J","quantidade_nominal":"K","custo_medio":"L","valor":"M","variacao_eur":"N","variacao_pct":"O","peso":"P","estado":"Q","nota":"R"},"descricao":"Posições tratadas. Variação face ao custo médio, em EUR."},{"chave":"pendencias.lista","folha":"Pendências","linha_inicial":11,"parar_quando_vazio":"A","colunas":{"instrumento":"A","isin":"B","campo":"C","motivo":"D","fonte":"E","consequencia":"F","prioridade":"G","valor":"H"},"descricao":"Lista de pendências. Uso interno: não se destina ao cliente."},{"chave":"obrigacoes","folha":"Base Obrigações","linha_inicial":2,"parar_quando_vazio":"A","filtrar_por_isin_em":"posicoes","colunas":{"isin":"A","cupao":"B","frequencia":"C","maturidade":"E","nominal_unitario":"F","tipo_taxa":"H","preco_limpo":"O","ytm":"Q","duration_modificada":"R","rating":"S","fonte":"T","data_fonte":"U","estado":"V","nominal_detido":"X","origem_nominal":"Y"},"descricao":"Dados das obrigações diretas da carteira. YTM e duration são indicativos enquanto houver pendência."},{"chave":"fundos","folha":"Base Fundos ETF","linha_inicial":2,"parar_quando_vazio":"A","filtrar_por_isin_em":"posicoes","colunas":{"isin":"A","categoria":"B","gestora":"C","gestao":"D","benchmark":"E","moeda_unidade":"F","moeda_base":"G","cobertura_cambial":"H","distribuicao":"I","ter":"J","data_composicao":"K","fonte":"L","estado_look_through":"M","ytm_media":"O","duration":"P"},"descricao":"Dados dos fundos e ETF da carteira."}],"derivados":[{"chave":"derivados.exposicao_cambial_nao_coberta","descricao":"Por moeda diferente de EUR: soma dos pesos das posições cotadas nessa moeda, mais os fundos e ETF com moeda-base nessa moeda e cobertura «Não coberta». Cobertura parcial: só fundos e ETF documentados.","fontes":["posicoes","fundos"]},{"chave":"derivados.prazo_residual_anos","descricao":"Por obrigação direta: (maturidade − data de referência) / 365,25.","fontes":["obrigacoes","meta.data_referencia"]},{"chave":"derivados.custo_estimado","descricao":"Valor dos títulos − P/L estimado; base da rentabilidade face ao custo.","fontes":["resumo"]},{"chave":"derivados.seccoes_sugeridas","descricao":"Secções condicionais sugeridas pelos limiares de DOCS/RELATORIO_SECOES.md: C1 ações ≥ 20%; C2 monetário e obrigações via fundos ≥ 40%; C3 existem obrigações diretas; C4 maior posição ≥ 20% ou Top 3 ≥ 50%; C5 posições agrupadas num produto.","fontes":["composicao","posicoes","concentracao"]}],"entradas_externas":[{"chave":"externos.perfil_mifid","descricao":"Perfil MiFID do cliente. Só quando fornecido; caso contrário, campo editável no relatório."},{"chave":"externos.performance","descricao":"Rentabilidades do extrato em PDF (método MWR): no ano, último ano, acumulada, anualizada, por classe e por ativo, com período e fonte."},{"chave":"externos.enquadramento_mercado","descricao":"Texto da visão de mercado da equipa, com data."},{"chave":"externos.temas_reuniao","descricao":"Temas sugeridos pela ferramenta e editados pelo gestor."},{"chave":"externos.produtos","descricao":"Produtos agrupados (ex.: Fund Mix): nome, montante investido e ISIN que o compõem. Ativa a secção C5."},{"chave":"externos.proximos_passos","descricao":"Próximos passos da reunião; se vazio, usa o texto-padrão."}],"limiares":{"C1_acoes_min":0.2,"C2_obrig_monetario_via_fundos_min":0.4,"C4_maior_posicao_min":0.2,"C4_top3_min":0.5}};</script>
 <script>window.MARCA = {"nome":"Neutra","autor":"Análise de carteira","fonte":"Calibri","cores":{"primaria":"1F3A4D","destaque":"C8702A","texto":"333333","cinza":"7F7F7F","claro":"F2F2F2","linha":"D9D9D9","tint":"DCE4EA","aux1":"6F8FA3","aux2":"AFC2CE","positivo":"2E7D32","negativo":"C62828"},"imagens":{},"canto_marca":false,"textos":{"disclaimer":["[Inserir o aviso legal da instituição.]","Documento preparado exclusivamente para fins informativos. Não constitui recomendação de investimento nem proposta de compra ou venda de instrumentos financeiros. Rentabilidades passadas não garantem rentabilidades futuras."],"assinatura":"","autor_mercado":"Visão de mercado da equipa"}};</script>
+<script>window.SIMULACAO = null;</script>
 <script>
 /*
  * Extrator em JavaScript: workbook do modelo (lido com SheetJS) -> dados do contrato.
@@ -1111,6 +1165,28 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   const r2 = (v) => Math.round(v * 100) / 100;
   const pctTxt = (v) => `${(Math.round(v * 1000) / 10).toLocaleString("pt-PT", { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`;
 
+  /* Carteira-modelo de um perfil. Pode ser uma lista de produtos ou uma mistura de outras carteiras-modelo:
+     { mistura: [["conservador", 0.5], ["equilibrado", 0.5]] }. Na mistura, o mesmo produto (mesmo ISIN, ou
+     mesmo nome se não houver ISIN) soma os pesos. Devolve [{nome, isin, moeda, classe, peso, fonte}] ou null. */
+  function carteiraModelo(cfg, id, _visto = new Set()) {
+    const def = (cfg.carteiras_modelo || {})[id];
+    if (!def) return null;
+    if (Array.isArray(def)) return def.map((l) => ({ ...l }));
+    if (_visto.has(id)) throw new Error(`Mistura circular na carteira-modelo ${id}.`);
+    _visto.add(id);
+    const out = [];
+    for (const [base, frac] of def.mistura || []) {
+      for (const l of carteiraModelo(cfg, base, _visto) || []) {
+        const chave = l.isin || l.nome;
+        const ja = out.find((x) => (x.isin || x.nome) === chave);
+        const peso = Math.round(l.peso * frac * 1e6) / 1e6;
+        if (ja) { ja.peso = Math.round((ja.peso + peso) * 1e6) / 1e6; if (l.fonte && !ja.fonte.includes(l.fonte)) ja.fonte += " + " + l.fonte; }
+        else out.push({ ...l, peso, fonte: l.fonte || "" });
+      }
+    }
+    return out;
+  }
+
   /* Confirma a estrutura da configuração. Devolve a lista de problemas (vazia se estiver bem). */
   function validarConfig(cfg) {
     const p = [];
@@ -1125,7 +1201,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if (!CLASSES.includes(cl)) p.push(`${pf.nome}: classe desconhecida nos limites («${cl}»).`);
         if (!Array.isArray(lim) || lim.length !== 2 || !(lim[0] <= lim[1])) p.push(`${pf.nome}: limite de ${cl} inválido.`);
       }
-      const modelo = (cfg.carteiras_modelo || {})[pf.id];
+      const modelo = carteiraModelo(cfg, pf.id);
       if (modelo) {
         const v = verificar({ total: 100000, linhas: modelo }, pf);
         for (const e of v.erros) p.push(`Carteira-modelo ${pf.nome}: ${e}`);
@@ -1189,7 +1265,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     };
   }
 
-  const api = { CLASSES, validarConfig, verificar, paraModelo };
+  const api = { CLASSES, carteiraModelo, validarConfig, verificar, paraModelo };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Simulacao = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -3041,6 +3117,161 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       $("criar-modelo").disabled = false;
     }
   });
+
+  // ---------- simular carteira (cliente novo) ----------
+  // Perfis e carteiras-modelo vêm da configuração do banco embutida na página (window.SIMULACAO);
+  // a página neutra não tem nenhuma e começa com a tabela vazia. Ver DOCS/SIMULACAO.md.
+
+  const CFG = window.SIMULACAO || null;
+  const MOEDAS = ["EUR", "USD", "GBP", "CHF", "JPY"];
+  let simLinhas = [], simMistura = {};
+  const numPct = (t) => { const v = Posicoes.numPt(String(t).replace("%", "")); return Number.isFinite(v) ? v / 100 : NaN; };
+  const txtPct = (f) => (Number.isFinite(f) ? R.nf(f * 100, 2).replace(/,?0+$/, "") : "");
+
+  function perfilSim() { return CFG ? CFG.perfis.find((p) => p.id === $("sim-perfil").value) || null : null; }
+  function cfgComMistura() {
+    if (!CFG) return null;
+    const cm = { ...CFG.carteiras_modelo };
+    for (const [id, frs] of Object.entries(simMistura)) cm[id] = { mistura: Object.entries(frs) };
+    return { ...CFG, carteiras_modelo: cm };
+  }
+
+  function iniciarSimulacao() {
+    const sel = $("sim-perfil");
+    if (!CFG) {
+      sel.replaceChildren(el("option", { value: "", text: "Sem perfis nesta página" }));
+      sel.disabled = true;
+      $("sim-origem").textContent = "Esta página não tem carteiras-modelo: acrescente os produtos à mão.";
+    } else {
+      sel.replaceChildren(el("option", { value: "", text: "Escolha o perfil" }),
+        ...CFG.perfis.map((p) => el("option", { value: p.id, text: p.nome + (p.subtitulo ? ` (${p.subtitulo})` : "") })));
+    }
+    $("sim-data").value = new Date().toISOString().slice(0, 10);
+    desenharSimulacao();
+  }
+
+  function carregarPerfil() {
+    const pf = perfilSim();
+    $("sim-perfil-desc").textContent = pf ? `${pf.descricao || ""}${pf.pontuacao ? ` Pontuação do questionário: ${pf.pontuacao[0]} a ${pf.pontuacao[1]}.` : ""}` : "";
+    const def = pf && CFG.carteiras_modelo[pf.id];
+    // Mistura de carteiras-modelo: proporções editáveis (ex.: Moderado = Conservador + Equilibrado).
+    if (def && def.mistura && !simMistura[pf.id]) simMistura[pf.id] = Object.fromEntries(def.mistura);
+    const mx = $("sim-mistura");
+    mx.hidden = !(def && def.mistura);
+    if (def && def.mistura) {
+      const nome = (id) => (CFG.perfis.find((p) => p.id === id) || { nome: id }).nome;
+      mx.replaceChildren(el("span", { text: "Mistura:" }), ...Object.entries(simMistura[pf.id]).map(([base, f]) => {
+        const inp = el("input", { value: txtPct(f), inputmode: "decimal", "aria-label": `Peso de ${nome(base)} na mistura` });
+        inp.addEventListener("change", () => {
+          const v = numPct(inp.value);
+          if (!(v >= 0 && v <= 1)) { inp.value = txtPct(simMistura[pf.id][base]); return; }
+          const outras = Object.keys(simMistura[pf.id]).filter((b) => b !== base);
+          simMistura[pf.id][base] = v;
+          if (outras.length === 1) simMistura[pf.id][outras[0]] = Math.round((1 - v) * 1e6) / 1e6;
+          carregarPerfil();
+        });
+        return el("label", {}, inp, ` % ${nome(base)}`);
+      }));
+    }
+    simLinhas = pf ? (Simulacao.carteiraModelo(cfgComMistura(), pf.id) || []) : [];
+    let origem = "";
+    if (pf && CFG) {
+      const fontes = [...new Set(simLinhas.map((l) => l.fonte).filter(Boolean).flatMap((f) => f.split(" + ")))];
+      origem = `Carteira-modelo: ${fontes.join(" + ") || CFG.fonte}.`;
+      if (CFG.carteiras_modelo_data) {
+        const dias = (Date.now() - new Date(CFG.carteiras_modelo_data + (CFG.carteiras_modelo_data.length === 7 ? "-01" : ""))) / 864e5;
+        if (dias > 120) origem += ` Atenção: as carteiras-modelo têm mais de 120 dias (${CFG.carteiras_modelo_data}); confirme se ainda estão em vigor.`;
+      }
+      if (simLinhas.some((l) => l.isin_estado)) origem += " Os ISIN são candidatos: confirme a classe na plataforma.";
+    }
+    $("sim-origem").textContent = origem;
+    desenharSimulacao();
+  }
+
+  // Redesenha a tabela (perfil novo, linha acrescentada ou retirada). As edições numa célula só
+  // atualizam valores e resumo (atualizarSimulacao), para o cursor não saltar ao mudar de campo.
+  let simValores = [];
+  function desenharSimulacao() {
+    const campo = (l, k, attrs = {}) => {
+      const inp = el("input", { value: k === "peso" ? txtPct(l.peso) : l[k] || "", ...attrs });
+      inp.addEventListener("change", () => {
+        if (k === "peso") l.peso = numPct(inp.value);
+        else l[k] = k === "isin" ? inp.value.trim().toUpperCase() : inp.value.trim();
+        atualizarSimulacao();
+      });
+      return inp;
+    };
+    const escolha = (l, k, opcoes) => {
+      const s = el("select", { "aria-label": k }, ...opcoes.map((o) => el("option", { value: o, text: o })));
+      s.value = l[k] || "";
+      s.addEventListener("change", () => { l[k] = s.value; atualizarSimulacao(); });
+      return s;
+    };
+    simValores = [];
+    $("sim-linhas").replaceChildren(...simLinhas.map((l, i) => {
+      const tirar = el("button", { class: "ligacao", type: "button", text: "×", "aria-label": `Retirar ${l.nome || "linha"}` });
+      tirar.addEventListener("click", () => { simLinhas.splice(i, 1); desenharSimulacao(); });
+      return el("tr", {},
+        el("td", {}, campo(l, "nome", { "aria-label": "Produto", title: l.nome || "" })),
+        el("td", {}, l.classe === "Liquidez" && !l.isin ? el("span", { class: "bem", text: "—" }) : campo(l, "isin", { "aria-label": "ISIN", spellcheck: "false" })),
+        el("td", {}, escolha(l, "moeda", MOEDAS)),
+        el("td", {}, escolha(l, "classe", Simulacao.CLASSES)),
+        el("td", { class: "num" }, campo(l, "peso", { inputmode: "decimal", "aria-label": "Percentagem" })),
+        (simValores[i] = el("td", { class: "num", text: "—" })),
+        el("td", {}, tirar));
+    }));
+    return atualizarSimulacao();
+  }
+
+  function atualizarSimulacao() {
+    const total = Posicoes.numPt($("sim-total").value);
+    simLinhas.forEach((l, i) => {
+      if (simValores[i]) simValores[i].textContent = Number.isFinite(total) && Number.isFinite(l.peso) ? R.nf(total * l.peso, 2) : "—";
+    });
+    const v = Simulacao.verificar({ total, linhas: simLinhas }, perfilSim());
+    const soma = simLinhas.reduce((a, l) => a + (Number(l.peso) || 0), 0);
+    const cls = Object.entries(v.por_classe).sort((a, b) => b[1] - a[1]).map(([c, f]) => `${c} ${txtPct(f)}%`).join(", ");
+    $("sim-resumo").textContent = simLinhas.length ? `${simLinhas.length} linhas, ${txtPct(soma)}% no total. ${cls ? cls + "." : ""}` : "Sem produtos.";
+    $("sim-problemas").replaceChildren(...[...v.erros, ...v.avisos].map((t) => el("p", {}, el("span", { class: "pendente", text: t }))));
+    $("sim-criar").disabled = Boolean(v.erros.length);
+    return v;
+  }
+
+  $("sim-perfil").addEventListener("change", carregarPerfil);
+  $("sim-total").addEventListener("change", atualizarSimulacao);
+  $("sim-mais").addEventListener("click", () => { simLinhas.push({ nome: "", isin: "", moeda: "EUR", classe: "Ações", peso: NaN }); desenharSimulacao(); });
+  $("sim-liquidez").addEventListener("click", () => { simLinhas.push({ nome: "Liquidez", isin: null, moeda: "EUR", classe: "Liquidez", peso: NaN }); desenharSimulacao(); });
+  $("sim-criar").addEventListener("click", () => $("sim-modelo").click());
+  $("sim-modelo").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    const total = Posicoes.numPt($("sim-total").value), pf = perfilSim();
+    const v = atualizarSimulacao();
+    if (v.erros.length) return;
+    const codigo = $("sim-codigo").value.trim().toUpperCase().replace(/[^A-Z0-9_*-]/g, "") || null;
+    $("sim-estado").textContent = "A preencher o modelo…";
+    $("sim-criar").disabled = true;
+    await new Promise((r) => setTimeout(r, 50));
+    try {
+      const m = Simulacao.paraModelo({ total, linhas: simLinhas }, pf);
+      const data = $("sim-data").value || null;
+      const bytes = await Posicoes.preencherModelo(new Uint8Array(await f.arrayBuffer()),
+        { linhas: m.linhas, total: m.total, data_referencia: data },
+        { codigo, liquidez: m.liquidez, data_referencia: data, origem: "simulacao" }, JSZip);
+      const nome = Posicoes.nomeModelo(codigo).replace("_Modelo_", "_Simulacao_");
+      descarregar(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), nome);
+      $("sim-estado").textContent = `Excel criado: ${nome}. Veja as transferências do browser.`;
+      $("sim-final").hidden = false;
+      if (codigo) $("codigo").value = codigo;
+    } catch (err) {
+      console.error(err);
+      $("sim-estado").textContent = "Não foi possível criar o Excel: " + err.message;
+    } finally {
+      $("sim-criar").disabled = false;
+    }
+  });
+  iniciarSimulacao();
 
   // ---------- gerar e guardar ----------
 
