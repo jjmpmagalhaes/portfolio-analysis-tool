@@ -466,5 +466,205 @@
    "valia_preco": 0.0,
    "juros_dividendos": 384.15
   }
- ]
+ ],
+ "periodo_ytd": {
+  "data_posicao": "2026-11-30",
+  "ytd": 3.15,
+  "ultimo_ano": 3.6,
+  "anualizado": null,
+  "acumulado": null,
+  "outras": [
+   {
+    "rotulo": "Últimos 6 meses",
+    "valor": -0.42
+   }
+  ],
+  "classes": {
+   "Liquidez": [
+    0.1,
+    0.18,
+    0.2
+   ],
+   "Obrigações": [
+    1.2,
+    2.1,
+    2.4
+   ],
+   "Ações": [
+    -1.35,
+    6.2,
+    7.05
+   ],
+   "Outros": [
+    0.4,
+    1.1,
+    1.3
+   ]
+  },
+  "classes_colunas": [
+   "Últimos 6 meses",
+   "No ano",
+   "Último ano"
+  ],
+  "periodo_grafico": "01/01/2026 a 30/11/2026",
+  "composicao": [
+   {
+    "tipo": "grupo",
+    "nome": "Liquidez",
+    "moeda": null,
+    "vi_eur": null,
+    "va_eur": 16802.0,
+    "valia_cambial": null,
+    "valia_preco": null,
+    "juros_dividendos": null
+   },
+   {
+    "tipo": "ativo",
+    "nome": "Depósitos à Ordem",
+    "moeda": "EUR",
+    "vi_eur": null,
+    "va_eur": 16802.0,
+    "valia_cambial": null,
+    "valia_preco": null,
+    "juros_dividendos": null
+   },
+   {
+    "tipo": "grupo",
+    "nome": "ETFs",
+    "moeda": null,
+    "vi_eur": 51600.0,
+    "va_eur": 54960.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 3360.0,
+    "juros_dividendos": 95.2
+   },
+   {
+    "tipo": "ativo",
+    "nome": "VANGUARD S&P 500 UCITS ETF",
+    "moeda": "EUR",
+    "vi_eur": 38500.0,
+    "va_eur": 42000.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 3500.0,
+    "juros_dividendos": 0.0
+   },
+   {
+    "tipo": "ativo",
+    "nome": "VANGUARD EUR EUROZONE GOVERNMENT BOND UCITS ETF",
+    "moeda": "EUR",
+    "vi_eur": 13100.0,
+    "va_eur": 12960.0,
+    "valia_cambial": 0.0,
+    "valia_preco": -140.0,
+    "juros_dividendos": 95.2
+   },
+   {
+    "tipo": "grupo",
+    "nome": "Obrigações",
+    "moeda": null,
+    "vi_eur": 28800.0,
+    "va_eur": 29228.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 428.0,
+    "juros_dividendos": 817.5
+   },
+   {
+    "tipo": "ativo",
+    "nome": "GOLDMAN SACHS GROUP 2% 03/2028",
+    "moeda": "EUR",
+    "vi_eur": 19300.0,
+    "va_eur": 19578.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 278.0,
+    "juros_dividendos": 390.0
+   },
+   {
+    "tipo": "ativo",
+    "nome": "MOTA-ENGIL 4,5% 05/2030",
+    "moeda": "EUR",
+    "vi_eur": 9500.0,
+    "va_eur": 9650.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 150.0,
+    "juros_dividendos": 427.5
+   },
+   {
+    "tipo": "grupo",
+    "nome": "Fundos",
+    "moeda": null,
+    "vi_eur": 42400.0,
+    "va_eur": 44010.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 1610.0,
+    "juros_dividendos": 0.0
+   },
+   {
+    "tipo": "ativo",
+    "nome": "AMUNDI FUNDS EURO CORPORATE BOND \"A\" (EUR) ACC",
+    "moeda": "EUR",
+    "vi_eur": 18000.0,
+    "va_eur": 18360.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 360.0,
+    "juros_dividendos": 0.0
+   },
+   {
+    "tipo": "ativo",
+    "nome": "CT (LUX) PAN EUROPEAN EQUITIES \"AE\" (EUR)",
+    "moeda": "EUR",
+    "vi_eur": 14100.0,
+    "va_eur": 15200.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 1100.0,
+    "juros_dividendos": 0.0
+   },
+   {
+    "tipo": "ativo",
+    "nome": "BGF ESG MULTI-ASSET \"E2\" (EUR)",
+    "moeda": "EUR",
+    "vi_eur": 10300.0,
+    "va_eur": 10450.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 150.0,
+    "juros_dividendos": 0.0
+   },
+   {
+    "tipo": "grupo",
+    "nome": "Seguros Unit Linked",
+    "moeda": null,
+    "vi_eur": null,
+    "va_eur": 60000.0,
+    "valia_cambial": null,
+    "valia_preco": null,
+    "juros_dividendos": null
+   },
+   {
+    "tipo": "ativo",
+    "nome": "Exemplo Alocação (fictício)",
+    "moeda": "EUR",
+    "vi_eur": null,
+    "va_eur": 60000.0,
+    "valia_cambial": null,
+    "valia_preco": null,
+    "juros_dividendos": null
+   },
+   {
+    "tipo": "total",
+    "nome": "TOTAL",
+    "moeda": null,
+    "vi_eur": 122800.0,
+    "va_eur": 205000.0,
+    "valia_cambial": 0.0,
+    "valia_preco": 5398.0,
+    "juros_dividendos": 912.7
+   }
+  ],
+  "fora_do_excel": [
+   {
+    "grupo": "Seguros Unit Linked",
+    "nome": "Exemplo Alocação (fictício)",
+    "valor": 60000.0
+   }
+  ]
+ }
 }

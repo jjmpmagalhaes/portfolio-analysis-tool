@@ -21,12 +21,31 @@ O PDF fictício `TESTES/FIXTURES/PERFORMANCE_ficticio.pdf` reproduz este formato
 Nota: a página 2 contém «ALOCAÇÃO POR CLASSE DE ATIVO». As tabelas procuram-se pelo título completo
 «RENTABILIDADE DA CARTEIRA POR …», para não confundir as páginas.
 
+## O período muda as colunas
+
+O PDF pode ser tirado para períodos diferentes. Visto em 2026-12-10, num PDF de 01-01-2026 a 08-12-2026
+(15 páginas, com «Seguros Unit Linked»): as tabelas de rentabilidade têm «Últimos 6 meses»,
+«Desde o início do ano (YTD)» e «Último ano», sem «Completo*» e sem a nota «* Período completo».
+A página lê as colunas que existirem: YTD, último ano, anualizado (1.º «Completo*»), acumulado
+(2.º «Completo*») e outras com o rótulo do PDF (ex.: «Últimos 6 meses»). As que faltam não aparecem.
+O gráfico de rentabilidade acumulada indica o período do título da página (ex.: 01/01/2026 a 08/12/2026).
+`PERFORMANCE_ficticio_ytd.pdf` reproduz este caso.
+
+## Ativos que não estão no extrato de posições
+
+Seguros Unit Linked, PPR e plataformas aparecem na composição por ativo do PDF, mas não na tabela
+de posições da plataforma (e não têm ISIN). A página compara o PDF com o Excel pelo nome (palavras
+em comum: pelo menos duas, ou todas as do nome mais curto) e lista o que está só no PDF, com o valor
+e o peso no total do PDF. Esses ativos ficam fora dos cálculos do modelo; o relatório di-lo na nota
+da visão geral e marca-os com «†» na composição por ativo. Nos PDF reais disponíveis, todos os
+fundos e ações do print foram encontrados e só o Unit Linked ficou de fora.
+
 ## Regras de leitura (`APP/src/performance.js`)
 
 - Lê o PDF no browser com o pdf.js 3.11.174 (incluído na página, sem internet, `isEvalSupported:false`).
 - As colunas são identificadas pela posição dos títulos («Desde o início», «Último ano», «Completo*»);
   cada número vai para a coluna mais próxima. Células vazias ficam vazias, não zero.
-- **Fonte das quatro medidas: a linha TOTAL da tabela por ativo** (pág. 8).
+- **Fonte das medidas: a linha TOTAL da tabela por ativo.** Sem essa linha, o PDF não é usado.
 - Classes: só entram no gráfico as que têm os três valores.
 - Gráficos: a maior imagem das páginas 5 e 6, copiada tal como está no PDF (PNG).
 - Composição por ativo (pág. 3, e páginas seguintes com o mesmo título, se a tabela continuar):

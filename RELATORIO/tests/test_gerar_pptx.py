@@ -190,3 +190,31 @@ def test_composicao_por_ativo_do_pdf(tmp_path):
     _, txt = textos(f)
     assert sum(1 for x in txt if "Valia de preço" in x) == 3
     assert sum(1 for x in txt if "Composição por Ativo (cont.)" in x) == 2
+
+
+def test_pdf_de_outro_periodo_e_ativo_fora_do_excel(tmp_path):
+    """PDF tirado «desde o início do ano»: só as medidas que existem aparecem (sem anualizado).
+    Um seguro Unit Linked que está no PDF mas não no Excel fica assinalado (visão geral e O3)."""
+    E = carregar("PERFORMANCE_ficticio_esperado.json")["periodo_ytd"]
+    fonte = "relatório de performance do banco, posição a 30/11/2026"
+    ext = json.loads((EXE / "externos_DEMO_mista.json").read_text(encoding="utf-8"))
+    ext["performance"] = {k: E[k] for k in ("ytd", "ultimo_ano", "anualizado", "acumulado", "outras", "classes",
+                                             "classes_colunas", "periodo_grafico")} | {
+        "inicio": "início por confirmar", "metodo": "MWR (XIRR)", "fonte": fonte}
+    ext["composicao_ativos"] = {"data_posicao": "2026-11-30", "fonte": fonte, "linhas": E["composicao"]}
+    ext["fora_da_analise"] = {"linhas": E["fora_do_excel"], "total_pdf": 205000.0}
+    f = gerar(carregar("DEMO_mista_contrato.json"), externos=ext, codigo="DEMO001", pasta=tmp_path)
+    prs, txt = textos(f)
+    perf = next(t for t in txt if "A carteira rende" in t)
+    assert "A carteira rende +3,1% no ano e +3,6% no último ano" in perf
+    assert "Anualizado" not in perf and "Acumulado desde" not in perf and "Últimos 6 meses" in perf
+    visao = next(t for t in txt if "Títulos + contas de liquidez" in t)
+    assert ("Fora desta análise: Exemplo Alocação (fictício) (Seguros Unit Linked, €60.000), que está no relatório "
+            "de performance do banco mas não no extrato de posições.") in visao
+    comp = [t for t in txt if "Valia de preço" in t]
+    assert len(comp) == 1  # 15 linhas: o Total não fica sozinho noutro diapositivo
+    assert "Exemplo Alocação (fictício) †" in comp[0] and "† Não está no extrato de posições" in comp[0]
+    # Gráfico por classe com as colunas do PDF
+    sl = prs.slides[next(i for i, t in enumerate(txt) if "A carteira rende" in t)]
+    ch = next(sh.chart for sh in sl.shapes if sh.has_chart)
+    assert [s.name for s in ch.plots[0].series] == ["Últimos 6 meses", "No ano", "Último ano"]

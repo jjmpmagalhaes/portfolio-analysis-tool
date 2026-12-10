@@ -2,6 +2,25 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — PDF de outros períodos e ativos fora do Excel (Unit Linked)
+
+### Adicionado
+
+- A página lê PDF de performance de qualquer período (colunas variáveis); o diapositivo mostra só as
+  medidas existentes e o período do gráfico acumulado.
+- Comparação PDF ↔ Excel: lista os ativos só no PDF (ex.: seguro Unit Linked) com valor e peso; o
+  relatório indica-os na visão geral e marca-os na composição por ativo.
+- PDF fictício `PERFORMANCE_ficticio_ytd.pdf` (período YTD, carteira DEMO mista + Unit Linked).
+
+### Corrigido
+
+- Nomes da composição por ativo em três linhas; o Total já não fica sozinho num diapositivo.
+
+### Verificado
+
+- Testes da página, Python e `comparar_pptx.py` (caso novo): iguais. Os três PDF reais lidos sem erros;
+  no PDF com Unit Linked, todos os ativos do print foram encontrados e só o Unit Linked ficou de fora.
+
 ## 2026-12-10 — Composição por ativo do PDF de performance (secção O3)
 
 ### Adicionado

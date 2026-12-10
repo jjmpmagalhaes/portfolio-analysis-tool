@@ -110,3 +110,13 @@ Para passar uma ideia para o ROADMAP.md, definir:
 - Que benefício traz ao utilizador.
 - Que dados e fontes exige.
 - Como vamos verificar se funciona.
+
+## 9. Unit Linked, PPR e plataformas dentro da análise (look-through)
+
+Estes produtos aparecem no PDF de performance mas não no extrato de posições e não têm ISIN,
+por isso hoje ficam fora dos cálculos do modelo (a página e o relatório assinalam-nos).
+Com a ficha do produto (ex.: «BiG Alocação»: fundos ou classes e pesos), entrariam como
+produto agrupado (secção C5, que já existe) ou com a composição repartida pelas classes.
+Precisa de: ficha do produto com data e fonte; decidir como o modelo trata uma linha sem ISIN
+mas com composição conhecida (hoje dá pendência crítica). Pedido de 2026-12-10.
+

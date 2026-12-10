@@ -415,6 +415,19 @@ class Relatorio:
         except ValueError:
             return "data por confirmar"
 
+    # Ativos do relatório de performance que não estão no extrato de posições (ex.: seguros Unit Linked):
+    # ficam fora dos cálculos do modelo e o relatório di-lo.
+    def fora(self):
+        return (self.x.get("fora_da_analise") or {}).get("linhas") or []
+
+    def fora_txt(self) -> str:
+        f = self.fora()
+        if not f:
+            return ""
+        itens = [f"{l['nome']} ({l['grupo']}" + (f", {eur(l['valor'])}" if l.get("valor") is not None else "") + ")" for l in f]
+        return (f" Fora desta análise: {juntar(itens)}, " + ("que estão" if len(f) > 1 else "que está")
+                + " no relatório de performance do banco mas não no extrato de posições.")
+
     def fonte(self, extra="") -> str:
         base = f"Fonte: extrato de posição a {self.data_pt()}; modelo de diagnóstico v{self.d['meta']['versao_modelo']['valor']}."
         return (extra + " " + base).strip()
@@ -704,6 +717,7 @@ class Relatorio:
         extra = " Tabela limitada às 12 primeiras posições." if len(mostrar_pos) > 12 else ""
         if omitidas:
             extra += " Contas de liquidez com saldo zero não são mostradas."
+        extra += self.fora_txt()
         k.nota(s, self.fonte("* Variação face ao custo médio, em EUR, conforme o extrato." + extra))
 
     def exposicao(self):
@@ -975,17 +989,32 @@ class Relatorio:
 
     def performance(self):
         k, P = self.k, self.x["performance"]
-        s = k.base("Performance da Carteira",
-                   f"A carteira rende {spct(P['ytd'] / 100)} no ano e {spct(P['anualizado'] / 100)} ao ano desde {P['inicio']}")
+        # As medidas disponíveis dependem do período escolhido ao tirar o PDF; as que faltam não aparecem.
+        outras = P.get("outras") or []
+        if P.get("ytd") is not None and P.get("anualizado") is not None:
+            msg = f"A carteira rende {spct(P['ytd'] / 100)} no ano e {spct(P['anualizado'] / 100)} ao ano desde {P['inicio']}"
+        else:
+            partes = []
+            if P.get("ytd") is not None:
+                partes.append(f"{spct(P['ytd'] / 100)} no ano")
+            if P.get("ultimo_ano") is not None:
+                partes.append(f"{spct(P['ultimo_ano'] / 100)} no último ano")
+            if not partes and outras:
+                partes.append(f"{spct(outras[0]['valor'] / 100)} ({outras[0]['rotulo'].lower()})")
+            msg = f"A carteira rende {juntar(partes)}" if partes else "Rentabilidade do relatório de performance do banco"
+        s = k.base("Performance da Carteira", msg)
         if P.get("ilustrativo"):
             k.label_box(s, 9.6, 0.4, 3.2, 0.3, "ILUSTRATIVO · DADOS FICTÍCIOS", self.C["destaque"], RGBColor(255, 255, 255), size=10)
-        for i, (v, r) in enumerate([(P["ytd"], "No ano (YTD)"), (P["ultimo_ano"], "Último ano"),
-                                    (P["acumulado"], f"Acumulado desde {P['inicio']}"), (P["anualizado"], "Anualizado")]):
+        kpis = [(P.get("ytd"), "No ano (YTD)"), (P.get("ultimo_ano"), "Último ano"),
+                (P.get("acumulado"), f"Acumulado desde {P.get('inicio')}"), (P.get("anualizado"), "Anualizado")]
+        kpis = [(v, r) for v, r in kpis + [(o["valor"], o["rotulo"]) for o in outras] if v is not None][:4]
+        for i, (v, r) in enumerate(kpis):
             k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r)
         # Gráficos do relatório de performance do banco (lidos do PDF na página): substituem a série.
         G = P.get("graficos") or {}
         imgs = [(c, t) for c, t in (("evolucao", "Evolução histórica da carteira"),
-                                    ("acumulada", "Rentabilidade acumulada no período")) if G.get(c)]
+                                    ("acumulada", "Rentabilidade acumulada no período"
+                                     + (f" ({P['periodo_grafico']})" if P.get("periodo_grafico") else ""))) if G.get(c)]
         for i, (c, titulo) in enumerate(imgs):
             im = G[c]
             y = (1.65, 4.0)[i] if len(imgs) == 2 else 1.65
@@ -1006,10 +1035,11 @@ class Relatorio:
         if P.get("classes"):
             k.subtitulo(s, 8.6, 1.65, 4, "Por classe de ativos  (%)")
             cl = list(P["classes"].keys())
+            n = len(P["classes"][cl[0]])
+            nomes = P.get("classes_colunas") if len(P.get("classes_colunas") or []) == n else ["No ano", "Último ano", "Anualizado"][:n]
             k.grafico_colunas_series(s, 8.5, 1.95, 4.4, 4.0, cl,
-                                     [("No ano", [P["classes"][c][0] for c in cl]), ("Último ano", [P["classes"][c][1] for c in cl]),
-                                      ("Anualizado", [P["classes"][c][2] for c in cl])],
-                                     [self.C["primaria"], self.C["aux1"], self.C["aux2"]])
+                                     [(nome, [P["classes"][c][j] for c in cl]) for j, nome in enumerate(nomes)],
+                                     [self.C["primaria"], self.C["aux1"], self.C["aux2"], self.C["destaque"]][:n])
         if imgs:
             k.nota(s, f"Rentabilidades e gráficos do {P['fonte']}, pelo método {P.get('metodo') or 'MWR'}. "
                       "Não misturar com a variação face ao custo médio.")
@@ -1050,11 +1080,15 @@ class Relatorio:
             atual.append(l)
         if atual:
             partes.append(atual)
+        # O Total nunca fica sozinho num diapositivo: junta-se ao anterior (15 linhas).
+        if len(partes) > 1 and len(partes[-1]) == 1:
+            partes[-2].append(partes.pop()[0])
         for n, parte in enumerate(partes):
             s = k.base("Composição por Ativo (cont.)" if n else "Composição por Ativo", msg)
             linhas, cores = [], {}
             for i, l in enumerate(parte):
-                linhas.append(["Total" if l["tipo"] == "total" else cortar(l["nome"]),
+                marca = " †" if l["tipo"] == "ativo" and any(f["nome"] == l["nome"] for f in self.fora()) else ""
+                linhas.append(["Total" if l["tipo"] == "total" else cortar(l["nome"]) + marca,
                                moeda_cliente(l["moeda"]) if l.get("moeda") else ""]
                               + ["—" if l.get(c) is None else nf(l[c], 2) for c in campos])
                 if l["tipo"] != "ativo":
@@ -1066,7 +1100,9 @@ class Relatorio:
             k.tabela(s, 0.6, 1.7, 12.2, ["Ativo", "Moeda"] + [rotulos[c] for c in campos], linhas,
                      [w_nome, 0.75] + [1.35] * len(campos), ["l", "l"] + ["r"] * len(campos), fs=10, rh=rh, cores=cores)
             k.nota(s, f"Valores em euros, do {A['fonte']}. Valia potencial = valor atual − valor inicial (câmbio da liquidação "
-                      "de cada lote): não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR.")
+                      "de cada lote): não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR."
+                      + (" † Não está no extrato de posições: fora da análise do modelo."
+                         if any(l["tipo"] == "ativo" and any(f["nome"] == l["nome"] for f in self.fora()) for l in parte) else ""))
 
     def temas(self):
         k, d = self.k, self.d

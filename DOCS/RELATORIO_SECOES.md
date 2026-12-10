@@ -90,7 +90,10 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
   Os números vêm do extrato e não são recalculados pela ferramenta.
   Sem extrato, a secção não aparece.
   Com o PDF do banco, o diapositivo usa os dois gráficos do próprio relatório (evolução
-  histórica e rentabilidade acumulada) e a nota indica a origem e a data de posição.
+  histórica e rentabilidade acumulada, com o período) e a nota indica a origem e a data de posição.
+  Só aparecem as medidas que o PDF tem (depende do período escolhido ao tirá-lo).
+- **Ativos fora da análise:** o que está no PDF de performance e não no extrato de posições
+  (ex.: Unit Linked) é indicado na nota da visão geral e marcado «†» na O3.
 - **O3:** reproduz a tabela do banco até à coluna Juros/Dividendos (pedido do responsável,
   2026-12-10). Vazio aparece como «—», nunca como 0. GBX aparece como GBP. A coluna Valor
   inicial (moeda) só aparece se tiver valores. Até 14 linhas por diapositivo; um grupo não

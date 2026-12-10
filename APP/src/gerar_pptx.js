@@ -228,6 +228,15 @@
       return (extra + " " + `Fonte: extrato de posição a ${this.data_pt()}; modelo de diagnóstico v${this.d.meta.versao_modelo.valor}.`).trim();
     }
     cl(nome) { return this.classes[nome] || 0; }
+    // Ativos do relatório de performance que não estão no extrato de posições (ex.: seguros Unit Linked):
+    // ficam fora dos cálculos do modelo e o relatório di-lo.
+    fora() { return (this.x.fora_da_analise && this.x.fora_da_analise.linhas) || []; }
+    fora_txt() {
+      const f = this.fora();
+      if (!f.length) return "";
+      return ` Fora desta análise: ${juntar(f.map((l) => `${l.nome} (${l.grupo}${l.valor !== null && l.valor !== undefined ? ", " + eur(l.valor) : ""})`))}, `
+        + (f.length > 1 ? "que estão" : "que está") + " no relatório de performance do banco mas não no extrato de posições.";
+    }
     ranking_minimo() { return this.d.concentracao.ranking_minimo.valor === true; }
     composicao_conhecida() { return R.composicaoConhecida(this.d); }
     cl_txt(nome, d = 0) { return this.composicao_conhecida() ? pct(this.cl(nome), d) : "n.d."; }
@@ -422,6 +431,7 @@
       k.kpi(s, 9.85, 5.3, 2.9, 1.05, mostrar(d.resumo.liquidez_peso, (v) => pct(v, 0)), "Liquidez em conta");
       let extra = mostrarPos.length > 12 ? " Tabela limitada às 12 primeiras posições." : "";
       if (omitidas) extra += " Contas de liquidez com saldo zero não são mostradas.";
+      extra += this.fora_txt();
       k.nota(s, this.fonte("* Variação face ao custo médio, em EUR, conforme o extrato." + extra));
     }
 
@@ -675,13 +685,27 @@
 
     performance() {
       const k = this.k, P = this.x.performance;
-      const s = k.base("Performance da Carteira", `A carteira rende ${spct(P.ytd / 100)} no ano e ${spct(P.anualizado / 100)} ao ano desde ${P.inicio}`);
+      // As medidas disponíveis dependem do período escolhido ao tirar o PDF; as que faltam não aparecem.
+      const tem = (v) => v !== null && v !== undefined;
+      const outras = P.outras || [];
+      let msg;
+      if (tem(P.ytd) && tem(P.anualizado)) msg = `A carteira rende ${spct(P.ytd / 100)} no ano e ${spct(P.anualizado / 100)} ao ano desde ${P.inicio}`;
+      else {
+        const partes = [];
+        if (tem(P.ytd)) partes.push(`${spct(P.ytd / 100)} no ano`);
+        if (tem(P.ultimo_ano)) partes.push(`${spct(P.ultimo_ano / 100)} no último ano`);
+        if (!partes.length && outras.length) partes.push(`${spct(outras[0].valor / 100)} (${outras[0].rotulo.toLowerCase()})`);
+        msg = partes.length ? `A carteira rende ${juntar(partes)}` : "Rentabilidade do relatório de performance do banco";
+      }
+      const s = k.base("Performance da Carteira", msg);
       if (P.ilustrativo) k.label_box(s, 9.6, 0.4, 3.2, 0.3, "ILUSTRATIVO · DADOS FICTÍCIOS", this.C.destaque, BRANCO, 10);
-      [[P.ytd, "No ano (YTD)"], [P.ultimo_ano, "Último ano"], [P.acumulado, `Acumulado desde ${P.inicio}`], [P.anualizado, "Anualizado"]]
+      [[P.ytd, "No ano (YTD)"], [P.ultimo_ano, "Último ano"], [P.acumulado, `Acumulado desde ${P.inicio}`], [P.anualizado, "Anualizado"],
+        ...outras.map((o) => [o.valor, o.rotulo])].filter(([v]) => tem(v)).slice(0, 4)
         .forEach(([v, r], i) => k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r));
       // Gráficos do relatório de performance do banco (lidos do PDF): substituem a série.
       const G = P.graficos || {};
-      const imgs = [["evolucao", "Evolução histórica da carteira"], ["acumulada", "Rentabilidade acumulada no período"]].filter(([c]) => G[c]);
+      const imgs = [["evolucao", "Evolução histórica da carteira"],
+        ["acumulada", "Rentabilidade acumulada no período" + (P.periodo_grafico ? ` (${P.periodo_grafico})` : "")]].filter(([c]) => G[c]);
       imgs.forEach(([c, titulo], i) => {
         const im = G[c], y = imgs.length === 2 ? [1.65, 4.0][i] : 1.65, hmax = imgs.length === 2 ? 1.9 : 4.3;
         let w = 5.4, h = (w * im.h) / im.w;
@@ -696,10 +720,10 @@
       }
       if (P.classes && Object.keys(P.classes).length) {
         k.subtitulo(s, 8.6, 1.65, 4, "Por classe de ativos  (%)");
-        const cl = Object.keys(P.classes);
-        k.grafico_colunas_series(s, 8.5, 1.95, 4.4, 4.0, cl,
-          [["No ano", cl.map((c) => P.classes[c][0])], ["Último ano", cl.map((c) => P.classes[c][1])], ["Anualizado", cl.map((c) => P.classes[c][2])]],
-          [this.C.primaria, this.C.aux1, this.C.aux2]);
+        const cl = Object.keys(P.classes), n = P.classes[cl[0]].length;
+        const nomes = P.classes_colunas && P.classes_colunas.length === n ? P.classes_colunas : ["No ano", "Último ano", "Anualizado"].slice(0, n);
+        k.grafico_colunas_series(s, 8.5, 1.95, 4.4, 4.0, cl, nomes.map((nome, j) => [nome, cl.map((c) => P.classes[c][j])]),
+          [this.C.primaria, this.C.aux1, this.C.aux2, this.C.destaque].slice(0, n));
       }
       k.nota(s, imgs.length
         ? `Rentabilidades e gráficos do ${P.fonte}, pelo método ${P.metodo || "MWR"}. Não misturar com a variação face ao custo médio.`
@@ -733,11 +757,14 @@
         atual.push(l);
       }
       if (atual.length) partes.push(atual);
+      // O Total nunca fica sozinho num diapositivo: junta-se ao anterior (15 linhas).
+      if (partes.length > 1 && partes[partes.length - 1].length === 1) partes[partes.length - 2].push(partes.pop()[0]);
       partes.forEach((parte, n) => {
         const s = k.base(n ? "Composição por Ativo (cont.)" : "Composição por Ativo", msg);
         const linhas = [], cores = {};
         parte.forEach((l, i) => {
-          linhas.push([l.tipo === "total" ? "Total" : cortar(l.nome), l.moeda ? moedaCliente(l.moeda) : "",
+          const marca = l.tipo === "ativo" && this.fora().some((f) => f.nome === l.nome) ? " †" : "";
+          linhas.push([l.tipo === "total" ? "Total" : cortar(l.nome) + marca, l.moeda ? moedaCliente(l.moeda) : "",
             ...campos.map((c) => (v(l[c]) === null ? "—" : nf(l[c], 2)))]);
           if (l.tipo !== "ativo") cores[`bold,${i}`] = true;
           ["valia_cambial", "valia_preco"].forEach((c) => {
@@ -748,7 +775,8 @@
         k.tabela(s, 0.6, 1.7, 12.2, ["Ativo", "Moeda", ...campos.map((c) => rotulos[c])], linhas,
           [wNome, 0.75, ...campos.map(() => 1.35)], { alinhar: ["l", "l", ...campos.map(() => "r")], cores, fs: 10, rh });
         k.nota(s, `Valores em euros, do ${A.fonte}. Valia potencial = valor atual − valor inicial (câmbio da liquidação de cada lote): `
-          + "não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR.");
+          + "não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR."
+          + (parte.some((l) => l.tipo === "ativo" && this.fora().some((f) => f.nome === l.nome)) ? " † Não está no extrato de posições: fora da análise do modelo." : ""));
       });
     }
 

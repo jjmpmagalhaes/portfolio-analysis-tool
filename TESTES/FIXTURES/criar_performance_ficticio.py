@@ -9,6 +9,9 @@ Grava também os valores esperados, para testar a leitura com resultado conhecid
                                          o valor total (erro conhecido destes extratos)
     PERFORMANCE_ficticio_longo.pdf       a composição por ativo ocupa duas páginas, com linhas
                                          que só têm o valor atual (PPR, plataformas)
+    PERFORMANCE_ficticio_ytd.pdf         período «desde o início do ano»: colunas «Últimos 6 meses»,
+                                         YTD e «Último ano» (sem anualizado nem acumulado); a carteira
+                                         é a DEMO mista mais um seguro Unit Linked que não está no Excel
 
 Uso: python TESTES/FIXTURES/criar_performance_ficticio.py
 """
@@ -53,6 +56,30 @@ COMPOSICAO = {
               ("Exemplo Energia PLC", "GBX", 15400.00, 14520.30, 245.10, -1124.80, 38.90)],
     "Obrigações": [("Exemplo Obrigação 3% 2029", "EUR", 30150.00, 30870.00, 0.00, 720.00, 450.00)],
     "Fundos": [('FUNDO EXEMPLO GLOBAL|"A" (EUR) ACC', "EUR", 25000.00, 27060.00, 0.00, 2060.00, 0.00)],
+}
+
+
+# Período «desde o início do ano» (caso visto num PDF real): outras colunas de rentabilidade.
+POSICAO_YTD = "30-11-2026"
+CLASSES_YTD = {  # últimos 6 meses, YTD, último ano
+    "Liquidez": (0.10, 0.18, 0.20),
+    "Obrigações": (1.20, 2.10, 2.40),
+    "Ações": (-1.35, 6.20, 7.05),
+    "Outros": (0.40, 1.10, 1.30),
+}
+TOTAL_YTD = {"Últimos 6 meses": -0.42, "ytd": 3.15, "ultimo_ano": 3.60}
+# A carteira DEMO mista (TESTES/FIXTURES/DEMO_mista_*.xlsx), com nomes como no extrato do banco,
+# mais um seguro Unit Linked que só aparece no PDF de performance.
+COMPOSICAO_DEMO = {
+    "Liquidez": [("Depósitos à Ordem", "EUR", None, 16802.00, None, None, None)],
+    "ETFs": [("VANGUARD S&P 500|UCITS ETF", "EUR", 38500.00, 42000.00, 0.00, 3500.00, 0.00),
+             ("VANGUARD EUR|EUROZONE GOVERNMENT|BOND UCITS ETF", "EUR", 13100.00, 12960.00, 0.00, -140.00, 95.20)],
+    "Obrigações": [("GOLDMAN SACHS GROUP|2% 03/2028", "EUR", 19300.00, 19578.00, 0.00, 278.00, 390.00),
+                   ("MOTA-ENGIL 4,5% 05/2030", "EUR", 9500.00, 9650.00, 0.00, 150.00, 427.50)],
+    "Fundos": [('AMUNDI FUNDS EURO|CORPORATE BOND "A"|(EUR) ACC', "EUR", 18000.00, 18360.00, 0.00, 360.00, 0.00),
+               ('CT (LUX) PAN|EUROPEAN EQUITIES|"AE" (EUR)', "EUR", 14100.00, 15200.00, 0.00, 1100.00, 0.00),
+               ('BGF ESG MULTI-ASSET|"E2" (EUR)', "EUR", 10300.00, 10450.00, 0.00, 150.00, 0.00)],
+    "Seguros Unit Linked": [("Exemplo Alocação (fictício)", "EUR", None, 60000.00, None, None, None)],
 }
 
 
@@ -187,8 +214,19 @@ def composicao(c, comp, primeira, total_paginas):
     return pagina - primeira + 1
 
 
-def criar(destino, divergente=False, comp=COMPOSICAO):
-    extra = 1 if comp is not COMPOSICAO else 0  # a versão longa usa duas páginas na composição
+def criar(destino, divergente=False, comp=COMPOSICAO, ytd=False):
+    global POSICAO
+    posicao_original = POSICAO
+    if ytd:
+        POSICAO = POSICAO_YTD
+    try:
+        _criar(destino, divergente, comp, ytd)
+    finally:
+        POSICAO = posicao_original
+
+
+def _criar(destino, divergente, comp, ytd):
+    extra = 1 if len(linhas_composicao(comp)) > 20 else 0  # a versão longa usa duas páginas na composição
     n = 12 + extra
     c = canvas.Canvas(str(destino), pagesize=(W, H))
     c.setTitle("Relatório de performance (fictício)")
@@ -223,7 +261,7 @@ def criar(destino, divergente=False, comp=COMPOSICAO):
     c.showPage()
     # 5-6. Gráficos (imagens)
     for p, titulo, tipo in [(5 + extra, "EVOLUÇÃO HISTÓRICA DA CARTEIRA", "evolucao"),
-                            (6 + extra, f"RENTABILIDADE ACUMULADA NO PERÍODO DE {INICIO} A {FIM}", "acumulada")]:
+                            (6 + extra, f"RENTABILIDADE ACUMULADA NO PERÍODO DE {'01-01-2026' if ytd else INICIO} A {POSICAO if ytd else FIM}", "acumulada")]:
         cabecalho(c, p, n)
         c.setFont("Helvetica-Bold", 12)
         c.drawString(40, H - 70, titulo)
@@ -235,25 +273,40 @@ def criar(destino, divergente=False, comp=COMPOSICAO):
     cabecalho(c, 7 + extra, n)
     c.setFont("Helvetica-Bold", 12)
     c.drawString(40, H - 70, "RENTABILIDADE DA CARTEIRA POR CLASSE DE ATIVO E PERÍODO (%)")
-    linhas = [[k, num(a), num(b), num(cc)] for k, (a, b, cc) in CLASSES.items()]
-    anual_total = TOTAL["acumulado"] if divergente else TOTAL["anualizado"]
-    linhas.append([" Total", num(TOTAL["ytd"]), num(TOTAL["ultimo_ano"]), num(anual_total)])
-    y = tabela(c, H - 110, [("Classe de Ativo", ""), ("Desde o início", "do ano (YTD)"), ("Último ano", ""),
-                            ("Completo*", "(Anualizado)")], [40, 230, 330, 430], linhas)
+    if ytd:
+        linhas = [[k, num(a), num(b), num(cc)] for k, (a, b, cc) in CLASSES_YTD.items()]
+        linhas.append([" Total", num(TOTAL_YTD["Últimos 6 meses"]), num(TOTAL_YTD["ytd"]), num(TOTAL_YTD["ultimo_ano"])])
+        y = tabela(c, H - 110, [("Classe de Ativo", ""), ("Últimos 6 meses", ""), ("Desde o início", "do ano (YTD)"),
+                                ("Último ano", "")], [40, 230, 330, 430], linhas)
+    else:
+        linhas = [[k, num(a), num(b), num(cc)] for k, (a, b, cc) in CLASSES.items()]
+        anual_total = TOTAL["acumulado"] if divergente else TOTAL["anualizado"]
+        linhas.append([" Total", num(TOTAL["ytd"]), num(TOTAL["ultimo_ano"]), num(anual_total)])
+        y = tabela(c, H - 110, [("Classe de Ativo", ""), ("Desde o início", "do ano (YTD)"), ("Último ano", ""),
+                                ("Completo*", "(Anualizado)")], [40, 230, 330, 430], linhas)
     c.setFont("Helvetica", 8)
-    c.drawString(40, y - 6, f"* Período completo desde {INICIO} a {FIM}")
+    if not ytd:
+        c.drawString(40, y - 6, f"* Período completo desde {INICIO} a {FIM}")
     c.showPage()
     # 8. Por ativo (a linha TOTAL tem as quatro medidas)
     cabecalho(c, 8 + extra, n)
     c.setFont("Helvetica-Bold", 12)
     c.drawString(40, H - 70, "RENTABILIDADE DA CARTEIRA POR ATIVO E PERÍODO (%)")
-    linhas = [[n, num(a), num(b), num(cc), num(d)] for n, a, b, cc, d in ATIVOS]
-    linhas.append(["TOTAL", num(TOTAL["ytd"], True), num(TOTAL["ultimo_ano"], True),
-                   num(TOTAL["anualizado"], True), num(TOTAL["acumulado"], True)])
-    y = tabela(c, H - 110, [("Ativo", ""), ("Desde o início", "do ano (YTD)"), ("Último ano", ""),
-                            ("Completo*", "(Anualizado)"), ("Completo*", "(Total)")], [40, 230, 330, 430, 530], linhas)
+    if ytd:
+        linhas = [[n, num(a), num(b), num(cc)] for n, a, b, cc, _ in ATIVOS]
+        linhas.append(["TOTAL", num(TOTAL_YTD["Últimos 6 meses"], True), num(TOTAL_YTD["ytd"], True),
+                       num(TOTAL_YTD["ultimo_ano"], True)])
+        y = tabela(c, H - 110, [("Ativo", ""), ("Últimos 6 meses", ""), ("Desde o início", "do ano (YTD)"),
+                                ("Último ano", "")], [40, 230, 330, 430], linhas)
+    else:
+        linhas = [[n, num(a), num(b), num(cc), num(d)] for n, a, b, cc, d in ATIVOS]
+        linhas.append(["TOTAL", num(TOTAL["ytd"], True), num(TOTAL["ultimo_ano"], True),
+                       num(TOTAL["anualizado"], True), num(TOTAL["acumulado"], True)])
+        y = tabela(c, H - 110, [("Ativo", ""), ("Desde o início", "do ano (YTD)"), ("Último ano", ""),
+                                ("Completo*", "(Anualizado)"), ("Completo*", "(Total)")], [40, 230, 330, 430, 530], linhas)
     c.setFont("Helvetica", 8)
-    c.drawString(40, y - 6, f"* Período completo desde {INICIO} a {FIM}")
+    if not ytd:
+        c.drawString(40, y - 6, f"* Período completo desde {INICIO} a {FIM}")
     c.showPage()
     # 9-12. Montantes, movimentos e notas (não lidos)
     for p, titulo in [(9, "RENTABILIDADE DA CARTEIRA POR ATIVO E PERÍODO (MONTANTE)"), (10, "MOVIMENTOS"),
@@ -270,6 +323,7 @@ def main():
     criar(PASTA / "PERFORMANCE_ficticio_divergente.pdf", divergente=True)
     longa = composicao_longa()
     criar(PASTA / "PERFORMANCE_ficticio_longo.pdf", comp=longa)
+    criar(PASTA / "PERFORMANCE_ficticio_ytd.pdf", comp=COMPOSICAO_DEMO, ytd=True)
 
     def esperado_comp(comp):
         chaves = ("tipo", "nome", "moeda", "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos")
@@ -281,9 +335,16 @@ def main():
         "graficos": ["evolucao", "acumulada"],
         "composicao": esperado_comp(COMPOSICAO),
         "composicao_longo": esperado_comp(longa),
+        "periodo_ytd": {
+            "data_posicao": "2026-11-30", "ytd": TOTAL_YTD["ytd"], "ultimo_ano": TOTAL_YTD["ultimo_ano"],
+            "anualizado": None, "acumulado": None, "outras": [{"rotulo": "Últimos 6 meses", "valor": TOTAL_YTD["Últimos 6 meses"]}],
+            "classes": {k: list(v) for k, v in CLASSES_YTD.items()}, "classes_colunas": ["Últimos 6 meses", "No ano", "Último ano"],
+            "periodo_grafico": "01/01/2026 a 30/11/2026", "composicao": esperado_comp(COMPOSICAO_DEMO),
+            "fora_do_excel": [{"grupo": "Seguros Unit Linked", "nome": "Exemplo Alocação (fictício)", "valor": 60000.00}],
+        },
     }
     (PASTA / "PERFORMANCE_ficticio_esperado.json").write_text(json.dumps(esperado, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("Gravados PERFORMANCE_ficticio.pdf, _divergente.pdf, _longo.pdf e o esperado.")
+    print("Gravados PERFORMANCE_ficticio.pdf, _divergente.pdf, _longo.pdf, _ytd.pdf e o esperado.")
 
 
 if __name__ == "__main__":

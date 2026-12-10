@@ -71,6 +71,24 @@
     return { y: cab.y, cols };
   }
 
+  /* Colunas de rentabilidade de uma tabela, conforme o período do PDF: {y, cols: [{chave, rotulo, x}]}.
+     chave: ytd, ultimo_ano, anualizado (1.º «Completo*»), acumulado (2.º «Completo*») ou outra (ex.: «Últimos 6 meses»). */
+  function colunasMedidas(ls) {
+    const cab = ls.find((l) => l.itens.some((i) => i.t === "Último ano" || i.t.startsWith("Desde o início")));
+    if (!cab) return null;
+    const cols = [];
+    let completos = 0;
+    for (const it of cab.itens) {
+      const x = it.x + it.w / 2;
+      if (it.t.startsWith("Desde o início")) cols.push({ chave: "ytd", rotulo: "No ano", x });
+      else if (it.t === "Último ano") cols.push({ chave: "ultimo_ano", rotulo: "Último ano", x });
+      else if (it.t.startsWith("Completo")) {
+        cols.push(completos++ === 0 ? { chave: "anualizado", rotulo: "Anualizado", x } : { chave: "acumulado", rotulo: "Acumulado", x });
+      } else if (/^Últimos? \d+ \w+/.test(it.t)) cols.push({ chave: "outra", rotulo: it.t, x });
+    }
+    return cols.length ? { y: cab.y, cols } : null;
+  }
+
   /* Valores de uma linha, atribuídos à coluna mais próxima (células vazias ficam null). */
   function valores(linha, cols) {
     const v = cols.map(() => null);
@@ -140,7 +158,7 @@
         if (largo || /^(O Valor Inicial|No Valor inicial|\*|Banco )/.test(l.texto) || /Página \d/.test(l.texto)) break;
         if (!nums.length && !moeda && !l.itens.some((i) => i.t === "--")) {
           // Linha só com texto: continuação do nome da linha anterior (célula com duas linhas) ou grupo sem valores.
-          if (ant && ant.y - l.y < 12.5) { ant.linha.nome += " " + nome; continue; }
+          if (ant && ant.y - l.y < 12.5) { ant.linha.nome += " " + nome; ant.y = l.y; continue; }
           if (!nome) continue;
         }
         const linha = { tipo: /^TOTAL$/i.test(nome) ? "total" : moeda ? "ativo" : "grupo", nome, moeda: moeda ? moeda.t : null };
@@ -197,42 +215,47 @@
     const data_posicao = isoDe(aSeguir("DATA DE POSIÇÃO"));
     const metodo = aSeguir("TIPO DE RENTABILIDADE") || "MWR";
 
-    // Tabela por ativo: a linha TOTAL traz as quatro medidas.
+    // Tabela por ativo: a linha TOTAL traz as medidas. As colunas dependem do período escolhido ao tirar o
+    // PDF: «Desde o início do ano», «Último ano», «Completo* (Anualizado)», «Completo* (Total)», «Últimos N meses».
     const pAtivo = paginas.find((p) => tem(p, TITULO_ATIVO));
-    let total = null, periodo = null;
+    let medidas = null, periodo = null, colsAtivo = null;
     if (pAtivo) {
-      const cab = colunas(pAtivo.ls, ["Desde o início", "Último ano", "Completo*"]);
-      const linha = pAtivo.ls.find((l) => cab && l.y < cab.y && /^TOTAL\b/.test(l.texto));
-      if (cab && cab.cols.length === 4 && linha) total = valores(linha, cab.cols);
+      colsAtivo = colunasMedidas(pAtivo.ls);
+      const linha = colsAtivo && pAtivo.ls.find((l) => l.y < colsAtivo.y && /^TOTAL\b/.test(l.texto));
+      if (linha) {
+        const v = valores(linha, colsAtivo.cols.map((c) => c.x));
+        if (v.some((x) => x !== null)) medidas = colsAtivo.cols.map((c, i) => ({ ...c, valor: v[i] }));
+      }
       periodo = pAtivo.ls.map((l) => /desde (\d{2}-\d{2}-\d{4}) a (\d{2}-\d{2}-\d{4})/.exec(l.texto)).find(Boolean);
     }
-    if (!total || total.some((v) => v === null)) erros.push("Não encontrei a linha TOTAL completa na tabela de rentabilidade por ativo.");
+    if (!medidas) erros.push("Não encontrei a linha TOTAL na tabela de rentabilidade por ativo.");
+    const medida = (chave) => { const m = medidas && medidas.find((x) => x.chave === chave); return m ? m.valor : null; };
 
-    // Tabela por classe de ativo.
+    // Tabela por classe de ativo (mesmas colunas da tabela por ativo, conforme o período).
     const pClasse = paginas.find((p) => tem(p, TITULO_CLASSE));
     const classes = {};
-    let totalClasse = null;
+    let totalClasse = null, colsClasse = null;
     if (pClasse) {
-      const cab = colunas(pClasse.ls, ["Desde o início", "Último ano", "Completo*"]);
+      colsClasse = colunasMedidas(pClasse.ls);
       for (const l of pClasse.ls) {
-        if (!cab || l.y >= cab.y) continue;
-        const rot = l.itens[0].t;
-        if (CLASSES.includes(rot)) classes[rot] = valores(l, cab.cols).slice(0, 3);
-        if (/^Total$/i.test(rot)) totalClasse = valores(l, cab.cols).slice(0, 3);
+        if (!colsClasse || l.y >= colsClasse.y) continue;
+        const rot = l.itens[0].t, v = valores(l, colsClasse.cols.map((c) => c.x));
+        if (CLASSES.includes(rot)) classes[rot] = v;
+        if (/^Total$/i.test(rot)) totalClasse = Object.fromEntries(colsClasse.cols.map((c, i) => [c.chave, v[i]]));
       }
     } else avisos.push("Não encontrei a tabela de rentabilidade por classe de ativo.");
     const incompletas = Object.entries(classes).filter(([, v]) => v.some((x) => x === null)).map(([k]) => k);
     for (const k of incompletas) delete classes[k];
-    if (incompletas.length) avisos.push(`Classes sem os três valores, fora do gráfico: ${incompletas.join(", ")}.`);
+    if (incompletas.length) avisos.push(`Classes sem todos os valores, fora do gráfico: ${incompletas.join(", ")}.`);
 
     // Coerência entre as duas tabelas do próprio extrato.
-    if (total && totalClasse) {
-      const dif = (a, b) => a !== null && b !== null && Math.abs(a - b) > 0.005;
-      if (dif(totalClasse[0], total[0]) || dif(totalClasse[1], total[1]))
+    if (medidas && totalClasse) {
+      const dif = (a, b) => a !== null && a !== undefined && b !== null && b !== undefined && Math.abs(a - b) > 0.005;
+      if (dif(totalClasse.ytd, medida("ytd")) || dif(totalClasse.ultimo_ano, medida("ultimo_ano")))
         avisos.push("O total da tabela por classe não coincide com o da tabela por ativo no YTD ou no último ano. Confirme no extrato.");
       // Erro conhecido destes extratos (confirmado em 2026-12-10): no Total da tabela por classe, a coluna
       // «Anualizado» mostra o acumulado. Usa-se a tabela por ativo, sem aviso. Outra diferença é avisada.
-      if (dif(totalClasse[2], total[2]) && dif(totalClasse[2], total[3]))
+      if (dif(totalClasse.anualizado, medida("anualizado")) && dif(totalClasse.anualizado, medida("acumulado")))
         avisos.push("O anualizado total difere entre a tabela por classe e a tabela por ativo. Usa-se a tabela por ativo. Confirme no extrato.");
     }
 
@@ -247,21 +270,64 @@
     await doc.destroy();
     const composicao = lerComposicao(paginas, avisos);
 
-    if (erros.length) return { performance: null, composicao: null, avisos, erros };
+    if (erros.length) return { performance: null, composicao, avisos, erros };
     const inicio = periodo ? isoDe(periodo[1]) : null, fim = periodo ? isoDe(periodo[2]) : null;
-    if (!inicio) avisos.push("Não encontrei a data de início do período completo.");
+    const completo = medida("anualizado") !== null || medida("acumulado") !== null;
+    if (completo && !inicio) avisos.push("Não encontrei a data de início do período completo.");
+    const pAcum = paginas.find((pp) => tem(pp, TITULO_ACUMULADA));
+    const tAcum = pAcum && pAcum.ls.find((l) => l.texto.includes(TITULO_ACUMULADA)).texto;
+    const mAcum = tAcum && /(\d{2}-\d{2}-\d{4}) A (\d{2}-\d{2}-\d{4})/.exec(tAcum);
     return {
       erros, avisos, composicao,
       performance: {
-        ytd: total[0], ultimo_ano: total[1], anualizado: total[2], acumulado: total[3],
+        ytd: medida("ytd"), ultimo_ano: medida("ultimo_ano"), anualizado: medida("anualizado"), acumulado: medida("acumulado"),
+        outras: medidas.filter((m) => m.chave === "outra" && m.valor !== null).map((m) => ({ rotulo: m.rotulo, valor: m.valor })),
         inicio: ptDe(inicio) || "início por confirmar", inicio_iso: inicio, fim_iso: fim, data_posicao,
-        metodo, classes, graficos,
+        metodo, classes, classes_colunas: colsClasse ? colsClasse.cols.map((c) => c.rotulo) : [], graficos,
+        periodo_grafico: mAcum ? `${ptDe(isoDe(mAcum[1]))} a ${ptDe(isoDe(mAcum[2]))}` : null,
         fonte: `relatório de performance do banco, posição a ${ptDe(data_posicao) || "data por confirmar"}`,
       },
     };
   }
 
-  const api = { lerPerformance };
+  /* Compara a composição por ativo do PDF com as posições do Excel, pelo nome (os nomes do PDF vêm
+     abreviados e em maiúsculas). Devolve os ativos do PDF que não estão no Excel, como seguros Unit Linked,
+     PPR ou plataformas, que não aparecem na tabela de posições da plataforma. A liquidez não entra
+     (é indicada à parte). Serve para mostrar e assinalar; não altera os números do modelo. */
+  const PALAVRAS_VAZIAS = new Set(["FUND", "FUNDS", "FUNDO", "FUNDOS", "SICAV", "INC", "DIST", "ACC", "EUR", "USD", "GBP", "CLASS",
+    "THE", "PLC", "CORP", "HOLDING", "HOLDINGS", "UCITS", "ETF", "LUX", "ISF", "SHARE", "SHARES"]);
+  function fichas(nome) {
+    return new Set(String(nome || "").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .split(/[^A-Z0-9]+/).filter((t) => t.length >= 3 && !PALAVRAS_VAZIAS.has(t)).map((t) => t.slice(0, 5)));
+  }
+  function reconciliar(composicao, dados) {
+    if (!composicao) return null;
+    const ativos = [];
+    let grupo = null;
+    for (const l of composicao.linhas) {
+      if (l.tipo === "grupo") grupo = l.nome;
+      else if (l.tipo === "ativo" && !/^Liquidez$/i.test(grupo || "")) ativos.push({ grupo, nome: l.nome, valor: l.va_eur, f: fichas(l.nome) });
+    }
+    const pos = dados.posicoes.filter((p) => p.instrumento !== "Liquidez").map((p, i) => ({ i, nome: p.nome, f: fichas(p.nome) }));
+    const pares = [];
+    ativos.forEach((a, ia) => pos.forEach((p) => {
+      const comuns = [...a.f].filter((t) => p.f.has(t)).length;
+      const menor = Math.min(a.f.size, p.f.size), nota = comuns / Math.max(1, menor);
+      // Pelo menos duas palavras em comum, ou todas as do nome mais curto (ex.: «Vistra Corp»).
+      if (comuns && nota >= 0.5 && (comuns >= 2 || comuns === menor)) pares.push({ ia, ip: p.i, nota });
+    }));
+    pares.sort((x, y) => y.nota - x.nota || x.ia - y.ia || x.ip - y.ip);
+    const usadosA = new Set(), usadosP = new Set();
+    for (const p of pares) if (!usadosA.has(p.ia) && !usadosP.has(p.ip)) { usadosA.add(p.ia); usadosP.add(p.ip); }
+    const total = composicao.linhas.find((l) => l.tipo === "total");
+    return {
+      fora: ativos.filter((_, i) => !usadosA.has(i)).map(({ grupo: g, nome, valor }) => ({ grupo: g, nome, valor })),
+      so_no_excel: pos.filter((p) => !usadosP.has(p.i)).map((p) => p.nome),
+      total_pdf: total ? total.va_eur : null,
+    };
+  }
+
+  const api = { lerPerformance, reconciliar };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Performance = api;
 })(typeof window !== "undefined" ? window : globalThis);

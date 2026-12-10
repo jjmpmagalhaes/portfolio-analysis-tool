@@ -155,13 +155,19 @@ async def main(pasta: Path, marca: Path = MARCA_NEUTRA, pagina: Path = PAGINA):
             falhas += bool(dif)
         # O fluxo real da performance: a página lê o PDF (fictício) e os dois geradores usam essa leitura
         # (números, gráficos e a tabela por ativo; a versão longa ocupa dois diapositivos).
-        for pdf in ("PERFORMANCE_ficticio.pdf", "PERFORMANCE_ficticio_longo.pdf"):
-            r = await page.evaluate(
-                """async (b64) => Performance.lerPerformance(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), pdfjsLib)""",
-                base64.b64encode((FIX / pdf).read_bytes()).decode())
+        # A versão «ytd» tem outro período e um seguro Unit Linked que não está no Excel.
+        for pdf in ("PERFORMANCE_ficticio.pdf", "PERFORMANCE_ficticio_longo.pdf", "PERFORMANCE_ficticio_ytd.pdf"):
             nome = "DEMO_mista_RevRankingISIN_libreoffice.xlsx"
+            r = await page.evaluate(
+                """async ([b64, xlsx]) => {
+                    const r = await Performance.lerPerformance(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), pdfjsLib);
+                    const d = Extrator.extrair(Extrator.lerLivro(Uint8Array.from(atob(xlsx), (c) => c.charCodeAt(0)), XLSX, window.CONTRATO), window.CONTRATO, XLSX);
+                    return { ...r, rec: Performance.reconciliar(r.composicao, d) }; }""",
+                [base64.b64encode((FIX / pdf).read_bytes()).decode(), base64.b64encode((FIX / nome).read_bytes()).decode()])
             ext = json.loads((EXE / "externos_DEMO_mista.json").read_text(encoding="utf-8")) | {"performance": r["performance"]}
             ext["composicao_ativos"] = r["composicao"] | {"fonte": r["performance"]["fonte"]}
+            if r["rec"]["fora"]:
+                ext["fora_da_analise"] = {"linhas": r["rec"]["fora"], "total_pdf": r["rec"]["total_pdf"]}
             base = pasta / f"DEMO_mista_com_{Path(pdf).stem}"
             Relatorio(extrair(FIX / nome), marca, ext, "DEMO01").construir().save(f"{base}_python.pptx")
             Path(f"{base}_pagina.pptx").write_bytes(base64.b64decode(await gerar_na_pagina(page, FIX / nome, ext, "DEMO01")))

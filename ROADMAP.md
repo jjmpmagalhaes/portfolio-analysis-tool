@@ -147,6 +147,12 @@ um PowerPoint sem pedidos à rede.
   - [x] Visão geral: não mostrar contas de liquidez a zero nem contá-las.
   - [x] Mostrar GBX como GBP ao cliente.
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
+- [x] PDF de performance de qualquer período (2026-12-10): a página lê as colunas que existirem
+      (ex.: «Últimos 6 meses», YTD, último ano); anualizado e acumulado só se o PDF os tiver.
+- [x] Comparação PDF ↔ Excel (2026-12-10): a página lista os ativos do PDF que não estão no Excel
+      (ex.: seguro Unit Linked) e o relatório diz que ficam fora da análise (visão geral e O3).
+  - [ ] Testar no banco com a carteira do Nuno (Unit Linked «BiG Alocação»).
+  - [ ] Upgrade: incluir Unit Linked/PPR na análise com a ficha do produto (IDEAS.md).
 - [x] Performance: ler o PDF de performance na página e usar os gráficos do banco no
       PowerPoint (Python e página iguais), com um PDF fictício do mesmo formato (2026-12-10).
   - [x] Testar no PC do banco com um PDF real (2026-12-10): leu e gerou o diapositivo.

@@ -234,6 +234,7 @@
       const ref = dados.meta.data_referencia.valor, pos = r.performance.data_posicao;
       if (ref && pos && ref !== pos)
         r.avisos.unshift(`O PDF é de ${dataPt(pos)} e o Excel de ${dataPt(ref)}. Confirme que são da mesma data.`);
+      r.rec = Performance.reconciliar(r.composicao, dados);
       perf = r;
       escolhas.O1 = true;
       escolhas.O3 = Boolean(r.composicao);
@@ -252,11 +253,20 @@
     $("perf-ajuda").hidden = Boolean(perf);
     if (!perf) return;
     const P = perf.performance, p = (v) => (v > 0 ? "+" : "") + R.pct(v / 100);
-    $("perf-numeros").replaceChildren(...[
-      ["No ano (YTD)", p(P.ytd)], ["Último ano", p(P.ultimo_ano)],
-      ["Anualizado", p(P.anualizado)], [`Acumulado desde ${P.inicio}`, p(P.acumulado)],
-    ].map(([rot, v]) => el("div", {}, el("dt", { text: rot }), el("dd", { text: v }))));
-    $("perf-avisos").replaceChildren(...perf.avisos.map((t) => el("p", {}, el("span", { class: "pendente", text: t }))));
+    const medidas = [["No ano (YTD)", P.ytd], ["Último ano", P.ultimo_ano], ["Anualizado", P.anualizado],
+      [`Acumulado desde ${P.inicio}`, P.acumulado], ...(P.outras || []).map((o) => [o.rotulo, o.valor])]
+      .filter(([, v]) => v !== null && v !== undefined);
+    $("perf-numeros").replaceChildren(...medidas.map(([rot, v]) => el("div", {}, el("dt", { text: rot }), el("dd", { text: p(v) }))));
+    const rec = perf.rec, avisos = [...perf.avisos];
+    if (rec && rec.fora.length) {
+      const soma = rec.fora.reduce((a, f) => a + (f.valor || 0), 0);
+      const peso = rec.total_pdf ? ` (${R.pct(soma / rec.total_pdf)} do total do PDF)` : "";
+      avisos.unshift(`No PDF e não no Excel: ${rec.fora.map((f) => `${f.nome} (${f.grupo}, ${R.nf(f.valor || 0, 2)} €)`).join("; ")}${peso}. `
+        + "Fica fora dos cálculos do modelo (pesos, concentração, stress); o relatório assinala-o.");
+    }
+    if (rec && rec.so_no_excel.length)
+      avisos.push(`No Excel e não encontrado no PDF pelo nome: ${rec.so_no_excel.join("; ")}. Confirme.`);
+    $("perf-avisos").replaceChildren(...avisos.map((t) => el("p", {}, el("span", { class: "pendente", text: t }))));
     const g = P.graficos, figs = [["evolucao", "Evolução histórica da carteira"], ["acumulada", "Rentabilidade acumulada no período"]];
     $("perf-graficos").replaceChildren(...figs.filter(([k]) => g[k]).map(([k, t]) =>
       el("figure", {}, el("figcaption", { text: t }), el("img", { src: g[k].data, alt: t }))));
@@ -395,6 +405,7 @@
     if (!perf) return { ...dados.externos };
     const ext = { ...dados.externos, performance: perf.performance };
     if (perf.composicao) ext.composicao_ativos = { ...perf.composicao, fonte: perf.performance.fonte };
+    if (perf.rec && perf.rec.fora.length) ext.fora_da_analise = { linhas: perf.rec.fora, total_pdf: perf.rec.total_pdf };
     return ext;
   }
 
