@@ -50,13 +50,21 @@ usa `Posicoes.preencherModelo` com `origem: "simulacao"` (Instruções!D5 «… 
 ## Perfis do BiG (recebidos em 2026-12-10)
 
 Cinco perfis DMIF II com pontuação do questionário: Conservador 0–24, Moderado 25–41, Equilibrado 42–62,
-Dinâmico 63–83, Agressivo 84–117, e a descrição de cada um. Guardados fora do repositório. **O documento
-não define limites de alocação por classe**: a página não controla limites até o banco os indicar.
+Dinâmico 63–83, Agressivo 84–117, e a descrição de cada um. Guardados fora do repositório.
+**O perfil é indicativo** (confirmado em 2026-12-10): não impede nenhum produto nem classe (ex.: ações
+diretas num perfil conservador, se a equipa achar que faz sentido). A página mostra o perfil e a sua
+descrição como contexto; não bloqueia nem avisa por limites. O campo `limites` fica vazio.
+
+## Carteiras-modelo mudam ao longo do ano
+
+As carteiras do Fund Advisor, ETF Advisor, etc. são revistas durante o ano. Por isso não ficam fixas
+na página: são trazidas no momento da simulação (colar a tabela da ferramenta ou largar um ficheiro),
+com a data e a fonte, que aparecem no relatório. Formato a definir com exemplos reais.
 
 ## Em falta (pedido ao utilizador)
 
-1. Limites ou alocações indicativas por perfil, se existirem (ex.: ações mín./máx., risco SRI máximo).
-2. Carteiras-modelo por perfil: produto, ISIN e peso. Origem: Fund Advisor, ETF Advisor, etc.
+1. Exemplos das carteiras-modelo do Fund Advisor, ETF Advisor, etc. (print ou cópia da tabela), para
+   definir a leitura.
 3. Confirmação de compliance sobre o que o relatório da simulação pode mostrar.
 
 ## Próximos passos
