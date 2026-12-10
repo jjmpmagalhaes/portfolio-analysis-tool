@@ -2,6 +2,21 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Simulação: correções do primeiro teste no banco
+
+### Corrigido
+
+- Simulação sem linha de liquidez: a liquidez é um zero confirmado (Instruções!D8 «Saldos
+  fornecidos», D9 = 0). Antes ficava «Por confirmar» e a liquidez, a maior posição e o top 3
+  apareciam n.d.
+- Passo final do ecrã explícito: correr o prompt da IA para classificar os fundos antes de largar
+  o Excel na página (sem isso os fundos ficam «Não classificado»).
+
+### Verificado
+
+- `test_simulacao.py`: novo caso sem liquidez (recálculo sem erros, liquidez 0% confirmada,
+  maior posição 55%, 0 pendências críticas). `test_simular_ecra.py` sem alterações.
+
 ## 2026-12-10 — Simulação: ecrã «Simular carteira» (v1.5)
 
 ### Adicionado

@@ -23,13 +23,14 @@ MODELO = RAIZ / "MODELOS" / "Modelo_Diagnostico_Carteira_v11.3_RevPromptIA.xlsx"
 CONFIG = json.loads((RAIZ / "TESTES" / "FIXTURES" / "SIMULACAO_config_ficticia.json").read_text(encoding="utf-8"))
 RECALC = next(Path("/root/.claude/skills").rglob("xlsx/scripts/recalc.py"), None)
 
-JS = """async ([cfg, modelo]) => {
+# Como o ecrã: sem linha de liquidez, a liquidez da simulação é um zero confirmado (m.liquidez ?? 0).
+JS = """async ([cfg, modelo, linhas]) => {
   const pf = cfg.perfis.find((p) => p.id === "intermedio");
-  const sim = { total: 250000, linhas: cfg.carteiras_modelo.intermedio };
+  const sim = { total: 250000, linhas: linhas || cfg.carteiras_modelo.intermedio };
   const v = Simulacao.verificar(sim, pf), m = Simulacao.paraModelo(sim, pf);
   const out = await Posicoes.preencherModelo(Uint8Array.from(atob(modelo), (c) => c.charCodeAt(0)),
     { linhas: m.linhas, total: m.total, data_referencia: "2026-12-10" },
-    { codigo: "SIM001", liquidez: m.liquidez, data_referencia: "2026-12-10", origem: "simulacao" }, JSZip);
+    { codigo: "SIM001", liquidez: m.liquidez ?? 0, data_referencia: "2026-12-10", origem: "simulacao" }, JSZip);
   let s = ""; for (let i = 0; i < out.length; i += 0x8000) s += String.fromCharCode(...out.subarray(i, i + 0x8000));
   return { config: Simulacao.validarConfig(cfg), verificacao: v, ficheiro: btoa(s) };
 }"""
@@ -68,6 +69,27 @@ async def main():
     ver(d["concentracao"]["maior_posicao"]["peso"]["valor"] == 0.25, "maior posição 25%")
     ver("simulação ilustrativa" in (d["meta"]["referencia"]["valor"] or ""), "referência marcada como simulação ilustrativa")
     ver(d["pendencias"]["resumo"]["valor"].startswith("0 críticas"), "sem pendências críticas")
+
+    # Sem linha de liquidez: zero confirmado (D8 «Saldos fornecidos»), nunca «Por confirmar».
+    sem_liq = [{**l, "peso": w} for l, w in zip(
+        [l for l in CONFIG["carteiras_modelo"]["prudente"] if l["classe"] != "Liquidez"], (0.55, 0.35, 0.10))]
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        page = await b.new_page()
+        await page.goto(PAGINA.as_uri())
+        r = await page.evaluate(JS, [CONFIG, base64.b64encode(MODELO.read_bytes()).decode(), sem_liq])
+        await b.close()
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "SIM002_Modelo.xlsx"
+        f.write_bytes(base64.b64decode(r["ficheiro"]))
+        out = json.loads(subprocess.run([sys.executable, str(RECALC), str(f), "300"], capture_output=True, text=True).stdout)
+        ver(out.get("status") == "success" and out.get("total_errors") == 0, "sem liquidez: recálculo sem erros")
+        d = extrair(f)
+    cl = {c["rotulo"]: c for c in d["composicao"]["por_classe"]}
+    liq = cl.get("Liquidez", {})
+    ver(liq.get("peso") == 0 and liq.get("estado", "ok") == "ok", f"sem liquidez: liquidez 0% confirmada ({liq})")
+    ver(d["concentracao"]["maior_posicao"]["peso"]["valor"] == 0.55, "sem liquidez: maior posição 55%")
+    ver(d["pendencias"]["resumo"]["valor"].startswith("0 críticas"), f"sem liquidez: sem pendências críticas ({d['pendencias']['resumo']['valor']})")
     print("\nRESULTADO:", "tudo certo" if not falhas else f"{len(falhas)} falha(s)")
     return 1 if falhas else 0
 

@@ -172,7 +172,10 @@ um PowerPoint sem pedidos à rede.
   - [ ] Confirmar na plataforma os ISIN candidatos dos 12 fundos (classe que o banco usa).
   - [x] Ecrã «Simular carteira» na página (2026-12-10): perfil, montante, mistura regulável,
         produtos e percentagens editáveis, verificação e Excel da simulação (test_simular_ecra.py).
-  - [ ] Testar o ecrã no PC do banco.
+  - [x] Testar o ecrã no PC do banco (2026-12-10): Excel criado; faltava classificar os fundos
+        (passo da IA) e a liquidez ficava «Por confirmar» sem linha de liquidez (corrigido).
+  - [ ] Bases dos 12 fundos das carteiras-modelo na configuração do banco, escritas pela página
+        (sem passo da IA para as carteiras-modelo). Falta o ficheiro com os fundos classificados.
   - [ ] Relatório em modo simulação.
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados

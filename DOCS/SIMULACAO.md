@@ -88,6 +88,18 @@ realmente usada pelo banco) antes de uso com clientes.
 - Erros (`Simulacao.verificar`) bloqueiam o botão; os limites por perfil só geram avisos e só
   se existirem na configuração (o BiG não tem).
 - Excel: `<código>_Simulacao_<DDmmAAAA>.xlsx`, D5 «<código> · simulação ilustrativa».
+- Liquidez: a simulação define-a. Sem linha de liquidez, fica 0 confirmado (D8 «Saldos
+  fornecidos», D9 = 0), nunca «Por confirmar».
+- Os fundos que não estão nas bases do modelo têm de ser classificados pelo prompt da IA antes
+  de largar o Excel (o ecrã di-lo no passo final). Primeiro teste no banco (2026-12-10): sem esse
+  passo, 10 de 10 fundos ficaram «Não classificado», como esperado pela verificação de integridade.
+
+### Próxima melhoria: bases dos fundos das carteiras-modelo (automação)
+
+Os fundos das carteiras-modelo são sempre os mesmos 12. Plano: classificar os 12 uma vez com o
+prompt da IA, rever, e guardar as linhas da Base ativos e da Base Fundos ETF na configuração do
+banco (fora do repositório). A página escreve essas linhas no modelo ao criar a simulação, e a IA
+só é precisa para produtos acrescentados à mão. Pendente: o ficheiro com os 12 fundos classificados.
 - Teste: `APP/tests/test_simular_ecra.py`.
 
 ## Em falta (pedido ao utilizador)

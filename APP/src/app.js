@@ -540,7 +540,7 @@
       const data = $("sim-data").value || null;
       const bytes = await Posicoes.preencherModelo(new Uint8Array(await f.arrayBuffer()),
         { linhas: m.linhas, total: m.total, data_referencia: data },
-        { codigo, liquidez: m.liquidez, data_referencia: data, origem: "simulacao" }, JSZip);
+        { codigo, liquidez: m.liquidez ?? 0, data_referencia: data, origem: "simulacao" }, JSZip);
       const nome = Posicoes.nomeModelo(codigo).replace("_Modelo_", "_Simulacao_");
       descarregar(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), nome);
       $("sim-estado").textContent = `Excel criado: ${nome}. Veja as transferências do browser.`;
