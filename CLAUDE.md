@@ -141,5 +141,5 @@
 - Próximo passo: v1.5 simulação para clientes novos. Decisões em DOCS/SIMULACAO.md
   (Excel validado, carteiras-modelo por perfil DMIF II, total + %). Perfis e carteiras-modelo
   do banco ficam fora do repositório. Perfis do BiG recebidos (5, sem limites por classe), em
-  /home/claude/work/config_big/simulacao_big.json fora do repositório. Base feita (simulacao.js,
+  ficheiro de configuração fora do repositório (como o pacote de marca); pedir se faltar. Base feita (simulacao.js,
   test_simulacao.py). Faltam as carteiras-modelo, o ecrã e o relatório em modo simulação.
