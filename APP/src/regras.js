@@ -61,6 +61,7 @@
     { cod: "C5", nome: "Produto agrupado", regra: "Precisa da lista de produtos agrupados", externo: "produtos" },
     { cod: "O2", nome: "Cenário de stress", regra: "Quando o stress do modelo está calculado" },
     { cod: "O1", nome: "Performance", regra: "Precisa dos dados do extrato de rentabilidade", externo: "performance" },
+    { cod: "O3", nome: "Composição por ativo (extrato do banco)", regra: "Precisa da tabela por ativo do PDF de performance", externo: "composicao_ativos" },
   ];
   const FIXAS = ["Capa e índice", "Sumário executivo", "Enquadramento de mercado", "Visão geral", "Exposição",
     "Temas para a reunião", "Próximos passos", "Notas e disclaimer"];
@@ -69,6 +70,7 @@
     const s = { ...dados.derivados.seccoes_sugeridas };
     s.C5 = Boolean(externos.produtos && externos.produtos.length);
     s.O1 = Boolean(externos.performance);
+    s.O3 = Boolean(externos.composicao_ativos && externos.composicao_ativos.linhas && externos.composicao_ativos.linhas.length);
     s.O2 = dados.stress.total.estado === "ok";
     return s;
   }

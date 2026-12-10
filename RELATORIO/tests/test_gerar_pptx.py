@@ -163,3 +163,30 @@ def test_performance_com_graficos_do_pdf(tmp_path):
     assert "Rentabilidade acumulada no ano" not in txt[i]  # a série ilustrativa não aparece
     assert "A carteira rende +5,8% no ano e +4,9% ao ano desde 18/02/2025" in txt[i]
     assert "Rentabilidades e gráficos do relatório de performance do banco, posição a 09/12/2026, pelo método MWR (XIRR)." in txt[i]
+
+
+def test_composicao_por_ativo_do_pdf(tmp_path):
+    """Tabela por ativo do PDF de performance: vazio fica «—» (não zero), GBX aparece como GBP,
+    grupos e total a negrito, e mais de 14 linhas passam para um diapositivo de continuação."""
+    esperado = carregar("PERFORMANCE_ficticio_esperado.json")
+    ext = json.loads((EXE / "externos_DEMO_mista.json").read_text(encoding="utf-8"))
+    fonte = "relatório de performance do banco, posição a 09/12/2026"
+    ext["composicao_ativos"] = {"data_posicao": "2026-12-09", "fonte": fonte, "linhas": esperado["composicao"]}
+    f = gerar(carregar("DEMO_mista_contrato.json"), externos=ext, codigo="DEMO001", pasta=tmp_path)
+    prs, txt = textos(f)
+    i = next(n for n, t in enumerate(txt) if "Valia de preço" in t)
+    t = txt[i]
+    assert "Valias potenciais de €8.381: €8.446 de preço e −€65 de câmbio; €601 em juros e dividendos recebidos" in t
+    assert "GBP" in t and "GBX" not in t
+    assert "Depósitos à Ordem" in t and "8.250,00" in t and "—" in t
+    assert "Exemplo Tecnologia Global Holdings Class A" in t and "−1.124,80" in t and "107.180,80" in t
+    assert "Valor inicial (moeda)" not in t  # coluna vazia no extrato: não aparece
+    assert f"Valores em euros, do {fonte}." in t
+    assert "None" not in "\n".join(txt)
+
+    ext["composicao_ativos"]["linhas"] = esperado["composicao_longo"]
+    (tmp_path / "longo").mkdir()
+    f = gerar(carregar("DEMO_mista_contrato.json"), externos=ext, codigo="DEMO001", pasta=tmp_path / "longo")
+    _, txt = textos(f)
+    assert sum(1 for x in txt if "Valia de preço" in x) == 3
+    assert sum(1 for x in txt if "Composição por Ativo (cont.)" in x) == 2

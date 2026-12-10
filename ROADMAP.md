@@ -150,8 +150,11 @@ um PowerPoint sem pedidos à rede.
 - [x] Performance: ler o PDF de performance na página e usar os gráficos do banco no
       PowerPoint (Python e página iguais), com um PDF fictício do mesmo formato (2026-12-10).
   - [x] Testar no PC do banco com um PDF real (2026-12-10): leu e gerou o diapositivo.
-  - [ ] Por esclarecer: no PDF, o anualizado do Total da tabela por classe mostra o total
-        acumulado da tabela por ativo. A página usa a tabela por ativo e avisa.
+  - [x] Esclarecido (2026-12-10): o anualizado do Total da tabela por classe com o acumulado
+        é um erro comum destes extratos. A página usa a tabela por ativo, sem aviso.
+  - [x] Secção O3 «Composição por ativo», da tabela do PDF até Juros/Dividendos (pedido do
+        responsável), Python e página iguais (2026-12-10).
+  - [ ] Testar a O3 no PC do banco com um PDF real.
 - [ ] v1.5 Simulação para clientes novos (pedido do responsável, 2026-12-10): escolher
       produtos e pesos e gerar o relatório como proposta, marcado «Simulação ilustrativa».
       Junta-se à Fase 2. Confirmar o formato com compliance.

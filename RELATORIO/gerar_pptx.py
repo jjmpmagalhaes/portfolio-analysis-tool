@@ -400,6 +400,7 @@ class Relatorio:
         sug = dict(dados["derivados"]["seccoes_sugeridas"])
         sug["C5"] = bool(self.x.get("produtos"))
         sug["O1"] = bool(self.x.get("performance"))
+        sug["O3"] = bool((self.x.get("composicao_ativos") or {}).get("linhas"))
         sug["O2"] = dados["stress"]["total"]["estado"] == "ok"
         for c in incluir:
             sug[c] = True
@@ -1015,6 +1016,58 @@ class Relatorio:
         else:
             k.nota(s, f"Rentabilidades pelo método {P.get('metodo', 'MWR')}, do extrato de rentabilidade ({P.get('fonte', 'PDF')}). Não misturar com a variação face ao custo médio.")
 
+    def composicao_ativos(self):
+        """Tabela «Composição da carteira por ativo» do relatório de performance do banco, até Juros/Dividendos."""
+        k, A = self.k, self.x["composicao_ativos"]
+        total = next((l for l in A["linhas"] if l["tipo"] == "total"), {})
+        com_moeda = any(l.get("vi_moeda") is not None for l in A["linhas"])
+        campos = (["vi_moeda"] if com_moeda else []) + ["vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos"]
+        rotulos = {"vi_moeda": "Valor inicial (moeda)", "vi_eur": "Valor inicial", "va_eur": "Valor atual",
+                   "valia_cambial": "Valia cambial", "valia_preco": "Valia de preço", "juros_dividendos": "Juros e dividendos"}
+        w_nome = 12.2 - 0.75 - 1.35 * len(campos)
+        lim = 52 if w_nome >= 4 else 38
+
+        def cortar(n):
+            return n if len(n) <= lim else n[: lim - 1] + "…"
+
+        msg = "Valores por ativo do relatório de performance do banco"
+        if total.get("valia_cambial") is not None and total.get("valia_preco") is not None:
+            msg = (f"Valias potenciais de {eur(total['valia_cambial'] + total['valia_preco'])}: "
+                   f"{eur(total['valia_preco'])} de preço e {eur(total['valia_cambial'])} de câmbio")
+            if total.get("juros_dividendos"):
+                msg += f"; {eur(total['juros_dividendos'])} em juros e dividendos recebidos"
+        # Páginas de até 14 linhas; um grupo não fica sozinho no fim de uma página.
+        maximo, partes, atual = 14, [], []
+        for l in A["linhas"]:
+            if len(atual) == maximo:
+                if atual[-1]["tipo"] == "grupo":
+                    ultimo = atual.pop()
+                    partes.append(atual)
+                    atual = [ultimo]
+                else:
+                    partes.append(atual)
+                    atual = []
+            atual.append(l)
+        if atual:
+            partes.append(atual)
+        for n, parte in enumerate(partes):
+            s = k.base("Composição por Ativo (cont.)" if n else "Composição por Ativo", msg)
+            linhas, cores = [], {}
+            for i, l in enumerate(parte):
+                linhas.append(["Total" if l["tipo"] == "total" else cortar(l["nome"]),
+                               moeda_cliente(l["moeda"]) if l.get("moeda") else ""]
+                              + ["—" if l.get(c) is None else nf(l[c], 2) for c in campos])
+                if l["tipo"] != "ativo":
+                    cores[("bold", i)] = True
+                for c in ("valia_cambial", "valia_preco"):
+                    if l.get(c):
+                        cores[(i, 2 + campos.index(c))] = self.C["positivo"] if l[c] > 0 else self.C["negativo"]
+            rh = min(0.4, 5.0 / (len(parte) + 2))
+            k.tabela(s, 0.6, 1.7, 12.2, ["Ativo", "Moeda"] + [rotulos[c] for c in campos], linhas,
+                     [w_nome, 0.75] + [1.35] * len(campos), ["l", "l"] + ["r"] * len(campos), fs=10, rh=rh, cores=cores)
+            k.nota(s, f"Valores em euros, do {A['fonte']}. Valia potencial = valor atual − valor inicial (câmbio da liquidação "
+                      "de cada lote): não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR.")
+
     def temas(self):
         k, d = self.k, self.d
         temas = self.temas_sugeridos()
@@ -1102,6 +1155,8 @@ class Relatorio:
         itens = ["Sumário Executivo", "Enquadramento de Mercado", "Análise de Carteira"]
         if self.sec.get("O1"):
             itens.append("Performance da Carteira")
+        elif self.sec.get("O3"):
+            itens.append("Composição por Ativo")
         itens += ["Temas para a Reunião", "Próximos Passos"]
         self.capa()
         self.indice(itens)
@@ -1115,6 +1170,8 @@ class Relatorio:
                 fn()
         if self.sec.get("O1"):
             self.performance()
+        if self.sec.get("O3"):
+            self.composicao_ativos()
         self.temas()
         self.proximos()
         self.notas()

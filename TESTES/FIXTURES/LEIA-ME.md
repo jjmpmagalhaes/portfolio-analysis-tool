@@ -25,11 +25,13 @@ instrumentos públicos; a última linha tem um ISIN com o dígito de controlo er
 propósito. As ligações usam `exemplo.invalid` e `clientId=000000`, para testar que a
 página as retira. Usada por `APP/tests/test_posicoes.py` e `APP/tests/test_colar_ecra.py`.
 
-## PERFORMANCE_ficticio.pdf e PERFORMANCE_ficticio_divergente.pdf
+## PERFORMANCE_ficticio.pdf, PERFORMANCE_ficticio_divergente.pdf e PERFORMANCE_ficticio_longo.pdf
 
 Relatórios de performance fictícios no formato do banco (12 páginas, A4 horizontal), criados por
 `criar_performance_ficticio.py` (reportlab e matplotlib). Cliente, conta e números inventados.
 Os valores esperados estão em `PERFORMANCE_ficticio_esperado.json`. A versão «divergente» repete o
 que se viu nos PDF reais: o «Anualizado» do Total da tabela por classe mostra o total acumulado.
+Todos têm a tabela «Composição da carteira por ativo» (pág. 3), com grupos, nomes em duas linhas, GBX e
+células vazias; na versão «longo» a tabela ocupa duas páginas e tem PPR e plataformas só com valor atual.
 Usados por `APP/tests/test_performance.py`, `APP/tests/comparar_pptx.py` e pelo teste Python.
 Formato em [DOCS/FORMATO_PDF_PERFORMANCE.md](../../DOCS/FORMATO_PDF_PERFORMANCE.md).

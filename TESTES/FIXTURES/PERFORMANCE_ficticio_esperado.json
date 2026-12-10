@@ -32,5 +32,439 @@
  "graficos": [
   "evolucao",
   "acumulada"
+ ],
+ "composicao": [
+  {
+   "tipo": "grupo",
+   "nome": "Liquidez",
+   "moeda": null,
+   "vi_eur": null,
+   "va_eur": 8250.0,
+   "valia_cambial": null,
+   "valia_preco": null,
+   "juros_dividendos": null
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Depósitos à Ordem",
+   "moeda": "EUR",
+   "vi_eur": null,
+   "va_eur": 8250.0,
+   "valia_cambial": null,
+   "valia_preco": null,
+   "juros_dividendos": null
+  },
+  {
+   "tipo": "grupo",
+   "nome": "Ações",
+   "moeda": null,
+   "vi_eur": 35400.0,
+   "va_eur": 41000.8,
+   "valia_cambial": -65.1,
+   "valia_preco": 5665.9,
+   "juros_dividendos": 151.3
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Tecnologia Global Holdings Class A",
+   "moeda": "USD",
+   "vi_eur": 20000.0,
+   "va_eur": 26480.5,
+   "valia_cambial": -310.2,
+   "valia_preco": 6790.7,
+   "juros_dividendos": 112.4
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Energia PLC",
+   "moeda": "GBX",
+   "vi_eur": 15400.0,
+   "va_eur": 14520.3,
+   "valia_cambial": 245.1,
+   "valia_preco": -1124.8,
+   "juros_dividendos": 38.9
+  },
+  {
+   "tipo": "grupo",
+   "nome": "Obrigações",
+   "moeda": null,
+   "vi_eur": 30150.0,
+   "va_eur": 30870.0,
+   "valia_cambial": 0.0,
+   "valia_preco": 720.0,
+   "juros_dividendos": 450.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Obrigação 3% 2029",
+   "moeda": "EUR",
+   "vi_eur": 30150.0,
+   "va_eur": 30870.0,
+   "valia_cambial": 0.0,
+   "valia_preco": 720.0,
+   "juros_dividendos": 450.0
+  },
+  {
+   "tipo": "grupo",
+   "nome": "Fundos",
+   "moeda": null,
+   "vi_eur": 25000.0,
+   "va_eur": 27060.0,
+   "valia_cambial": 0.0,
+   "valia_preco": 2060.0,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "FUNDO EXEMPLO GLOBAL \"A\" (EUR) ACC",
+   "moeda": "EUR",
+   "vi_eur": 25000.0,
+   "va_eur": 27060.0,
+   "valia_cambial": 0.0,
+   "valia_preco": 2060.0,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "total",
+   "nome": "TOTAL",
+   "moeda": null,
+   "vi_eur": 90550.0,
+   "va_eur": 107180.8,
+   "valia_cambial": -65.1,
+   "valia_preco": 8445.9,
+   "juros_dividendos": 601.3
+  }
+ ],
+ "composicao_longo": [
+  {
+   "tipo": "grupo",
+   "nome": "Plano Poupança Reforma",
+   "moeda": null,
+   "vi_eur": null,
+   "va_eur": 59650.85,
+   "valia_cambial": null,
+   "valia_preco": null,
+   "juros_dividendos": null
+  },
+  {
+   "tipo": "ativo",
+   "nome": "PPR Exemplo Ações",
+   "moeda": "EUR",
+   "vi_eur": null,
+   "va_eur": 41250.75,
+   "valia_cambial": null,
+   "valia_preco": null,
+   "juros_dividendos": null
+  },
+  {
+   "tipo": "ativo",
+   "nome": "PPR Exemplo Rendimento",
+   "moeda": "EUR",
+   "vi_eur": null,
+   "va_eur": 18400.1,
+   "valia_cambial": null,
+   "valia_preco": null,
+   "juros_dividendos": null
+  },
+  {
+   "tipo": "grupo",
+   "nome": "Plataformas",
+   "moeda": null,
+   "vi_eur": null,
+   "va_eur": 5120.4,
+   "valia_cambial": null,
+   "valia_preco": null,
+   "juros_dividendos": null
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Plataforma Exemplo Trade",
+   "moeda": "EUR",
+   "vi_eur": null,
+   "va_eur": 5120.4,
+   "valia_cambial": null,
+   "valia_preco": null,
+   "juros_dividendos": null
+  },
+  {
+   "tipo": "grupo",
+   "nome": "Ações",
+   "moeda": null,
+   "vi_eur": 191750.0,
+   "va_eur": 191712.85,
+   "valia_cambial": -37.15,
+   "valia_preco": 0.0,
+   "juros_dividendos": 384.15
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 01 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 4250.0,
+   "va_eur": 3790.15,
+   "valia_cambial": -37.15,
+   "valia_preco": -422.7,
+   "juros_dividendos": 9.85
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 02 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 4500.0,
+   "va_eur": 4288.65,
+   "valia_cambial": 0.0,
+   "valia_preco": -211.35,
+   "juros_dividendos": 19.7
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 03 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 4750.0,
+   "va_eur": 4787.15,
+   "valia_cambial": 37.15,
+   "valia_preco": 0.0,
+   "juros_dividendos": 29.55
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 04 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 5000.0,
+   "va_eur": 5285.65,
+   "valia_cambial": 74.3,
+   "valia_preco": 211.35,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 05 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 5250.0,
+   "va_eur": 5598.4,
+   "valia_cambial": -74.3,
+   "valia_preco": 422.7,
+   "juros_dividendos": 9.85
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 06 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 5500.0,
+   "va_eur": 6096.9,
+   "valia_cambial": -37.15,
+   "valia_preco": 634.05,
+   "juros_dividendos": 19.7
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 07 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 5750.0,
+   "va_eur": 5115.95,
+   "valia_cambial": 0.0,
+   "valia_preco": -634.05,
+   "juros_dividendos": 29.55
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 08 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 6000.0,
+   "va_eur": 5614.45,
+   "valia_cambial": 37.15,
+   "valia_preco": -422.7,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 09 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 6250.0,
+   "va_eur": 6112.95,
+   "valia_cambial": 74.3,
+   "valia_preco": -211.35,
+   "juros_dividendos": 9.85
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 10 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 6500.0,
+   "va_eur": 6425.7,
+   "valia_cambial": -74.3,
+   "valia_preco": 0.0,
+   "juros_dividendos": 19.7
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 11 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 6750.0,
+   "va_eur": 6924.2,
+   "valia_cambial": -37.15,
+   "valia_preco": 211.35,
+   "juros_dividendos": 29.55
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 12 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 7000.0,
+   "va_eur": 7422.7,
+   "valia_cambial": 0.0,
+   "valia_preco": 422.7,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 13 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 7250.0,
+   "va_eur": 7921.2,
+   "valia_cambial": 37.15,
+   "valia_preco": 634.05,
+   "juros_dividendos": 9.85
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 14 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 7500.0,
+   "va_eur": 6940.25,
+   "valia_cambial": 74.3,
+   "valia_preco": -634.05,
+   "juros_dividendos": 19.7
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 15 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 7750.0,
+   "va_eur": 7253.0,
+   "valia_cambial": -74.3,
+   "valia_preco": -422.7,
+   "juros_dividendos": 29.55
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 16 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 8000.0,
+   "va_eur": 7751.5,
+   "valia_cambial": -37.15,
+   "valia_preco": -211.35,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 17 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 8250.0,
+   "va_eur": 8250.0,
+   "valia_cambial": 0.0,
+   "valia_preco": 0.0,
+   "juros_dividendos": 9.85
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 18 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 8500.0,
+   "va_eur": 8748.5,
+   "valia_cambial": 37.15,
+   "valia_preco": 211.35,
+   "juros_dividendos": 19.7
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 19 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 8750.0,
+   "va_eur": 9247.0,
+   "valia_cambial": 74.3,
+   "valia_preco": 422.7,
+   "juros_dividendos": 29.55
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 20 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 9000.0,
+   "va_eur": 9559.75,
+   "valia_cambial": -74.3,
+   "valia_preco": 634.05,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 21 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 9250.0,
+   "va_eur": 8578.8,
+   "valia_cambial": -37.15,
+   "valia_preco": -634.05,
+   "juros_dividendos": 9.85
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 22 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 9500.0,
+   "va_eur": 9077.3,
+   "valia_cambial": 0.0,
+   "valia_preco": -422.7,
+   "juros_dividendos": 19.7
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 23 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 9750.0,
+   "va_eur": 9575.8,
+   "valia_cambial": 37.15,
+   "valia_preco": -211.35,
+   "juros_dividendos": 29.55
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 24 (fictício)",
+   "moeda": "USD",
+   "vi_eur": 10000.0,
+   "va_eur": 10074.3,
+   "valia_cambial": 74.3,
+   "valia_preco": 0.0,
+   "juros_dividendos": 0.0
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 25 (fictício)",
+   "moeda": "EUR",
+   "vi_eur": 10250.0,
+   "va_eur": 10387.05,
+   "valia_cambial": -74.3,
+   "valia_preco": 211.35,
+   "juros_dividendos": 9.85
+  },
+  {
+   "tipo": "ativo",
+   "nome": "Exemplo Ação 26 (fictício)",
+   "moeda": "GBX",
+   "vi_eur": 10500.0,
+   "va_eur": 10885.55,
+   "valia_cambial": -37.15,
+   "valia_preco": 422.7,
+   "juros_dividendos": 19.7
+  },
+  {
+   "tipo": "total",
+   "nome": "TOTAL",
+   "moeda": null,
+   "vi_eur": 191750.0,
+   "va_eur": 256484.1,
+   "valia_cambial": -37.15,
+   "valia_preco": 0.0,
+   "juros_dividendos": 384.15
+  }
  ]
 }

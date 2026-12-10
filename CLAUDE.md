@@ -132,5 +132,8 @@
   classes e os gráficos do banco no diapositivo, Python e página iguais. Formato em
   DOCS/FORMATO_PDF_PERFORMANCE.md. Fonte das medidas: linha TOTAL da tabela por ativo.
   Testado no banco com um PDF real em 2026-12-10 (funcionou). Ajustes visuais ficam
-  para o acabamento final (ROADMAP).
+  para o acabamento final (ROADMAP). O «Anualizado» do Total por classe = acumulado é um
+  erro conhecido do extrato (sem aviso).
+- Secção O3 «Composição por ativo» (tabela da pág. 3 do PDF até Juros/Dividendos) feita em
+  2026-12-10, Python e página iguais. Falta testar no banco.
 - Próximo passo: v1.5 simulação para clientes novos (ROADMAP), ligada à Fase 2.

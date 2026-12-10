@@ -219,6 +219,7 @@
   $("retirar-pdf").addEventListener("click", () => {
     perf = null;
     escolhas.O1 = false;
+    escolhas.O3 = false;
     desenharPerformance();
     desenharSeccoes();
   });
@@ -235,6 +236,7 @@
         r.avisos.unshift(`O PDF é de ${dataPt(pos)} e o Excel de ${dataPt(ref)}. Confirme que são da mesma data.`);
       perf = r;
       escolhas.O1 = true;
+      escolhas.O3 = Boolean(r.composicao);
       desenharPerformance();
       desenharSeccoes();
     } catch (err) {
@@ -258,6 +260,12 @@
     const g = P.graficos, figs = [["evolucao", "Evolução histórica da carteira"], ["acumulada", "Rentabilidade acumulada no período"]];
     $("perf-graficos").replaceChildren(...figs.filter(([k]) => g[k]).map(([k, t]) =>
       el("figure", {}, el("figcaption", { text: t }), el("img", { src: g[k].data, alt: t }))));
+    const comp = perf.composicao;
+    const ativos = comp ? comp.linhas.filter((l) => l.tipo === "ativo").length : 0;
+    const tot = comp ? comp.linhas.find((l) => l.tipo === "total") : null;
+    $("perf-composicao").textContent = comp
+      ? `Composição por ativo: ${ativos} ativos, valor atual de ${tot && tot.va_eur !== null ? R.nf(tot.va_eur, 2) + " €" : "valor por confirmar"}. Disponível como secção do relatório.`
+      : "";
     $("perf-origem").textContent = `Lido do ${P.fonte}. Método: ${P.metodo}. O nome e a conta do PDF não são lidos.`;
   }
 
@@ -384,7 +392,10 @@
   // ---------- gerar e guardar ----------
 
   function externosBase() {
-    return perf ? { ...dados.externos, performance: perf.performance } : { ...dados.externos };
+    if (!perf) return { ...dados.externos };
+    const ext = { ...dados.externos, performance: perf.performance };
+    if (perf.composicao) ext.composicao_ativos = { ...perf.composicao, fonte: perf.performance.fonte };
+    return ext;
   }
 
   function externosAtuais() {

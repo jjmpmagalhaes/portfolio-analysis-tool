@@ -2,6 +2,26 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Composição por ativo do PDF de performance (secção O3)
+
+### Adicionado
+
+- A página lê a tabela «Composição da carteira por ativo» do PDF de performance (até à coluna
+  Juros/Dividendos), também quando continua noutra página, e confirma as somas por grupo e o TOTAL.
+- Secção opcional O3 «Composição por ativo» no PowerPoint (Python e página), sugerida quando o PDF
+  tem a tabela. Pedido do responsável.
+- PDF fictício com a tabela (`PERFORMANCE_ficticio.pdf`) e versão longa (`PERFORMANCE_ficticio_longo.pdf`).
+
+### Alterado
+
+- O «Anualizado» do Total da tabela por classe igual ao acumulado é um erro conhecido destes extratos
+  (confirmado pelo responsável): a página usa a tabela por ativo sem aviso.
+
+### Verificado
+
+- `test_performance.py`, teste Python novo e `comparar_pptx.py` (1 e 3 diapositivos de composição): iguais.
+- Os dois PDF reais lidos localmente: linhas iguais a uma leitura independente, somas certas, sem avisos.
+
 ## 2026-12-10 — PDF de performance na página
 
 ### Adicionado

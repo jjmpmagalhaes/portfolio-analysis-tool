@@ -706,6 +706,52 @@
         : `Rentabilidades pelo método ${P.metodo || "MWR"}, do extrato de rentabilidade (${P.fonte || "PDF"}). Não misturar com a variação face ao custo médio.`);
     }
 
+    composicao_ativos() {
+      // Tabela «Composição da carteira por ativo» do relatório de performance do banco, até Juros/Dividendos.
+      const k = this.k, A = this.x.composicao_ativos;
+      const total = A.linhas.find((l) => l.tipo === "total") || {};
+      const v = (x) => (x === null || x === undefined ? null : x);
+      const comMoeda = A.linhas.some((l) => v(l.vi_moeda) !== null);
+      const campos = [...(comMoeda ? ["vi_moeda"] : []), "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos"];
+      const rotulos = { vi_moeda: "Valor inicial (moeda)", vi_eur: "Valor inicial", va_eur: "Valor atual", valia_cambial: "Valia cambial",
+        valia_preco: "Valia de preço", juros_dividendos: "Juros e dividendos" };
+      const wNome = 12.2 - 0.75 - 1.35 * campos.length, lim = wNome >= 4 ? 52 : 38;
+      const cortar = (n) => (n.length <= lim ? n : n.slice(0, lim - 1) + "…");
+      let msg = "Valores por ativo do relatório de performance do banco";
+      if (v(total.valia_cambial) !== null && v(total.valia_preco) !== null) {
+        msg = `Valias potenciais de ${eur(total.valia_cambial + total.valia_preco)}: ${eur(total.valia_preco)} de preço e ${eur(total.valia_cambial)} de câmbio`;
+        if (v(total.juros_dividendos)) msg += `; ${eur(total.juros_dividendos)} em juros e dividendos recebidos`;
+      }
+      // Páginas de até 14 linhas; um grupo não fica sozinho no fim de uma página.
+      const MAX = 14, partes = [];
+      let atual = [];
+      for (const l of A.linhas) {
+        if (atual.length === MAX) {
+          const ultimo = atual[atual.length - 1];
+          if (ultimo.tipo === "grupo") { atual.pop(); partes.push(atual); atual = [ultimo]; } else { partes.push(atual); atual = []; }
+        }
+        atual.push(l);
+      }
+      if (atual.length) partes.push(atual);
+      partes.forEach((parte, n) => {
+        const s = k.base(n ? "Composição por Ativo (cont.)" : "Composição por Ativo", msg);
+        const linhas = [], cores = {};
+        parte.forEach((l, i) => {
+          linhas.push([l.tipo === "total" ? "Total" : cortar(l.nome), l.moeda ? moedaCliente(l.moeda) : "",
+            ...campos.map((c) => (v(l[c]) === null ? "—" : nf(l[c], 2)))]);
+          if (l.tipo !== "ativo") cores[`bold,${i}`] = true;
+          ["valia_cambial", "valia_preco"].forEach((c) => {
+            if (v(l[c])) cores[`${i},${2 + campos.indexOf(c)}`] = l[c] > 0 ? this.C.positivo : this.C.negativo;
+          });
+        });
+        const rh = Math.min(0.4, 5.0 / (parte.length + 2));
+        k.tabela(s, 0.6, 1.7, 12.2, ["Ativo", "Moeda", ...campos.map((c) => rotulos[c])], linhas,
+          [wNome, 0.75, ...campos.map(() => 1.35)], { alinhar: ["l", "l", ...campos.map(() => "r")], cores, fs: 10, rh });
+        k.nota(s, `Valores em euros, do ${A.fonte}. Valia potencial = valor atual − valor inicial (câmbio da liquidação de cada lote): `
+          + "não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR.");
+      });
+    }
+
     temas() {
       const k = this.k;
       const temas = this.temas_sugeridos();
@@ -794,6 +840,7 @@
     construir() {
       const itens = ["Sumário Executivo", "Enquadramento de Mercado", "Análise de Carteira"];
       if (this.sec.O1) itens.push("Performance da Carteira");
+      else if (this.sec.O3) itens.push("Composição por Ativo");
       itens.push("Temas para a Reunião", "Próximos Passos");
       this.capa();
       this.indice(itens);
@@ -804,6 +851,7 @@
       for (const [cod, fn] of [["C4", "concentracao"], ["C1", "acionista"], ["C2", "obrig_fundos"], ["C3", "obrig_diretas"], ["C5", "produtos"], ["O2", "stress"]])
         if (this.sec[cod]) this[fn]();
       if (this.sec.O1) this.performance();
+      if (this.sec.O3) this.composicao_ativos();
       this.temas();
       this.proximos();
       this.notas();

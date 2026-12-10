@@ -6,7 +6,9 @@ Grava também os valores esperados, para testar a leitura com resultado conhecid
 
     PERFORMANCE_ficticio.pdf             tabelas coerentes entre si
     PERFORMANCE_ficticio_divergente.pdf  a tabela por classe mostra, na coluna «Anualizado»,
-                                         o valor total (caso visto num extrato real)
+                                         o valor total (erro conhecido destes extratos)
+    PERFORMANCE_ficticio_longo.pdf       a composição por ativo ocupa duas páginas, com linhas
+                                         que só têm o valor atual (PPR, plataformas)
 
 Uso: python TESTES/FIXTURES/criar_performance_ficticio.py
 """
@@ -42,6 +44,45 @@ ATIVOS = [  # nome, YTD, último ano, anualizado, total (None = em branco)
     ("Fundos", 4.10, 4.60, 3.80, 7.25),
     ("Fundo Exemplo Global Acc", 4.10, 4.60, 3.80, 7.25),
 ]
+
+# Composição por ativo (pág. 3): grupo -> [(nome, moeda, VI EUR, VA EUR, valia cambial, valia preço, juros)].
+# Nomes com «|» ocupam duas linhas, como no extrato real. None = célula em branco.
+COMPOSICAO = {
+    "Liquidez": [("Depósitos à Ordem", "EUR", None, 8250.00, None, None, None)],
+    "Ações": [("Exemplo Tecnologia Global Holdings|Class A", "USD", 20000.00, 26480.50, -310.20, 6790.70, 112.40),
+              ("Exemplo Energia PLC", "GBX", 15400.00, 14520.30, 245.10, -1124.80, 38.90)],
+    "Obrigações": [("Exemplo Obrigação 3% 2029", "EUR", 30150.00, 30870.00, 0.00, 720.00, 450.00)],
+    "Fundos": [('FUNDO EXEMPLO GLOBAL|"A" (EUR) ACC', "EUR", 25000.00, 27060.00, 0.00, 2060.00, 0.00)],
+}
+
+
+def composicao_longa():
+    acoes = []
+    for i in range(1, 27):
+        vi = 4000.00 + 250 * i
+        cambio, preco = round(((i % 5) - 2) * 37.15, 2), round(((i % 7) - 3) * 211.35, 2)
+        acoes.append((f"Exemplo Ação {i:02d} (fictício)", ("USD", "EUR", "GBX")[i % 3], vi,
+                      round(vi + cambio + preco, 2), cambio, preco, round((i % 4) * 9.85, 2)))
+    return {
+        "Plano Poupança Reforma": [("PPR Exemplo Ações", "EUR", None, 41250.75, None, None, None),
+                                   ("PPR Exemplo Rendimento", "EUR", None, 18400.10, None, None, None)],
+        "Plataformas": [("Plataforma Exemplo Trade", "EUR", None, 5120.40, None, None, None)],
+        "Ações": acoes,
+    }
+
+
+def linhas_composicao(comp):
+    """Linhas da tabela com subtotais e TOTAL calculados: [(tipo, nome, moeda, vi, va, cambio, preco, juros)]."""
+    def soma(rows, i):
+        vs = [r[i] for r in rows if r[i] is not None]
+        return round(sum(vs), 2) if vs else None
+    out, todos = [], []
+    for grupo, rows in comp.items():
+        out.append(("grupo", grupo, None) + tuple(soma(rows, i) for i in range(2, 7)))
+        out += [("ativo",) + r for r in rows]
+        todos += rows
+    out.append(("total", "TOTAL", None) + tuple(soma(todos, i) for i in range(2, 7)))
+    return out
 
 
 def num(v, pctg=False):
@@ -94,7 +135,61 @@ def tabela(c, y, cabecalhos, xs, linhas, negrito=("Total", "TOTAL")):
     return y
 
 
-def criar(destino, divergente=False):
+# Colunas da composição por ativo: (cabeçalho em linhas, centro x). As células numéricas são
+# alinhadas à direita, ligeiramente à direita do centro do cabeçalho, como no extrato real.
+COLS = [(["Valor Inicial", "(Moeda)"], 205), (["Valor Inicial", "(EUR)"], 275), (["Valor Atual (EUR)"], 345),
+        (["Cambiais"], 415), (["Preço"], 485), (["(B)", "Juros/Dividendos", "Recebidos"], 555),
+        (["(C) Juros", "Corridos*"], 625), (["Somatório", "(A)+(B)+(C)"], 695), (["Rentabilidade**", "% Total"], 765)]
+TOPO, FUNDO, PASSO = H - 160, 90, 16
+
+
+def pagina_composicao(c, pagina, total):
+    cabecalho(c, pagina, total)
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(40, H - 70, "COMPOSIÇÃO DA CARTEIRA POR ATIVO A " + POSICAO)
+    c.setFont("Helvetica", 8)
+    c.drawCentredString(450, H - 100, "(A) Valias Potenciais (EUR)")
+    c.drawCentredString(95, H - 118, "Ativo")
+    c.drawCentredString(165, H - 118, "Moeda")
+    for textos, x in COLS:
+        for j, t in enumerate(textos):
+            c.drawCentredString(x, H - 118 - 10 * j, t)
+
+
+def composicao(c, comp, primeira, total_paginas):
+    """Desenha a tabela a partir da página `primeira`; devolve o número de páginas usadas."""
+    pagina, y = primeira, TOPO
+    pagina_composicao(c, pagina, total_paginas)
+    for tipo, nome, moeda, vi, va, cambio, preco, juros in linhas_composicao(comp):
+        partes = nome.split("|")
+        if y - PASSO * (len(partes) - 1) < FUNDO:
+            c.showPage()
+            pagina, y = pagina + 1, TOPO
+            pagina_composicao(c, pagina, total_paginas)
+        c.setFont("Helvetica" if tipo == "ativo" else "Helvetica-Bold", 8)
+        c.drawString(32 if tipo == "total" else 40, y, partes[0])
+        if moeda:
+            c.drawString(155, y, moeda)
+        soma = None if cambio is None else round(cambio + preco + (juros or 0), 2)
+        rent = "--" if vi is None else num(100 * soma / vi, True)
+        for v, (_, x) in zip([None, vi, va, cambio, preco, juros, None, soma], COLS):
+            if v is not None:
+                c.drawRightString(x + 30, y, num(v))
+        c.drawRightString(COLS[8][1] + 30, y, rent)
+        for extra in partes[1:]:
+            y -= 11
+            c.setFont("Helvetica", 8)
+            c.drawString(40, y, extra)
+        y -= PASSO
+    c.setFont("Helvetica", 7)
+    c.drawString(40, y - 4, "O Valor Inicial corresponde ao valor líquido dos ativos atualmente em carteira (texto fictício).")
+    c.drawString(40, y - 14, "* Os Juros Corridos (C) correspondem aos juros corridos a receber (texto fictício).")
+    return pagina - primeira + 1
+
+
+def criar(destino, divergente=False, comp=COMPOSICAO):
+    extra = 1 if comp is not COMPOSICAO else 0  # a versão longa usa duas páginas na composição
+    n = 12 + extra
     c = canvas.Canvas(str(destino), pagesize=(W, H))
     c.setTitle("Relatório de performance (fictício)")
     # 1. Capa (o nome e a conta são ignorados pela página)
@@ -110,17 +205,26 @@ def criar(destino, divergente=False):
         c.drawString(80, y - 14, val)
         y -= 36
     c.showPage()
-    # 2-4. Composição e montantes (não lidos)
-    for p, titulo in [(2, "COMPOSIÇÃO DA CARTEIRA"), (3, "COMPOSIÇÃO DA CARTEIRA POR ATIVO A " + POSICAO),
-                      (4, "PERFORMANCE DA CARTEIRA (VÁRIOS PRAZOS)")]:
-        cabecalho(c, p)
-        c.setFont("Helvetica-Bold", 12)
-        c.drawString(40, H - 70, titulo)
-        c.showPage()
+    # 2. Composição (não lida). Tem «ALOCAÇÃO POR CLASSE DE ATIVO», como o extrato real.
+    cabecalho(c, 2, n)
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(40, H - 70, "COMPOSIÇÃO DA CARTEIRA")
+    c.drawString(450, H - 95, "ALOCAÇÃO POR CLASSE DE ATIVO")
+    c.showPage()
+    # 3. Composição por ativo (lida até à coluna Juros/Dividendos)
+    usadas = composicao(c, comp, 3, n)
+    assert usadas == 1 + extra, usadas
+    c.showPage()
+    p0 = 3 + usadas
+    # 4. Montantes por período (não lidos)
+    cabecalho(c, p0, n)
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(40, H - 70, "PERFORMANCE DA CARTEIRA (VÁRIOS PRAZOS)")
+    c.showPage()
     # 5-6. Gráficos (imagens)
-    for p, titulo, tipo in [(5, "EVOLUÇÃO HISTÓRICA DA CARTEIRA", "evolucao"),
-                            (6, f"RENTABILIDADE ACUMULADA NO PERÍODO DE {INICIO} A {FIM}", "acumulada")]:
-        cabecalho(c, p)
+    for p, titulo, tipo in [(5 + extra, "EVOLUÇÃO HISTÓRICA DA CARTEIRA", "evolucao"),
+                            (6 + extra, f"RENTABILIDADE ACUMULADA NO PERÍODO DE {INICIO} A {FIM}", "acumulada")]:
+        cabecalho(c, p, n)
         c.setFont("Helvetica-Bold", 12)
         c.drawString(40, H - 70, titulo)
         c.drawImage(grafico(tipo), 40, H - 400, width=760, height=245)
@@ -128,7 +232,7 @@ def criar(destino, divergente=False):
         c.drawString(40, H - 420, "O gráfico apresenta valores fictícios. A rentabilidade é calculada segundo o método MWR.")
         c.showPage()
     # 7. Por classe de ativo
-    cabecalho(c, 7)
+    cabecalho(c, 7 + extra, n)
     c.setFont("Helvetica-Bold", 12)
     c.drawString(40, H - 70, "RENTABILIDADE DA CARTEIRA POR CLASSE DE ATIVO E PERÍODO (%)")
     linhas = [[k, num(a), num(b), num(cc)] for k, (a, b, cc) in CLASSES.items()]
@@ -140,7 +244,7 @@ def criar(destino, divergente=False):
     c.drawString(40, y - 6, f"* Período completo desde {INICIO} a {FIM}")
     c.showPage()
     # 8. Por ativo (a linha TOTAL tem as quatro medidas)
-    cabecalho(c, 8)
+    cabecalho(c, 8 + extra, n)
     c.setFont("Helvetica-Bold", 12)
     c.drawString(40, H - 70, "RENTABILIDADE DA CARTEIRA POR ATIVO E PERÍODO (%)")
     linhas = [[n, num(a), num(b), num(cc), num(d)] for n, a, b, cc, d in ATIVOS]
@@ -154,7 +258,7 @@ def criar(destino, divergente=False):
     # 9-12. Montantes, movimentos e notas (não lidos)
     for p, titulo in [(9, "RENTABILIDADE DA CARTEIRA POR ATIVO E PERÍODO (MONTANTE)"), (10, "MOVIMENTOS"),
                       (11, "NOTAS INFORMATIVAS"), (12, "NOTAS INFORMATIVAS")]:
-        cabecalho(c, p)
+        cabecalho(c, p + extra, n)
         c.setFont("Helvetica-Bold", 12)
         c.drawString(40, H - 70, titulo)
         c.showPage()
@@ -164,14 +268,22 @@ def criar(destino, divergente=False):
 def main():
     criar(PASTA / "PERFORMANCE_ficticio.pdf")
     criar(PASTA / "PERFORMANCE_ficticio_divergente.pdf", divergente=True)
+    longa = composicao_longa()
+    criar(PASTA / "PERFORMANCE_ficticio_longo.pdf", comp=longa)
+
+    def esperado_comp(comp):
+        chaves = ("tipo", "nome", "moeda", "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos")
+        return [dict(zip(chaves, (t, n.replace("|", " "), m, *vs))) for t, n, m, *vs in linhas_composicao(comp)]
     esperado = {
         "data_posicao": "2026-12-09", "inicio": "2025-02-18", "fim": "2026-12-09", "metodo": "MWR (XIRR)",
         "ytd": TOTAL["ytd"], "ultimo_ano": TOTAL["ultimo_ano"], "anualizado": TOTAL["anualizado"],
         "acumulado": TOTAL["acumulado"], "classes": {k: list(v) for k, v in CLASSES.items()},
         "graficos": ["evolucao", "acumulada"],
+        "composicao": esperado_comp(COMPOSICAO),
+        "composicao_longo": esperado_comp(longa),
     }
     (PASTA / "PERFORMANCE_ficticio_esperado.json").write_text(json.dumps(esperado, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("Gravados PERFORMANCE_ficticio.pdf, PERFORMANCE_ficticio_divergente.pdf e o esperado.")
+    print("Gravados PERFORMANCE_ficticio.pdf, _divergente.pdf, _longo.pdf e o esperado.")
 
 
 if __name__ == "__main__":

@@ -2,9 +2,11 @@
 
 Usa os PDF fictícios de TESTES/FIXTURES (criados por criar_performance_ficticio.py):
   1. PERFORMANCE_ficticio.pdf            -> valores iguais ao esperado, sem avisos
-  2. PERFORMANCE_ficticio_divergente.pdf -> mesmos valores (tabela por ativo) e um aviso
-     sobre o «Anualizado» do Total da tabela por classe
-  3. um PDF que não é de performance     -> erro claro
+  2. PERFORMANCE_ficticio_divergente.pdf -> mesmos valores (tabela por ativo), sem aviso: o
+     «Anualizado» do Total da tabela por classe com o acumulado é um erro conhecido destes extratos
+  3. PERFORMANCE_ficticio_longo.pdf      -> composição por ativo em duas páginas, com células vazias
+  4. um PDF que não é de performance     -> erro claro
+Confirma a tabela «Composição por ativo» (grupos, nomes em duas linhas, vazio ≠ zero).
 Confirma também que os dois gráficos do banco são lidos como imagens.
 
 Uso: python APP/tests/test_performance.py   (depois de `node APP/build.js`)
@@ -63,6 +65,21 @@ def confere(nome, r, falhas, avisos_esperados):
     for k, g in P["graficos"].items():
         if not g["png"] or g["w"] < 2000 or not 2.5 < g["w"] / g["h"] < 3.5:
             falhas.append(f"{nome}: gráfico {k} estranho {g}")
+    comp = r["composicao"]
+    chave = "composicao_longo" if nome == "longo" else "composicao"
+    if not comp:
+        falhas.append(f"{nome}: composição não lida")
+    else:
+        lidas = [{k: l[k] for k in ESPERADO[chave][0]} for l in comp["linhas"]]
+        if lidas != ESPERADO[chave]:
+            for a, b in zip(lidas, ESPERADO[chave]):
+                if a != b:
+                    falhas.append(f"{nome}: composição {a} != {b}")
+                    break
+            if len(lidas) != len(ESPERADO[chave]):
+                falhas.append(f"{nome}: {len(lidas)} linhas na composição, esperado {len(ESPERADO[chave])}")
+        if comp["data_posicao"] != ESPERADO["data_posicao"]:
+            falhas.append(f"{nome}: data da composição {comp['data_posicao']}")
     if len(r["avisos"]) != avisos_esperados:
         falhas.append(f"{nome}: avisos {r['avisos']}")
 
@@ -79,9 +96,9 @@ async def main():
         r1 = await page.evaluate(LER, b64(FIX / "PERFORMANCE_ficticio.pdf"))
         confere("normal", r1, falhas, 0)
         r2 = await page.evaluate(LER, b64(FIX / "PERFORMANCE_ficticio_divergente.pdf"))
-        confere("divergente", r2, falhas, 1)
-        if r2["avisos"] and "Anualizado" not in r2["avisos"][0]:
-            falhas.append(f"divergente: aviso inesperado {r2['avisos']}")
+        confere("divergente", r2, falhas, 0)
+        r4 = await page.evaluate(LER, b64(FIX / "PERFORMANCE_ficticio_longo.pdf"))
+        confere("longo", r4, falhas, 0)
 
         # Um PDF qualquer, que não é relatório de performance.
         r3 = await page.evaluate(LER, base64.b64encode(outro_pdf()).decode())
@@ -93,21 +110,25 @@ async def main():
         await page.wait_for_selector("#perf-lido:not([hidden])")
         ecra = {
             "bloqueada_antes": antes,
-            "escolhida_depois": await page.is_checked("#sec-O1"),
+            "escolhida_depois": await page.is_checked("#sec-O1") and await page.is_checked("#sec-O3"),
             "graficos": await page.locator("#perf-graficos img").count(),
             "numeros": await page.locator("#perf-numeros dd").all_inner_texts(),
             "avisos": await page.locator("#perf-avisos p").all_inner_texts(),
+            "composicao": await page.locator("#perf-composicao").inner_text(),
         }
         if CAPTURA:
             await page.locator("#bloco-performance").screenshot(path=CAPTURA)
         await page.click("#retirar-pdf")
-        ecra["retirado"] = await page.is_hidden("#perf-lido") and not await page.is_checked("#sec-O1")
+        ecra["retirado"] = (await page.is_hidden("#perf-lido") and not await page.is_checked("#sec-O1")
+                            and await page.is_disabled("#sec-O3"))
         await b.close()
 
     if erros_js:
         falhas.append(f"erros JavaScript: {erros_js}")
     print("normal:    ", {k: r1["performance"][k] for k in ("ytd", "ultimo_ano", "anualizado", "acumulado")} if r1["performance"] else r1["erros"])
-    print("divergente:", r2["avisos"])
+    print("divergente:", r2["avisos"] or "sem avisos (erro conhecido do Total)")
+    print("composição:", len(r1["composicao"]["linhas"]) if r1["composicao"] else None, "linhas;",
+          "longa:", len(r4["composicao"]["linhas"]) if r4["composicao"] else None, "linhas")
     print("gráficos:  ", r1["performance"]["graficos"] if r1["performance"] else "-")
     print("outro PDF: ", r3["erros"])
     print("ecrã:      ", ecra)

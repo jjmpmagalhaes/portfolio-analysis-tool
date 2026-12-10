@@ -10,7 +10,7 @@ O PDF fictício `TESTES/FIXTURES/PERFORMANCE_ficticio.pdf` reproduz este formato
 |---|---|---|
 | 1 | Capa: nome do cliente, número da conta, data de emissão, **DATA DE POSIÇÃO** (dd-mm-aaaa), moeda, **TIPO DE RENTABILIDADE** (ex.: «MWR (XIRR)») | Só data de posição e tipo de rentabilidade. **Nome e conta nunca são lidos.** |
 | 2 | Composição do património e alocação por classe (imagem) | Não |
-| 3 | Composição por ativo | Não |
+| 3 | «COMPOSIÇÃO DA CARTEIRA POR ATIVO A dd-mm-aaaa»: grupos (ex.: Liquidez, Ações, ETFs, Fundos, Plano Poupança Reforma, Plataformas) com subtotal, ativos e TOTAL; colunas Ativo, Moeda, Valor Inicial (Moeda), Valor Inicial (EUR), Valor Atual (EUR), Valias Potenciais Cambiais e Preço, (B) Juros/Dividendos Recebidos, (C) Juros Corridos, Somatório, Rentabilidade % Total | Sim, até à coluna Juros/Dividendos (secção O3) |
 | 4 | Montantes por período | Não |
 | 5 | «EVOLUÇÃO HISTÓRICA DA CARTEIRA»: gráfico (imagem, cerca de 3035×974) | Sim, a imagem |
 | 6 | «RENTABILIDADE ACUMULADA NO PERÍODO DE … A …»: gráfico (imagem, cerca de 2917×974) | Sim, a imagem |
@@ -29,13 +29,21 @@ Nota: a página 2 contém «ALOCAÇÃO POR CLASSE DE ATIVO». As tabelas procura
 - **Fonte das quatro medidas: a linha TOTAL da tabela por ativo** (pág. 8).
 - Classes: só entram no gráfico as que têm os três valores.
 - Gráficos: a maior imagem das páginas 5 e 6, copiada tal como está no PDF (PNG).
+- Composição por ativo (pág. 3, e páginas seguintes com o mesmo título, se a tabela continuar):
+  - colunas pela posição dos títulos da linha de cabeçalho; linha com moeda = ativo, sem moeda = grupo,
+    «TOTAL» = total; nome em duas linhas é juntado;
+  - células em branco ficam vazias (ex.: PPR e plataformas só têm valor atual);
+  - verificação: os ativos somam o subtotal de cada grupo e os grupos somam o TOTAL; se não, aviso;
+  - sem linha TOTAL, a tabela não é usada.
 
 ## Coerência verificada
 
 - Nos dois PDF reais, a coluna «Anualizado» do **Total da tabela por classe** mostra o valor
-  **Total (acumulado)** da tabela por ativo. A página usa a tabela por ativo e mostra um aviso.
-  Pergunta em aberto ao utilizador: qual das duas tabelas está certa no extrato.
-  `PERFORMANCE_ficticio_divergente.pdf` reproduz este caso.
+  **Total (acumulado)** da tabela por ativo. Confirmado pelo responsável em 2026-12-10: é um erro
+  comum destes extratos. A página usa a tabela por ativo e, neste caso, não avisa; qualquer outra
+  diferença continua a ser avisada. `PERFORMANCE_ficticio_divergente.pdf` reproduz este caso.
+- O gráfico de evolução do banco pode ter picos de um dia (vistos num PDF real). Vêm do banco;
+  a equipa conhece-os e não afetam a análise.
 - Se a data de posição do PDF for diferente da data de referência do Excel, a página avisa.
 - Um PDF que não seja relatório de performance é recusado com mensagem clara.
 
@@ -48,8 +56,14 @@ Nota: a página 2 contém «ALOCAÇÃO POR CLASSE DE ATIVO». As tabelas procura
 - `APP/tests/comparar_pptx.py`: caso «DEMO mista + PDF de performance fictício», com a leitura feita
   na página e usada pelos dois geradores — PowerPoints iguais.
 
+- 2026-12-10, composição por ativo: PDF fictício normal e longo (duas páginas, células vazias),
+  e os dois PDF reais lidos localmente sem mostrar valores: todas as linhas iguais a uma leitura
+  independente (pdftotext), somas coerentes, sem avisos. Diapositivo O3 igual nos dois geradores.
+
 ## Limitações
 
 - Testado em dois PDF reais do mesmo banco e no mesmo formato. Outro formato (outro banco, mudança de layout)
   pode não ser lido: a página recusa ou avisa, não inventa.
 - Os gráficos são imagens do banco: não se adaptam às cores da marca do relatório.
+- A continuação da tabela por ativo noutra página só foi testada com o PDF fictício (assume o mesmo
+  título e cabeçalho). Se o extrato real mudar isto, a soma não confere ou falta o TOTAL, e a página avisa.

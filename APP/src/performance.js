@@ -2,10 +2,13 @@
  * Leitura do relatório de performance (PDF do banco) na página, com o pdf.js e sem internet.
  * Formato descrito em DOCS/FORMATO_PDF_PERFORMANCE.md.
  *
- * lerPerformance(bytes, pdfjsLib) -> { performance, avisos, erros }
+ * lerPerformance(bytes, pdfjsLib) -> { performance, composicao, avisos, erros }
  *   performance: { ytd, ultimo_ano, anualizado, acumulado (em %), inicio, fim, data_posicao,
  *                  metodo, classes: {classe: [ytd, último ano, anualizado]}, graficos: {evolucao, acumulada} }
  *   Os gráficos são as imagens do próprio PDF ({data: "data:image/png;base64,…", w, h}).
+ *   composicao: { data_posicao, linhas: [{tipo: grupo|ativo|total, nome, moeda, vi_moeda, vi_eur, va_eur,
+ *                 valia_cambial, valia_preco, juros_dividendos}] } — tabela «Composição da carteira por ativo»,
+ *                 até à coluna Juros/Dividendos; células em branco ficam null (não zero). null se não for lida.
  *   O nome e o número de conta da capa NUNCA são lidos.
  */
 (function (raiz) {
@@ -15,6 +18,14 @@
   const TITULO_ATIVO = "RENTABILIDADE DA CARTEIRA POR ATIVO E PERÍODO (%)";
   const TITULO_EVOLUCAO = "EVOLUÇÃO HISTÓRICA DA CARTEIRA";
   const TITULO_ACUMULADA = "RENTABILIDADE ACUMULADA NO PERÍODO";
+  const TITULO_COMPOSICAO = "COMPOSIÇÃO DA CARTEIRA POR ATIVO";
+  // Colunas numéricas da composição, pela ordem dos títulos na linha de cabeçalho.
+  const COLS_COMPOSICAO = [
+    ["vi_moeda", /^Valor Inicial/], ["vi_eur", /^Valor Inicial/], ["va_eur", /^Valor Atual/], ["valia_cambial", /^Cambiais/],
+    ["valia_preco", /^Preço/], ["juros_dividendos", /^\(B\)/], ["juros_corridos", /^\(C\)/], ["somatorio", /^Somatório/],
+    ["rentabilidade", /^Rentabilidade/],
+  ];
+  const CAMPOS_COMPOSICAO = ["vi_moeda", "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos"];
   const CLASSES = ["Liquidez", "Obrigações", "Ações", "Outros"];
   const NUMERO = /^-?\d{1,3}(?:[   ]\d{3})*,\d{2}%?$/;
   const DATA = /(\d{2})-(\d{2})-(\d{4})/;
@@ -100,6 +111,74 @@
     return out.sort((a, b) => b.w * b.h - a.w * a.h);
   }
 
+  /* Tabela «Composição da carteira por ativo» (pode continuar em várias páginas com o mesmo título). */
+  function lerComposicao(paginas, avisos) {
+    const pags = paginas.filter((p) => p.ls.some((l) => l.texto.startsWith(TITULO_COMPOSICAO)));
+    if (!pags.length) { avisos.push("Não encontrei a tabela de composição da carteira por ativo."); return null; }
+    const titulo = pags[0].ls.find((l) => l.texto.startsWith(TITULO_COMPOSICAO)).texto;
+    const linhasOut = [];
+    let total = null;
+    for (const p of pags) {
+      const cab = p.ls.find((l) => l.texto.includes("Moeda") && l.texto.includes("Cambiais"));
+      if (!cab) continue;
+      const moedaIt = cab.itens.find((i) => i.t === "Moeda");
+      const cols = [];
+      let k = 0;
+      for (const it of cab.itens) {
+        if (k < COLS_COMPOSICAO.length && COLS_COMPOSICAO[k][1].test(it.t)) { cols.push([COLS_COMPOSICAO[k][0], it.x + it.w / 2]); k++; }
+      }
+      if (!moedaIt || cols.length !== COLS_COMPOSICAO.length) { avisos.push("Cabeçalho da composição por ativo diferente do esperado."); return null; }
+      const xMoeda = moedaIt.x + moedaIt.w / 2;
+      let ant = null;
+      for (const l of p.ls) {
+        if (l.y >= cab.y - 4) continue; // linhas do cabeçalho e acima
+        const nums = l.itens.filter((i) => NUMERO.test(i.t));
+        const moeda = l.itens.find((i) => Math.abs(i.x + i.w / 2 - xMoeda) < 25 && /^([A-Z]{3}|GBp)$/.test(i.t));
+        const nome = l.itens.filter((i) => i !== moeda && !NUMERO.test(i.t) && i.t !== "--" && i.x + i.w / 2 < xMoeda - 15)
+          .map((i) => i.t).join(" ");
+        const largo = l.itens.some((i) => i.w > 300);
+        if (largo || /^(O Valor Inicial|No Valor inicial|\*|Banco )/.test(l.texto) || /Página \d/.test(l.texto)) break;
+        if (!nums.length && !moeda && !l.itens.some((i) => i.t === "--")) {
+          // Linha só com texto: continuação do nome da linha anterior (célula com duas linhas) ou grupo sem valores.
+          if (ant && ant.y - l.y < 12.5) { ant.linha.nome += " " + nome; continue; }
+          if (!nome) continue;
+        }
+        const linha = { tipo: /^TOTAL$/i.test(nome) ? "total" : moeda ? "ativo" : "grupo", nome, moeda: moeda ? moeda.t : null };
+        for (const c of CAMPOS_COMPOSICAO) linha[c] = null;
+        for (const it of nums) {
+          const c = it.x + it.w / 2;
+          let j = 0;
+          cols.forEach((col, i) => { if (Math.abs(col[1] - c) < Math.abs(cols[j][1] - c)) j = i; });
+          if (CAMPOS_COMPOSICAO.includes(cols[j][0])) linha[cols[j][0]] = numero(it.t);
+        }
+        if (linha.tipo === "total") { total = linha; break; }
+        linhasOut.push(linha);
+        ant = { y: l.y, linha };
+      }
+      if (total) break;
+    }
+    if (!total) { avisos.push("A tabela de composição por ativo não tem a linha TOTAL: não é usada."); return null; }
+    linhasOut.push(total);
+    // Coerência: ativos somam o subtotal do grupo, grupos somam o TOTAL (colunas com valores).
+    const difere = (rows, ref) => CAMPOS_COMPOSICAO.some((c) => {
+      const vs = rows.map((r) => r[c]).filter((v) => v !== null);
+      if (ref[c] === null) return vs.length > 0;
+      return Math.abs(vs.reduce((a, b) => a + b, 0) - ref[c]) > 0.011 * Math.max(1, vs.length);
+    });
+    const grupos = linhasOut.filter((r) => r.tipo === "grupo");
+    let atual = null, filhos = [];
+    const maus = [];
+    for (const r of linhasOut) {
+      if (r.tipo === "ativo") { if (atual) filhos.push(r); continue; }
+      if (atual && filhos.length && difere(filhos, atual)) maus.push(atual.nome);
+      atual = r.tipo === "grupo" ? r : null; filhos = [];
+    }
+    if (maus.length) avisos.push(`Composição por ativo: as linhas não somam o subtotal de ${maus.join(", ")}. Confirme no extrato.`);
+    const base = grupos.length ? grupos : linhasOut.filter((r) => r.tipo === "ativo");
+    if (difere(base, total)) avisos.push("Composição por ativo: as linhas não somam o TOTAL. Confirme no extrato.");
+    return { data_posicao: isoDe(titulo), linhas: linhasOut };
+  }
+
   async function lerPerformance(bytes, pdfjsLib) {
     const erros = [], avisos = [];
     const doc = await pdfjsLib.getDocument({ data: bytes, isEvalSupported: false, disableFontFace: true }).promise;
@@ -110,7 +189,7 @@
     }
     const tem = (p, t) => p.ls.some((l) => l.texto.includes(t));
     if (!paginas.some((p) => tem(p, "RELATÓRIO DE PERFORMANCE")))
-      return { performance: null, avisos, erros: ["Este PDF não parece um relatório de performance."] };
+      return { performance: null, composicao: null, avisos, erros: ["Este PDF não parece um relatório de performance."] };
 
     // Capa: só a data de posição e o tipo de rentabilidade (o nome e a conta não são lidos).
     const capa = paginas[0].ls;
@@ -151,11 +230,10 @@
       const dif = (a, b) => a !== null && b !== null && Math.abs(a - b) > 0.005;
       if (dif(totalClasse[0], total[0]) || dif(totalClasse[1], total[1]))
         avisos.push("O total da tabela por classe não coincide com o da tabela por ativo no YTD ou no último ano. Confirme no extrato.");
-      if (dif(totalClasse[2], total[2])) {
-        avisos.push(!dif(totalClasse[2], total[3])
-          ? `Na tabela por classe, a coluna «Anualizado» do Total mostra ${String(totalClasse[2]).replace(".", ",")}%, que é o valor total da tabela por ativo. Usa-se a tabela por ativo (anualizado ${String(total[2]).replace(".", ",")}%). Confirme no extrato.`
-          : "O anualizado total difere entre a tabela por classe e a tabela por ativo. Usa-se a tabela por ativo. Confirme no extrato.");
-      }
+      // Erro conhecido destes extratos (confirmado em 2026-12-10): no Total da tabela por classe, a coluna
+      // «Anualizado» mostra o acumulado. Usa-se a tabela por ativo, sem aviso. Outra diferença é avisada.
+      if (dif(totalClasse[2], total[2]) && dif(totalClasse[2], total[3]))
+        avisos.push("O anualizado total difere entre a tabela por classe e a tabela por ativo. Usa-se a tabela por ativo. Confirme no extrato.");
     }
 
     // Gráficos do banco: a maior imagem de cada página.
@@ -167,12 +245,13 @@
       else avisos.push(`Não encontrei o gráfico «${titulo.toLowerCase()}».`);
     }
     await doc.destroy();
+    const composicao = lerComposicao(paginas, avisos);
 
-    if (erros.length) return { performance: null, avisos, erros };
+    if (erros.length) return { performance: null, composicao: null, avisos, erros };
     const inicio = periodo ? isoDe(periodo[1]) : null, fim = periodo ? isoDe(periodo[2]) : null;
     if (!inicio) avisos.push("Não encontrei a data de início do período completo.");
     return {
-      erros, avisos,
+      erros, avisos, composicao,
       performance: {
         ytd: total[0], ultimo_ano: total[1], anualizado: total[2], acumulado: total[3],
         inicio: ptDe(inicio) || "início por confirmar", inicio_iso: inicio, fim_iso: fim, data_posicao,
