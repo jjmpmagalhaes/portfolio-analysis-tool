@@ -111,8 +111,9 @@
     const mp = d.concentracao.maior_posicao;
     if (sec.C4 && mp.nome.valor && num(mp.peso.valor) !== null)
       temas.push(["↔", `Rever o peso de ${curto(mp.nome.valor)} (${mostrar(mp.peso, (v) => pct(v, 0)).texto}) e a diversificação das maiores posições`]);
+    // Tema cambial só com exposição sem cobertura relevante (≥ 10% da carteira), como no sumário.
     const fx = Object.entries(exposicaoCambial(d));
-    if (fx.length) {
+    if (fx.length && fx.reduce((a, [, v]) => a + v, 0) >= 0.10) {
       const [m, v] = fx.reduce((a, b) => (b[1] > a[1] ? b : a));
       temas.push(["?", `Avaliar a cobertura cambial de parte dos ${pct(v, 0)} expostos ao ${m}`]);
     }

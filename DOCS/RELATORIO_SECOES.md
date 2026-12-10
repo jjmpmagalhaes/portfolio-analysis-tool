@@ -93,7 +93,11 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
   histórica e rentabilidade acumulada, com o período) e a nota indica a origem e a data de posição.
   Só aparecem as medidas que o PDF tem (depende do período escolhido ao tirá-lo).
 - **Ativos fora da análise:** o que está no PDF de performance e não no extrato de posições
-  (ex.: Unit Linked) é indicado na nota da visão geral e marcado «†» na O3.
+  (ex.: Unit Linked) é indicado no sumário («Âmbito desta análise»), na nota da visão geral,
+  com «†» na O3, como tema para a reunião e na nota da performance.
+- **Performance com gráficos do banco:** dois diapositivos (indicadores, acumulada e classes;
+  depois a evolução histórica em largura total).
+- **Exposição cambial no sumário e nos temas:** só a partir de 10% da carteira.
 - **O3:** reproduz a tabela do banco até à coluna Juros/Dividendos (pedido do responsável,
   2026-12-10). Vazio aparece como «—», nunca como 0. GBX aparece como GBP. A coluna Valor
   inicial (moeda) só aparece se tiver valores. Até 14 linhas por diapositivo; um grupo não

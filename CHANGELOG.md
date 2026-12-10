@@ -2,6 +2,24 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Revisão do protótipo para o responsável
+
+### Alterado (Python e página)
+
+- Performance com os gráficos do banco: indicadores em linha, rentabilidade acumulada e classes num
+  diapositivo; evolução histórica em largura total no diapositivo seguinte («Performance | Evolução»).
+- Ativos fora da análise (ex.: Unit Linked): «Âmbito desta análise» no sumário, tema próprio nos temas
+  para a reunião e nota na performance (as rentabilidades do banco incluem esses ativos).
+- Obrigações e liquidez: nomes dos fundos no gráfico (em vez de categorias repetidas), «Monetário»
+  separado no tipo de risco, «Por confirmar» em vez de «— · —», tabela sem sobrepor a nota.
+- Exposição cambial sem cobertura só entra no sumário e nos temas a partir de 10% da carteira
+  (continua sempre no diapositivo de exposição e no acionista).
+- Componente acionista indica quando o gráfico mostra só as 6 maiores posições.
+
+### Verificado
+
+- Testes Python, da página e `comparar_pptx.py`: iguais. Protótipo DG706262 gerado pela página BiG.
+
 ## 2026-12-10 — Controlos do preenchimento (teste com a carteira do Nuno)
 
 ### Corrigido

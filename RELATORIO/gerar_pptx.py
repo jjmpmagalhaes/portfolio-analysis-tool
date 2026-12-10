@@ -417,6 +417,12 @@ class Relatorio:
 
     # Ativos do relatório de performance que não estão no extrato de posições (ex.: seguros Unit Linked):
     # ficam fora dos cálculos do modelo e o relatório di-lo.
+    FX_RELEVANTE = 0.10
+
+    def fx_relevante(self) -> bool:
+        """Exposição cambial sem cobertura que justifica destaque no sumário e nos temas (≥ 10% da carteira)."""
+        return sum(self.exposicao_cambial().values()) >= self.FX_RELEVANTE
+
     def fora(self):
         return (self.x.get("fora_da_analise") or {}).get("linhas") or []
 
@@ -542,7 +548,7 @@ class Relatorio:
         if self.sec.get("C4") and mp_nome and num(mp_peso["valor"]) is not None:
             temas.append(["↔", f"Rever o peso de {curto(mp_nome)} ({mostrar(mp_peso, lambda v: pct(v, 0))}) "
                                "e a diversificação das maiores posições"])
-        fx = self.exposicao_cambial()
+        fx = self.exposicao_cambial() if self.fx_relevante() else {}
         if fx:
             m, v = max(fx.items(), key=lambda kv: kv[1])
             temas.append(["?", f"Avaliar a cobertura cambial de parte dos {pct(v, 0)} expostos ao {m}"])
@@ -611,7 +617,7 @@ class Relatorio:
     def sumario(self):
         k, d = self.k, self.d
         conc, mp = d["concentracao"], self.maior_pos()
-        fx = self.exposicao_cambial()
+        fx = self.exposicao_cambial() if self.fx_relevante() else {}
         perfil = self.perfil_carteira()
         destaque = []
         if self.sec.get("C4"):
@@ -655,8 +661,18 @@ class Relatorio:
         else:
             k.kpi(s, 10.8, 3.3, 2.1, 1.35, self.cl_txt("Obrigações"), "Em obrigações", self.C["destaque"])
         k.rect(s, 8.55, 4.85, 4.35, 1.25, self.C["tint"], redondo=True)
-        k.text(s, 8.75, 4.97, 4.0, 1.05, [[("Para decidir na reunião", {"bold": True, "color": self.C["primaria"]})],
-               "Se o perfil, o horizonte e as necessidades de liquidez do cliente pedem ajustes à carteira atual."], size=12)
+        fora = self.fora()
+        if fora:
+            # Âmbito: ativos do relatório do banco que não estão no extrato de posições ficam fora da análise.
+            tot = (self.x.get("fora_da_analise") or {}).get("total_pdf")
+            v = sum(f.get("valor") or 0 for f in fora)
+            k.text(s, 8.75, 4.95, 4.0, 1.1, [[("Âmbito desta análise", {"bold": True, "color": self.C["primaria"]})],
+                   f"{mil(self.total)} em títulos e liquidez. Fica de fora {juntar([f['nome'] for f in fora])} ({mil(v)}"
+                   + (f", {pct(v / tot, 0)} do património no relatório do banco" if tot else "")
+                   + "), sem composição documentada."], size=11)
+        else:
+            k.text(s, 8.75, 4.97, 4.0, 1.05, [[("Para decidir na reunião", {"bold": True, "color": self.C["primaria"]})],
+                   "Se o perfil, o horizonte e as necessidades de liquidez do cliente pedem ajustes à carteira atual."], size=12)
         k.nota(s, self.fonte("Ganhos latentes: estimativa face ao custo médio, sem rendimentos, custos ou fiscalidade."))
         k.falar(s, "Conclusões logo no início. Os pontos resumem as secções de análise.")
 
@@ -808,7 +824,7 @@ class Relatorio:
         f = self.fundos()
         s = k.base("Análise de Carteira | Componente Acionista",
                    f"Bloco acionista de {mil(total_acc)}, com {curto(top['nome'])} a representar {pct(top['valor'] / total_acc, 0)}")
-        k.subtitulo(s, 0.6, 1.65, 5.6, "Componente acionista por posição  (% do bloco)")
+        k.subtitulo(s, 0.6, 1.65, 5.6, "Componente acionista por posição  (% do bloco" + (f", 6 maiores de {len(acc)})" if len(acc) > 6 else ")"))
         rot = [f"{curto(p['nome'])} · {p.get('regiao') or '—'}" for p in acc[:6]]
         k.grafico_barras(s, 0.5, 1.95, 5.9, 2.0, rot, [round(p["valor"] / total_acc * 100, 1) for p in acc[:6]],
                          self.C["primaria"], maximo=100, gap=40)
@@ -851,32 +867,37 @@ class Relatorio:
         s = k.base("Análise de Carteira | Obrigações e Liquidez",
                    f"{pct((total_bf + liq) / self.total, 0)} da carteira em obrigações via fundos e liquidez: o núcleo defensivo")
         k.subtitulo(s, 0.6, 1.65, 6, "Núcleo defensivo  (% da carteira)")
-        rot = [curto((f.get(p["isin"]) or {}).get("categoria") or p["nome"]) for p in bf] + ["Liquidez em conta"]
+        rot = [curto(p["nome"]) for p in bf] + ["Liquidez em conta"]
         val = [round(p["peso"] * 100, 1) for p in bf] + [round(liq / self.total * 100, 1)]
-        k.grafico_barras(s, 0.5, 1.95, 6.0, 2.6, rot, val, [self.C["primaria"]] * len(bf) + [self.C["aux2"]],
+        k.grafico_barras(s, 0.5, 1.95, 6.0, 2.3, rot, val, [self.C["primaria"]] * len(bf) + [self.C["aux2"]],
                          maximo=max(val) * 1.3, gap=40)
         linhas, cores = [], {}
         for i, p in enumerate(bf[:6]):
             fi = f.get(p["isin"]) or {}
-            moeda = fi.get("moeda_base") or "—"
-            cob = fi.get("cobertura_cambial") or "—"
+            if fi.get("moeda_base") or fi.get("cobertura_cambial"):
+                mc = f"{fi.get('moeda_base') or 'Por confirmar'} · {fi.get('cobertura_cambial') or 'por confirmar'}"
+            else:
+                mc = "Por confirmar"
             ytm, dur = num(fi.get("ytm_media")), num(fi.get("duration"))
-            linhas.append([curto(p["nome"]), fi.get("gestora") or "—", f"{moeda} · {cob}", nf(p["valor"]), pct(p["peso"]),
+            linhas.append([curto(p["nome"]), fi.get("gestora") or "Por confirmar", mc, nf(p["valor"]), pct(p["peso"]),
                            pct(ytm, 2) if ytm is not None else "Por confirmar", nf(dur, 1) if dur is not None else "Por confirmar"])
-            for j in (5, 6):
+            for j in (1, 2, 5, 6):
                 if linhas[-1][j] == "Por confirmar":
                     cores[(i, j)] = self.C["cinza"]
-        k.tabela(s, 0.6, 4.75, 12.2, ["Fundo / ETF", "Gestora", "Moeda-base · cobertura", "Valor (€)", "Peso", "YTM média", "Duration"],
-                 linhas, [3.6, 1.6, 2.4, 1.2, 0.9, 1.25, 1.25], ["l", "l", "l", "r", "r", "r", "r"], fs=10.5, rh=0.33, cores=cores)
+        k.tabela(s, 0.6, 4.45, 12.2, ["Fundo / ETF", "Gestora", "Moeda-base · cobertura", "Valor (€)", "Peso", "YTM média", "Duration"],
+                 linhas, [3.3, 2.5, 2.0, 1.2, 0.8, 1.2, 1.2], ["l", "l", "l", "r", "r", "r", "r"], fs=10, rh=0.3, cores=cores)
         tipos = {}
         for p in bf:
             cat = ((f.get(p["isin"]) or {}).get("categoria") or "").lower()
-            t = "Dívida pública" if "soberan" in cat else "High yield" if "high yield" in cat else "Crédito investment grade" if "corporate" in cat else "Flexível / outro"
+            if p.get("classe") != "Obrigações" or "monet" in cat:
+                t = "Monetário"
+            else:
+                t = "Dívida pública" if "soberan" in cat else "High yield" if "high yield" in cat else "Crédito investment grade" if "corporate" in cat else "Flexível / outro"
             tipos[t] = tipos.get(t, 0) + p["valor"]
         tipos_txt = ", ".join(f"{t} {pct(v / total_bf, 0)}" for t, v in sorted(tipos.items(), key=lambda kv: -kv[1]))
-        k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", f"{tipos_txt} do bloco obrigacionista.", bh=0.8)
+        k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", f"{tipos_txt} dos fundos de obrigações e monetário.", bh=0.8)
         hy = tipos.get("High yield", 0)
-        k.ponto(s, 2, 6.95, 2.95, 5.9, "Risco e prazo",
+        k.ponto(s, 2, 6.95, 2.85, 5.9, "Risco e prazo",
                 (f"High yield com {pct(hy / self.total, 0)} da carteira: maior rendimento e maior risco de crédito. " if hy else "") +
                 "YTM e duration médias dos fundos por confirmar nas fichas.", bh=0.8)
         k.nota(s, self.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. YTM e duration dos fundos só quando documentadas."))
@@ -1008,43 +1029,68 @@ class Relatorio:
         kpis = [(P.get("ytd"), "No ano (YTD)"), (P.get("ultimo_ano"), "Último ano"),
                 (P.get("acumulado"), f"Acumulado desde {P.get('inicio')}"), (P.get("anualizado"), "Anualizado")]
         kpis = [(v, r) for v, r in kpis + [(o["valor"], o["rotulo"]) for o in outras] if v is not None][:4]
-        for i, (v, r) in enumerate(kpis):
-            k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r)
-        # Gráficos do relatório de performance do banco (lidos do PDF na página): substituem a série.
         G = P.get("graficos") or {}
-        imgs = [(c, t) for c, t in (("evolucao", "Evolução histórica da carteira"),
-                                    ("acumulada", "Rentabilidade acumulada no período"
-                                     + (f" ({P['periodo_grafico']})" if P.get("periodo_grafico") else ""))) if G.get(c)]
-        for i, (c, titulo) in enumerate(imgs):
-            im = G[c]
-            y = (1.65, 4.0)[i] if len(imgs) == 2 else 1.65
-            hmax = 1.9 if len(imgs) == 2 else 4.3
-            w = 5.4
+        fora = self.fora()
+        if G.get("evolucao") or G.get("acumulada"):
+            nota = (f"Rentabilidades e gráficos do {P['fonte']}, pelo método {P.get('metodo') or 'MWR'}. "
+                    "Não misturar com a variação face ao custo médio.")
+        else:
+            nota = (f"Rentabilidades pelo método {P.get('metodo', 'MWR')}, do extrato de rentabilidade ({P.get('fonte', 'PDF')}). "
+                    "Não misturar com a variação face ao custo médio.")
+        if fora:
+            nota += f" As rentabilidades são da conta no relatório do banco, incluindo {juntar([f['nome'] for f in fora])}."
+
+        def classes(sl, x, y, w, h):
+            if not P.get("classes"):
+                return
+            k.subtitulo(sl, x + 0.1, y - 0.3, w, "Por classe de ativos  (%)")
+            cl = list(P["classes"].keys())
+            n = len(P["classes"][cl[0]])
+            nomes = P.get("classes_colunas") if len(P.get("classes_colunas") or []) == n else ["No ano", "Último ano", "Anualizado"][:n]
+            k.grafico_colunas_series(sl, x, y, w, h, cl,
+                                     [(nome, [P["classes"][c][j] for c in cl]) for j, nome in enumerate(nomes)],
+                                     [self.C["primaria"], self.C["aux1"], self.C["aux2"], self.C["destaque"]][:n])
+
+        def imagem(sl, im, x, y, wmax, hmax):
+            w = wmax
             h = w * im["h"] / im["w"]
             if h > hmax:
                 h = hmax
                 w = h * im["w"] / im["h"]
-            k.subtitulo(s, 2.95, y, 5, titulo)
-            k.picture(s, im, 2.85, y + 0.3, w, h)
-        if not imgs and P.get("serie"):
+            k.picture(sl, im, x, y, w, h)
+
+        if G.get("evolucao") or G.get("acumulada"):
+            # Gráficos do relatório do banco (lidos do PDF), em tamanho legível: indicadores em linha,
+            # rentabilidade acumulada e classes neste diapositivo; evolução histórica no seguinte.
+            n = len(kpis)
+            wk = (12.2 - 0.25 * (n - 1)) / max(1, n)
+            for i, (v, r) in enumerate(kpis):
+                k.kpi(s, 0.6 + i * (wk + 0.25), 1.6, wk, 1.05, spct(v / 100), r)
+            if G.get("acumulada"):
+                k.subtitulo(s, 0.7, 2.9, 7.2, "Rentabilidade acumulada no período"
+                            + (f" ({P['periodo_grafico']})" if P.get("periodo_grafico") else ""))
+                imagem(s, G["acumulada"], 0.6, 3.2, 7.4, 3.3)
+                classes(s, 8.3, 3.2, 4.5, 3.3)
+            else:
+                classes(s, 0.6, 3.2, 12.2, 3.3)
+            k.nota(s, nota)
+            if G.get("evolucao"):
+                s2 = k.base("Performance da Carteira | Evolução",
+                            "Evolução do valor da carteira e da rentabilidade, segundo o relatório do banco")
+                k.subtitulo(s2, 0.7, 1.65, 8, "Evolução histórica da carteira")
+                imagem(s2, G["evolucao"], 0.6, 1.95, 12.2, 4.6)
+                k.nota(s2, nota)
+            return
+        for i, (v, r) in enumerate(kpis):
+            k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r)
+        if P.get("serie"):
             k.subtitulo(s, 2.95, 1.65, 5, "Rentabilidade acumulada no ano  (%)")
             mes = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
             rot = [f"{dt.date.fromisoformat(a).day} {mes[dt.date.fromisoformat(a).month - 1]}" for a, _ in P["serie"]]
             ch = k.grafico_linha(s, 2.85, 1.95, 5.4, 4.6, rot, [v for _, v in P["serie"]], self.C["primaria"])
             ch.category_axis.tick_labels.font.size = Pt(8.5)
-        if P.get("classes"):
-            k.subtitulo(s, 8.6, 1.65, 4, "Por classe de ativos  (%)")
-            cl = list(P["classes"].keys())
-            n = len(P["classes"][cl[0]])
-            nomes = P.get("classes_colunas") if len(P.get("classes_colunas") or []) == n else ["No ano", "Último ano", "Anualizado"][:n]
-            k.grafico_colunas_series(s, 8.5, 1.95, 4.4, 4.0, cl,
-                                     [(nome, [P["classes"][c][j] for c in cl]) for j, nome in enumerate(nomes)],
-                                     [self.C["primaria"], self.C["aux1"], self.C["aux2"], self.C["destaque"]][:n])
-        if imgs:
-            k.nota(s, f"Rentabilidades e gráficos do {P['fonte']}, pelo método {P.get('metodo') or 'MWR'}. "
-                      "Não misturar com a variação face ao custo médio.")
-        else:
-            k.nota(s, f"Rentabilidades pelo método {P.get('metodo', 'MWR')}, do extrato de rentabilidade ({P.get('fonte', 'PDF')}). Não misturar com a variação face ao custo médio.")
+        classes(s, 8.5, 1.95, 4.4, 4.0)
+        k.nota(s, nota)
 
     def composicao_ativos(self):
         """Tabela «Composição da carteira por ativo» do relatório de performance do banco, até Juros/Dividendos."""
@@ -1107,8 +1153,15 @@ class Relatorio:
     def temas(self):
         k, d = self.k, self.d
         temas = self.temas_sugeridos()
+        fora = self.fora()
+        if fora and not any(fora[0]["nome"] in t for _, t in temas):
+            tot = (self.x.get("fora_da_analise") or {}).get("total_pdf")
+            v = sum(f.get("valor") or 0 for f in fora)
+            temas = [["!", f"Analisar {juntar([f['nome'] for f in fora])}"
+                           + (f" ({pct(v / tot, 0)} do património no relatório do banco)" if tot else "")
+                           + ": fora desta análise, composição a confirmar com a ficha do produto"]] + list(temas)
         s = k.base("Temas para a Reunião", "Diagnóstico, mercado e perfil do cliente orientam os temas a discutir")
-        fx = self.exposicao_cambial()
+        fx = self.exposicao_cambial() if self.fx_relevante() else {}
         diag = [f"{self.frase_composicao().capitalize()}"]
         if self.maior_pos():
             diag.append(f"Maior posição: {self.peso_maior()} da carteira")

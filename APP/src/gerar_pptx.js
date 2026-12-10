@@ -17,6 +17,7 @@
   const capitalizar = (s) => (s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s);
   const BRANCO = "FFFFFF";
   const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+  const FX_RELEVANTE = 0.10;
   const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const dataPt = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : null);
 
@@ -292,6 +293,8 @@
     }
     maiorFx() { return maxPor(Object.entries(this.exposicao_cambial()), (kv) => kv[1]); }
     temFx() { return Object.keys(this.exposicao_cambial()).length > 0; }
+    // Exposição cambial sem cobertura que justifica destaque no sumário e nos temas (≥ 10% da carteira).
+    fxRelevante() { return soma(Object.values(this.exposicao_cambial())) >= FX_RELEVANTE; }
     temas_sugeridos() {
       const t = this.x.temas_reuniao;
       return t && t.length ? t : R.temasSugeridos(this.d, this.sec);
@@ -339,7 +342,7 @@
       const perfil = this.perfil_carteira();
       const destaque = [];
       if (this.sec.C4) destaque.push("concentrada nas maiores posições");
-      if (this.temFx()) destaque.push("com exposição cambial sem cobertura");
+      if (this.fxRelevante()) destaque.push("com exposição cambial sem cobertura");
       const baseMsg = this.composicao_conhecida() ? `Carteira ${perfil}` : "Carteira com composição por classe por confirmar";
       const s = k.base("Sumário Executivo", baseMsg + (destaque.length ? ", mas " + destaque.join(" e ") : ""));
       const pontos = this.composicao_conhecida()
@@ -347,7 +350,7 @@
         : [["Composição por confirmar", "Há posições sem classe atribuída no modelo."]];
       if (mp) pontos.push(["Concentração", `As 3 maiores posições valem ${mostrar(conc.top3.peso, (v) => pct(v, 0))}. `
         + `A maior é ${curto(mp.nome)}, com ${this.peso_maior()}.`]);
-      if (this.temFx()) {
+      if (this.fxRelevante()) {
         const [m, v] = this.maiorFx();
         pontos.push([`${m} sem cobertura`, this.frase_cambial()]);
       }
@@ -366,11 +369,20 @@
           pl.valor >= 0 ? this.C.positivo : this.C.negativo);
       else k.kpi(s, 10.8, 1.75, 2.1, 1.35, "Por confirmar", "Ganhos latentes estimados");
       k.kpi(s, 8.55, 3.3, 2.1, 1.35, mostrar(conc.top3.peso, (v) => pct(v, 0)), "Peso das 3 maiores posições", this.C.destaque);
-      if (this.temFx()) k.kpi(s, 10.8, 3.3, 2.1, 1.35, pct(soma(Object.values(this.exposicao_cambial())), 0), "Exposição cambial sem cobertura", this.C.destaque);
+      if (this.fxRelevante()) k.kpi(s, 10.8, 3.3, 2.1, 1.35, pct(soma(Object.values(this.exposicao_cambial())), 0), "Exposição cambial sem cobertura", this.C.destaque);
       else k.kpi(s, 10.8, 3.3, 2.1, 1.35, this.cl_txt("Obrigações"), "Em obrigações", this.C.destaque);
       k.rect(s, 8.55, 4.85, 4.35, 1.25, this.C.tint, true);
-      k.text(s, 8.75, 4.97, 4.0, 1.05, [[["Para decidir na reunião", { bold: true, color: this.C.primaria }]],
-        "Se o perfil, o horizonte e as necessidades de liquidez do cliente pedem ajustes à carteira atual."], { size: 12 });
+      const fora = this.fora();
+      if (fora.length) {
+        // Âmbito: ativos do relatório do banco que não estão no extrato de posições ficam fora da análise.
+        const tot = (this.x.fora_da_analise || {}).total_pdf, v = soma(fora.map((f) => f.valor || 0));
+        k.text(s, 8.75, 4.95, 4.0, 1.1, [[["Âmbito desta análise", { bold: true, color: this.C.primaria }]],
+          `${mil(this.total)} em títulos e liquidez. Fica de fora ${juntar(fora.map((f) => f.nome))} (${mil(v)}`
+          + `${tot ? `, ${pct(v / tot, 0)} do património no relatório do banco` : ""}), sem composição documentada.`], { size: 11 });
+      } else {
+        k.text(s, 8.75, 4.97, 4.0, 1.05, [[["Para decidir na reunião", { bold: true, color: this.C.primaria }]],
+          "Se o perfil, o horizonte e as necessidades de liquidez do cliente pedem ajustes à carteira atual."], { size: 12 });
+      }
       k.nota(s, this.fonte("Ganhos latentes: estimativa face ao custo médio, sem rendimentos, custos ou fiscalidade."));
       k.falar(s, "Conclusões logo no início. Os pontos resumem as secções de análise.");
     }
@@ -513,7 +525,7 @@
       const top = acc[0], f = this.fundos();
       const s = k.base("Análise de Carteira | Componente Acionista",
         `Bloco acionista de ${mil(totalAcc)}, com ${curto(top.nome)} a representar ${pct(top.valor / totalAcc, 0)}`);
-      k.subtitulo(s, 0.6, 1.65, 5.6, "Componente acionista por posição  (% do bloco)");
+      k.subtitulo(s, 0.6, 1.65, 5.6, "Componente acionista por posição  (% do bloco" + (acc.length > 6 ? `, 6 maiores de ${acc.length})` : ")"));
       const seis = acc.slice(0, 6);
       k.grafico_barras(s, 0.5, 1.95, 5.9, 2.0, seis.map((p) => `${curto(p.nome)} · ${p.regiao || "—"}`),
         seis.map((p) => pyRound(p.valor / totalAcc * 100, 1)), this.C.primaria, { maximo: 100, gap: 40 });
@@ -548,31 +560,32 @@
       const s = k.base("Análise de Carteira | Obrigações e Liquidez",
         `${pct((totalBf + liq) / this.total, 0)} da carteira em obrigações via fundos e liquidez: o núcleo defensivo`);
       k.subtitulo(s, 0.6, 1.65, 6, "Núcleo defensivo  (% da carteira)");
-      const rot = bf.map((p) => curto((f[p.isin] || {}).categoria || p.nome)).concat(["Liquidez em conta"]);
+      const rot = bf.map((p) => curto(p.nome)).concat(["Liquidez em conta"]);
       const val = bf.map((p) => pyRound(p.peso * 100, 1)).concat([pyRound(liq / this.total * 100, 1)]);
-      k.grafico_barras(s, 0.5, 1.95, 6.0, 2.6, rot, val, bf.map(() => this.C.primaria).concat([this.C.aux2]),
+      k.grafico_barras(s, 0.5, 1.95, 6.0, 2.3, rot, val, bf.map(() => this.C.primaria).concat([this.C.aux2]),
         { maximo: Math.max(...val) * 1.3, gap: 40 });
       const linhas = [], cores = {};
       bf.slice(0, 6).forEach((p, i) => {
         const fi = f[p.isin] || {};
         const ytm = num(fi.ytm_media), dur = num(fi.duration);
-        linhas.push([curto(p.nome), fi.gestora || "—", `${fi.moeda_base || "—"} · ${fi.cobertura_cambial || "—"}`, nf(p.valor), pct(p.peso),
+        const mc = fi.moeda_base || fi.cobertura_cambial ? `${fi.moeda_base || "Por confirmar"} · ${fi.cobertura_cambial || "por confirmar"}` : "Por confirmar";
+        linhas.push([curto(p.nome), fi.gestora || "Por confirmar", mc, nf(p.valor), pct(p.peso),
           ytm !== null ? pct(ytm, 2) : "Por confirmar", dur !== null ? nf(dur, 1) : "Por confirmar"]);
-        for (const j of [5, 6]) if (linhas[linhas.length - 1][j] === "Por confirmar") cores[`${i},${j}`] = this.C.cinza;
+        for (const j of [1, 2, 5, 6]) if (linhas[linhas.length - 1][j] === "Por confirmar") cores[`${i},${j}`] = this.C.cinza;
       });
-      k.tabela(s, 0.6, 4.75, 12.2, ["Fundo / ETF", "Gestora", "Moeda-base · cobertura", "Valor (€)", "Peso", "YTM média", "Duration"],
-        linhas, [3.6, 1.6, 2.4, 1.2, 0.9, 1.25, 1.25], { alinhar: ["l", "l", "l", "r", "r", "r", "r"], fs: 10.5, rh: 0.33, cores });
+      k.tabela(s, 0.6, 4.45, 12.2, ["Fundo / ETF", "Gestora", "Moeda-base · cobertura", "Valor (€)", "Peso", "YTM média", "Duration"],
+        linhas, [3.3, 2.5, 2.0, 1.2, 0.8, 1.2, 1.2], { alinhar: ["l", "l", "l", "r", "r", "r", "r"], fs: 10, rh: 0.3, cores });
       const tipos = {};
       for (const p of bf) {
         const cat = ((f[p.isin] || {}).categoria || "").toLowerCase();
-        const t = cat.includes("soberan") ? "Dívida pública" : cat.includes("high yield") ? "High yield"
-          : cat.includes("corporate") ? "Crédito investment grade" : "Flexível / outro";
+        const t = p.classe !== "Obrigações" || cat.includes("monet") ? "Monetário" : cat.includes("soberan") ? "Dívida pública"
+          : cat.includes("high yield") ? "High yield" : cat.includes("corporate") ? "Crédito investment grade" : "Flexível / outro";
         tipos[t] = (tipos[t] || 0) + p.valor;
       }
       const tiposTxt = ordenarDesc(Object.entries(tipos), (kv) => kv[1]).map(([t, v]) => `${t} ${pct(v / totalBf, 0)}`).join(", ");
-      k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", `${tiposTxt} do bloco obrigacionista.`, { bh: 0.8 });
+      k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", `${tiposTxt} dos fundos de obrigações e monetário.`, { bh: 0.8 });
       const hy = tipos["High yield"] || 0;
-      k.ponto(s, 2, 6.95, 2.95, 5.9, "Risco e prazo",
+      k.ponto(s, 2, 6.95, 2.85, 5.9, "Risco e prazo",
         (hy ? `High yield com ${pct(hy / this.total, 0)} da carteira: maior rendimento e maior risco de crédito. ` : "")
         + "YTM e duration médias dos fundos por confirmar nas fichas.", { bh: 0.8 });
       k.nota(s, this.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. YTM e duration dos fundos só quando documentadas."));
@@ -699,35 +712,54 @@
       }
       const s = k.base("Performance da Carteira", msg);
       if (P.ilustrativo) k.label_box(s, 9.6, 0.4, 3.2, 0.3, "ILUSTRATIVO · DADOS FICTÍCIOS", this.C.destaque, BRANCO, 10);
-      [[P.ytd, "No ano (YTD)"], [P.ultimo_ano, "Último ano"], [P.acumulado, `Acumulado desde ${P.inicio}`], [P.anualizado, "Anualizado"],
-        ...outras.map((o) => [o.valor, o.rotulo])].filter(([v]) => tem(v)).slice(0, 4)
-        .forEach(([v, r], i) => k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r));
-      // Gráficos do relatório de performance do banco (lidos do PDF): substituem a série.
+      const kpis = [[P.ytd, "No ano (YTD)"], [P.ultimo_ano, "Último ano"], [P.acumulado, `Acumulado desde ${P.inicio}`], [P.anualizado, "Anualizado"],
+        ...outras.map((o) => [o.valor, o.rotulo])].filter(([v]) => tem(v)).slice(0, 4);
       const G = P.graficos || {};
-      const imgs = [["evolucao", "Evolução histórica da carteira"],
-        ["acumulada", "Rentabilidade acumulada no período" + (P.periodo_grafico ? ` (${P.periodo_grafico})` : "")]].filter(([c]) => G[c]);
-      imgs.forEach(([c, titulo], i) => {
-        const im = G[c], y = imgs.length === 2 ? [1.65, 4.0][i] : 1.65, hmax = imgs.length === 2 ? 1.9 : 4.3;
-        let w = 5.4, h = (w * im.h) / im.w;
+      const fora = this.fora();
+      const nota = (G.evolucao || G.acumulada
+        ? `Rentabilidades e gráficos do ${P.fonte}, pelo método ${P.metodo || "MWR"}. Não misturar com a variação face ao custo médio.`
+        : `Rentabilidades pelo método ${P.metodo || "MWR"}, do extrato de rentabilidade (${P.fonte || "PDF"}). Não misturar com a variação face ao custo médio.`)
+        + (fora.length ? ` As rentabilidades são da conta no relatório do banco, incluindo ${juntar(fora.map((f) => f.nome))}.` : "");
+      const classes = (x, y, w, h) => {
+        if (!P.classes || !Object.keys(P.classes).length) return;
+        k.subtitulo(s, x + 0.1, y - 0.3, w, "Por classe de ativos  (%)");
+        const cl = Object.keys(P.classes), n = P.classes[cl[0]].length;
+        const nomes = P.classes_colunas && P.classes_colunas.length === n ? P.classes_colunas : ["No ano", "Último ano", "Anualizado"].slice(0, n);
+        k.grafico_colunas_series(s, x, y, w, h, cl, nomes.map((nome, j) => [nome, cl.map((c) => P.classes[c][j])]),
+          [this.C.primaria, this.C.aux1, this.C.aux2, this.C.destaque].slice(0, n));
+      };
+      const imagem = (sl, im, x, y, wmax, hmax) => {
+        let w = wmax, h = (w * im.h) / im.w;
         if (h > hmax) { h = hmax; w = (h * im.w) / im.h; }
-        k.subtitulo(s, 2.95, y, 5, titulo);
-        k.picture(s, im, 2.85, y + 0.3, w, h);
-      });
-      if (!imgs.length && P.serie && P.serie.length) {
+        k.picture(sl, im, x, y, w, h);
+      };
+      if (G.evolucao || G.acumulada) {
+        // Gráficos do relatório do banco (lidos do PDF), em tamanho legível: indicadores em linha,
+        // rentabilidade acumulada e classes neste diapositivo; evolução histórica no seguinte.
+        const n = kpis.length, wk = (12.2 - 0.25 * (n - 1)) / Math.max(1, n);
+        kpis.forEach(([v, r], i) => k.kpi(s, 0.6 + i * (wk + 0.25), 1.6, wk, 1.05, spct(v / 100), r));
+        if (G.acumulada) {
+          k.subtitulo(s, 0.7, 2.9, 7.2, "Rentabilidade acumulada no período" + (P.periodo_grafico ? ` (${P.periodo_grafico})` : ""));
+          imagem(s, G.acumulada, 0.6, 3.2, 7.4, 3.3);
+          classes(8.3, 3.2, 4.5, 3.3);
+        } else classes(0.6, 3.2, 12.2, 3.3);
+        k.nota(s, nota);
+        if (G.evolucao) {
+          const s2 = k.base("Performance da Carteira | Evolução", "Evolução do valor da carteira e da rentabilidade, segundo o relatório do banco");
+          k.subtitulo(s2, 0.7, 1.65, 8, "Evolução histórica da carteira");
+          imagem(s2, G.evolucao, 0.6, 1.95, 12.2, 4.6);
+          k.nota(s2, nota);
+        }
+        return;
+      }
+      kpis.forEach(([v, r], i) => k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r));
+      if (P.serie && P.serie.length) {
         k.subtitulo(s, 2.95, 1.65, 5, "Rentabilidade acumulada no ano  (%)");
         const rot = P.serie.map(([a]) => { const [, m, dd] = a.split("-").map(Number); return `${dd} ${MES[m - 1]}`; });
         k.grafico_linha(s, 2.85, 1.95, 5.4, 4.6, rot, P.serie.map(([, v]) => v), this.C.primaria);
       }
-      if (P.classes && Object.keys(P.classes).length) {
-        k.subtitulo(s, 8.6, 1.65, 4, "Por classe de ativos  (%)");
-        const cl = Object.keys(P.classes), n = P.classes[cl[0]].length;
-        const nomes = P.classes_colunas && P.classes_colunas.length === n ? P.classes_colunas : ["No ano", "Último ano", "Anualizado"].slice(0, n);
-        k.grafico_colunas_series(s, 8.5, 1.95, 4.4, 4.0, cl, nomes.map((nome, j) => [nome, cl.map((c) => P.classes[c][j])]),
-          [this.C.primaria, this.C.aux1, this.C.aux2, this.C.destaque].slice(0, n));
-      }
-      k.nota(s, imgs.length
-        ? `Rentabilidades e gráficos do ${P.fonte}, pelo método ${P.metodo || "MWR"}. Não misturar com a variação face ao custo médio.`
-        : `Rentabilidades pelo método ${P.metodo || "MWR"}, do extrato de rentabilidade (${P.fonte || "PDF"}). Não misturar com a variação face ao custo médio.`);
+      classes(8.5, 1.95, 4.4, 4.0);
+      k.nota(s, nota);
     }
 
     composicao_ativos() {
@@ -782,11 +814,17 @@
 
     temas() {
       const k = this.k;
-      const temas = this.temas_sugeridos();
+      let temas = this.temas_sugeridos();
+      const fora = this.fora();
+      if (fora.length && !temas.some(([, t]) => t.includes(fora[0].nome))) {
+        const tot = (this.x.fora_da_analise || {}).total_pdf, v = soma(fora.map((f) => f.valor || 0));
+        temas = [["!", `Analisar ${juntar(fora.map((f) => f.nome))}${tot ? ` (${pct(v / tot, 0)} do património no relatório do banco)` : ""}: `
+          + "fora desta análise, composição a confirmar com a ficha do produto"], ...temas];
+      }
       const s = k.base("Temas para a Reunião", "Diagnóstico, mercado e perfil do cliente orientam os temas a discutir");
       const diag = [capitalizar(this.frase_composicao())];
       if (this.maior_pos()) diag.push(`Maior posição: ${this.peso_maior()} da carteira`);
-      if (this.temFx()) diag.push(`${pct(soma(Object.values(this.exposicao_cambial())), 0)} com exposição cambial sem cobertura`);
+      if (this.fxRelevante()) diag.push(`${pct(soma(Object.values(this.exposicao_cambial())), 0)} com exposição cambial sem cobertura`);
       const m = this.x.enquadramento_mercado || {};
       let merc = (m.destaques || []).map(([t]) => t).concat((m.pontos || []).map(([t]) => t).slice(0, 2));
       if (!merc.length) merc = ["[Pontos da visão de mercado]"];

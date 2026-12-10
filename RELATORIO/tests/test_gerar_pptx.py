@@ -141,6 +141,7 @@ def test_performance_com_graficos_do_pdf(tmp_path):
 
     from PIL import Image
     from pptx.enum.shapes import MSO_SHAPE_TYPE
+    from pptx.util import Inches
 
     def png(w, h):
         buf = io.BytesIO()
@@ -155,11 +156,13 @@ def test_performance_com_graficos_do_pdf(tmp_path):
     f = gerar(carregar("DEMO_mista_contrato.json"), externos=ext, codigo="DEMO001", pasta=tmp_path)
     prs, txt = textos(f)
     i = next(n for n, t in enumerate(txt) if "A carteira rende" in t)
-    sl = prs.slides[i]
-    imagens = [sh for sh in sl.shapes if sh.shape_type == MSO_SHAPE_TYPE.PICTURE]
-    assert len(imagens) == 2
-    assert all(abs(sh.width / sh.height - 3.0) < 0.15 for sh in imagens)  # sem deformar
-    assert "Evolução histórica da carteira" in txt[i] and "Rentabilidade acumulada no período" in txt[i]
+    # Dois diapositivos: indicadores, rentabilidade acumulada e classes; depois a evolução em largura total.
+    imagens = [[sh for sh in prs.slides[j].shapes if sh.shape_type == MSO_SHAPE_TYPE.PICTURE and sh.width > Inches(3)] for j in (i, i + 1)]
+    assert [len(x) for x in imagens] == [1, 1]
+    assert all(abs(sh.width / sh.height - 3.0) < 0.15 for x in imagens for sh in x)  # sem deformar
+    assert imagens[1][0].width >= Inches(12)  # evolução legível, em largura total
+    assert "Rentabilidade acumulada no período" in txt[i] and "Evolução histórica da carteira" in txt[i + 1]
+    assert "Performance da Carteira | Evolução" in txt[i + 1]
     assert "Rentabilidade acumulada no ano" not in txt[i]  # a série ilustrativa não aparece
     assert "A carteira rende +5,8% no ano e +4,9% ao ano desde 18/02/2025" in txt[i]
     assert "Rentabilidades e gráficos do relatório de performance do banco, posição a 09/12/2026, pelo método MWR (XIRR)." in txt[i]

@@ -171,8 +171,8 @@ um PowerPoint sem pedidos à rede.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.
 - [ ] Acabamento visual, no fim (página e PowerPoint, de uma só vez; cada mudança no
       PowerPoint entra nos dois geradores e é confirmada com comparar_pptx.py):
-  - [ ] Performance: gráficos do banco maiores. A 5,4" de largura, eixos e legendas
-        ficam ilegíveis (visto no teste no banco, 2026-12-10).
+  - [x] Performance: gráficos do banco maiores (2026-12-10): evolução em largura total num
+        diapositivo próprio.
   - [ ] Página: infografias e animações modernas (pedido de 2026-12-10).
 
 Objetivo final (pedido em 2026-12-09): largar os PDFs na página e receber o
