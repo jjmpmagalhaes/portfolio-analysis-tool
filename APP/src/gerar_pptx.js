@@ -679,7 +679,17 @@
       if (P.ilustrativo) k.label_box(s, 9.6, 0.4, 3.2, 0.3, "ILUSTRATIVO · DADOS FICTÍCIOS", this.C.destaque, BRANCO, 10);
       [[P.ytd, "No ano (YTD)"], [P.ultimo_ano, "Último ano"], [P.acumulado, `Acumulado desde ${P.inicio}`], [P.anualizado, "Anualizado"]]
         .forEach(([v, r], i) => k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r));
-      if (P.serie && P.serie.length) {
+      // Gráficos do relatório de performance do banco (lidos do PDF): substituem a série.
+      const G = P.graficos || {};
+      const imgs = [["evolucao", "Evolução histórica da carteira"], ["acumulada", "Rentabilidade acumulada no período"]].filter(([c]) => G[c]);
+      imgs.forEach(([c, titulo], i) => {
+        const im = G[c], y = imgs.length === 2 ? [1.65, 4.0][i] : 1.65, hmax = imgs.length === 2 ? 1.9 : 4.3;
+        let w = 5.4, h = (w * im.h) / im.w;
+        if (h > hmax) { h = hmax; w = (h * im.w) / im.h; }
+        k.subtitulo(s, 2.95, y, 5, titulo);
+        k.picture(s, im, 2.85, y + 0.3, w, h);
+      });
+      if (!imgs.length && P.serie && P.serie.length) {
         k.subtitulo(s, 2.95, 1.65, 5, "Rentabilidade acumulada no ano  (%)");
         const rot = P.serie.map(([a]) => { const [, m, dd] = a.split("-").map(Number); return `${dd} ${MES[m - 1]}`; });
         k.grafico_linha(s, 2.85, 1.95, 5.4, 4.6, rot, P.serie.map(([, v]) => v), this.C.primaria);
@@ -691,7 +701,9 @@
           [["No ano", cl.map((c) => P.classes[c][0])], ["Último ano", cl.map((c) => P.classes[c][1])], ["Anualizado", cl.map((c) => P.classes[c][2])]],
           [this.C.primaria, this.C.aux1, this.C.aux2]);
       }
-      k.nota(s, `Rentabilidades pelo método ${P.metodo || "MWR"}, do extrato de rentabilidade (${P.fonte || "PDF"}). Não misturar com a variação face ao custo médio.`);
+      k.nota(s, imgs.length
+        ? `Rentabilidades e gráficos do ${P.fonte}, pelo método ${P.metodo || "MWR"}. Não misturar com a variação face ao custo médio.`
+        : `Rentabilidades pelo método ${P.metodo || "MWR"}, do extrato de rentabilidade (${P.fonte || "PDF"}). Não misturar com a variação face ao custo médio.`);
     }
 
     temas() {

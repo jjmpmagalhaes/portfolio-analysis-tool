@@ -153,6 +153,21 @@ async def main(pasta: Path, marca: Path = MARCA_NEUTRA, pagina: Path = PAGINA):
             for d in dif[:25]:
                 print("   ", d)
             falhas += bool(dif)
+        # O fluxo real da performance: a página lê o PDF (fictício) e os dois geradores usam essa leitura.
+        perf = await page.evaluate(
+            """async (b64) => (await Performance.lerPerformance(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), pdfjsLib)).performance""",
+            base64.b64encode((FIX / "PERFORMANCE_ficticio.pdf").read_bytes()).decode())
+        nome = "DEMO_mista_RevRankingISIN_libreoffice.xlsx"
+        ext = json.loads((EXE / "externos_DEMO_mista.json").read_text(encoding="utf-8")) | {"performance": perf}
+        base = pasta / "DEMO_mista_com_PDF_performance"
+        Relatorio(extrair(FIX / nome), marca, ext, "DEMO01").construir().save(f"{base}_python.pptx")
+        Path(f"{base}_pagina.pptx").write_bytes(base64.b64decode(await gerar_na_pagina(page, FIX / nome, ext, "DEMO01")))
+        dif = comparar(descrever(f"{base}_python.pptx"), descrever(f"{base}_pagina.pptx"))
+        imagens = sum(f[0] == "imagem" for sl in descrever(f"{base}_python.pptx") for f in sl["formas"])
+        print(f"{'OK    ' if not dif else 'FALHOU'} DEMO mista + PDF de performance fictício: {len(dif)} diferenças, {imagens} imagens")
+        for d in dif[:25]:
+            print("   ", d)
+        falhas += bool(dif)
         for nome, construir in SINTETICOS.items():
             dados = construir()
             base = pasta / re.sub(r"\W+", "_", nome)

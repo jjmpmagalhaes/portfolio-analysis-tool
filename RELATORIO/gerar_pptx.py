@@ -13,7 +13,9 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
+import io
 import json
 import re
 from pathlib import Path
@@ -164,10 +166,17 @@ class Deck:
                   align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=shp)
         return shp
 
+    @staticmethod
+    def _origem(img):
+        """Caminho de ficheiro, ou imagem embutida {"data": "data:image/png;base64,…"} (ex.: gráficos do PDF)."""
+        if isinstance(img, dict):
+            return io.BytesIO(base64.b64decode(img["data"].split(",", 1)[1]))
+        return str(img)
+
     def picture(self, s, path, x, y, w, h, cobrir=False):
-        pic = s.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
+        pic = s.shapes.add_picture(self._origem(path), Inches(x), Inches(y), Inches(w), Inches(h))
         if cobrir:  # recorta para preencher sem deformar
-            iw, ih = Image.open(path).size
+            iw, ih = Image.open(self._origem(path)).size
             alvo, real = w / h, iw / ih
             if real > alvo:
                 corte = (1 - alvo / real) / 2
@@ -972,7 +981,22 @@ class Relatorio:
         for i, (v, r) in enumerate([(P["ytd"], "No ano (YTD)"), (P["ultimo_ano"], "Último ano"),
                                     (P["acumulado"], f"Acumulado desde {P['inicio']}"), (P["anualizado"], "Anualizado")]):
             k.kpi(s, 0.6, 1.75 + i * 1.25, 2.0, 1.1, spct(v / 100), r)
-        if P.get("serie"):
+        # Gráficos do relatório de performance do banco (lidos do PDF na página): substituem a série.
+        G = P.get("graficos") or {}
+        imgs = [(c, t) for c, t in (("evolucao", "Evolução histórica da carteira"),
+                                    ("acumulada", "Rentabilidade acumulada no período")) if G.get(c)]
+        for i, (c, titulo) in enumerate(imgs):
+            im = G[c]
+            y = (1.65, 4.0)[i] if len(imgs) == 2 else 1.65
+            hmax = 1.9 if len(imgs) == 2 else 4.3
+            w = 5.4
+            h = w * im["h"] / im["w"]
+            if h > hmax:
+                h = hmax
+                w = h * im["w"] / im["h"]
+            k.subtitulo(s, 2.95, y, 5, titulo)
+            k.picture(s, im, 2.85, y + 0.3, w, h)
+        if not imgs and P.get("serie"):
             k.subtitulo(s, 2.95, 1.65, 5, "Rentabilidade acumulada no ano  (%)")
             mes = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
             rot = [f"{dt.date.fromisoformat(a).day} {mes[dt.date.fromisoformat(a).month - 1]}" for a, _ in P["serie"]]
@@ -985,7 +1009,11 @@ class Relatorio:
                                      [("No ano", [P["classes"][c][0] for c in cl]), ("Último ano", [P["classes"][c][1] for c in cl]),
                                       ("Anualizado", [P["classes"][c][2] for c in cl])],
                                      [self.C["primaria"], self.C["aux1"], self.C["aux2"]])
-        k.nota(s, f"Rentabilidades pelo método {P.get('metodo', 'MWR')}, do extrato de rentabilidade ({P.get('fonte', 'PDF')}). Não misturar com a variação face ao custo médio.")
+        if imgs:
+            k.nota(s, f"Rentabilidades e gráficos do {P['fonte']}, pelo método {P.get('metodo') or 'MWR'}. "
+                      "Não misturar com a variação face ao custo médio.")
+        else:
+            k.nota(s, f"Rentabilidades pelo método {P.get('metodo', 'MWR')}, do extrato de rentabilidade ({P.get('fonte', 'PDF')}). Não misturar com a variação face ao custo médio.")
 
     def temas(self):
         k, d = self.k, self.d

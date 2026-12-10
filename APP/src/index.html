@@ -151,6 +151,11 @@
     color: var(--caneta); font-size: 1.05rem;
   }
   .campo input:focus { outline: none; border-bottom: 2px solid var(--caneta); }
+  .perf-graficos { display: grid; gap: .75rem; margin: .5rem 0 .75rem; }
+  .perf-graficos figure { margin: 0; }
+  .perf-graficos figcaption { font-size: .82rem; color: var(--tinta-suave); margin-bottom: .25rem; }
+  .perf-graficos img { display: block; width: 100%; height: auto; border: 1px solid var(--traco); background: #fff; }
+  #perf-avisos p { margin: 0 0 .5rem; }
   .ajuda { font-size: .82rem; color: var(--tinta-suave); margin: .3rem 0 0; }
   .nome-ficheiro { display: block; font-family: var(--numeros); color: var(--caneta); overflow-wrap: anywhere; }
   #codigo { text-transform: uppercase; }
@@ -264,6 +269,20 @@
       <div class="barras" id="barras"></div>
     </section>
 
+    <section class="bloco" id="bloco-performance">
+      <h2>Performance</h2>
+      <p class="ajuda" id="perf-ajuda">Opcional. Arraste para esta página o PDF do relatório de performance do cliente, ou
+        <button class="ligacao" type="button" id="abrir-pdf">escolha o PDF</button>. Os números e os gráficos entram no diapositivo de Performance.</p>
+      <input type="file" id="escolher-pdf" accept=".pdf" hidden>
+      <div id="perf-lido" hidden>
+        <dl class="numeros" id="perf-numeros"></dl>
+        <div id="perf-avisos"></div>
+        <div class="perf-graficos" id="perf-graficos"></div>
+        <p class="ajuda" id="perf-origem"></p>
+        <button class="ligacao" type="button" id="retirar-pdf">Retirar o PDF</button>
+      </div>
+    </section>
+
     <section class="bloco">
       <h2>Pendências do modelo</h2>
       <p class="resumo-pend" id="resumo-pend"></p>
@@ -312,12 +331,15 @@
 
 <!-- INLINE:../vendor/xlsx.full.min.js -->
 <!-- INLINE:../vendor/pptxgen.bundle.js -->
+<!-- INLINE:../vendor/pdf.min.js -->
+<!-- INLINE:../vendor/pdf.worker.min.js -->
 <!-- CONTRATO -->
 <!-- MARCA -->
 <!-- INLINE:extrair.js -->
 <!-- INLINE:regras.js -->
 <!-- INLINE:posicoes.js -->
 <!-- INLINE:integridade.js -->
+<!-- INLINE:performance.js -->
 <!-- INLINE:gerar_pptx.js -->
 <!-- INLINE:app.js -->
 </body>

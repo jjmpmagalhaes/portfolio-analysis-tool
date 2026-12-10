@@ -2,6 +2,29 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — PDF de performance na página
+
+### Adicionado
+
+- [APP/src/performance.js](APP/src/performance.js): a página lê o PDF de performance do banco
+  (pdf.js, sem internet): YTD, último ano, anualizado e acumulado (linha TOTAL da tabela por
+  ativo), período, método, rentabilidade por classe e os dois gráficos do banco. O nome e a
+  conta da capa não são lidos.
+- Página: bloco «Performance» para juntar o PDF depois do Excel (arrastar ou escolher). Mostra
+  o que foi lido, os gráficos e avisos; a secção Performance fica escolhida. Botão para retirar.
+- Avisos: Total da tabela por classe diferente da tabela por ativo; data do PDF diferente da
+  data do Excel; PDF que não é de performance é recusado.
+- Diapositivo de Performance (Python e página): com os gráficos do banco, substituem a série
+  ilustrativa; a nota indica a origem e a data de posição.
+- PDF fictício com o mesmo formato (`TESTES/FIXTURES/criar_performance_ficticio.py`) e
+  [DOCS/FORMATO_PDF_PERFORMANCE.md](DOCS/FORMATO_PDF_PERFORMANCE.md).
+
+### Verificado
+
+- `APP/tests/test_performance.py` (leitura e ecrã); teste novo no Python.
+- `comparar_pptx.py`: caso novo com a leitura do PDF fictício feita na página — iguais.
+- Dois PDF reais lidos localmente sem mostrar valores: coincidem com uma leitura independente.
+
 ## 2026-12-10 — Correções ao relatório (teste no banco)
 
 ### Corrigido (gerador Python e página)

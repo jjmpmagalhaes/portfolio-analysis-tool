@@ -132,3 +132,34 @@ def test_regras_moeda_emitente_e_liquidez_a_zero(tmp_path):
     assert "29% da carteira depende do USD sem cobertura cambial, através de fundos e ETF." in demo
     assert "The Goldman Sachs Group, Inc. é a maior exposição de crédito a um só emitente." in demo
     assert "Maior emitente de obrigações: The Goldman Sachs Group, Inc., com 14% da carteira." in demo
+
+
+def test_performance_com_graficos_do_pdf(tmp_path):
+    """Com os gráficos lidos do PDF do banco, o diapositivo usa-os em vez da série e diz a origem."""
+    import base64
+    import io
+
+    from PIL import Image
+    from pptx.enum.shapes import MSO_SHAPE_TYPE
+
+    def png(w, h):
+        buf = io.BytesIO()
+        Image.new("RGB", (w, h), "white").save(buf, "PNG")
+        return {"data": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "w": w, "h": h}
+
+    esperado = carregar("PERFORMANCE_ficticio_esperado.json")
+    ext = json.loads((EXE / "externos_DEMO_mista.json").read_text(encoding="utf-8"))
+    ext["performance"] = {k: esperado[k] for k in ("ytd", "ultimo_ano", "anualizado", "acumulado", "metodo", "classes")} | {
+        "inicio": "18/02/2025", "fonte": "relatório de performance do banco, posição a 09/12/2026",
+        "graficos": {"evolucao": png(3035, 974), "acumulada": png(2917, 974)}}
+    f = gerar(carregar("DEMO_mista_contrato.json"), externos=ext, codigo="DEMO001", pasta=tmp_path)
+    prs, txt = textos(f)
+    i = next(n for n, t in enumerate(txt) if "A carteira rende" in t)
+    sl = prs.slides[i]
+    imagens = [sh for sh in sl.shapes if sh.shape_type == MSO_SHAPE_TYPE.PICTURE]
+    assert len(imagens) == 2
+    assert all(abs(sh.width / sh.height - 3.0) < 0.15 for sh in imagens)  # sem deformar
+    assert "Evolução histórica da carteira" in txt[i] and "Rentabilidade acumulada no período" in txt[i]
+    assert "Rentabilidade acumulada no ano" not in txt[i]  # a série ilustrativa não aparece
+    assert "A carteira rende +5,8% no ano e +4,9% ao ano desde 18/02/2025" in txt[i]
+    assert "Rentabilidades e gráficos do relatório de performance do banco, posição a 09/12/2026, pelo método MWR (XIRR)." in txt[i]

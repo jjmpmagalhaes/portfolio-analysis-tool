@@ -128,4 +128,8 @@
 - Preenchimento por IA com a RevPromptIA testado no banco em 2026-12-09 (funcionou).
 - Correções ao relatório do teste no banco feitas em 2026-12-10 (Python e página iguais,
   incluindo casos construídos em RELATORIO/tests/casos_sinteticos.py).
-- Próximo passo: o PDF de performance, com um PDF fictício do mesmo formato.
+- PDF de performance lido na página (APP/src/performance.js, pdf.js) em 2026-12-10: números,
+  classes e os gráficos do banco no diapositivo, Python e página iguais. Formato em
+  DOCS/FORMATO_PDF_PERFORMANCE.md. Fonte das medidas: linha TOTAL da tabela por ativo.
+  Falta o teste no banco com um PDF real.
+- Próximo passo: v1.5 simulação para clientes novos (ROADMAP), ligada à Fase 2.

@@ -11,6 +11,7 @@
   let escolhas = null;   // secções escolhidas
   let temas = [];        // [sinal, texto]
   let integridade = null; // resultado do controlo do ficheiro
+  let perf = null;       // leitura do PDF de performance (opcional)
 
   // ---------- abrir ficheiro ----------
 
@@ -43,7 +44,8 @@
     profundidade = 0;
     document.body.classList.remove("a-arrastar");
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (f) abrir(f);
+    if (f && /\.pdf$/i.test(f.name)) abrirPdf(f);
+    else if (f) abrir(f);
     else aviso("O browser não recebeu um ficheiro. Grave primeiro o Excel numa pasta (por exemplo, no ambiente de trabalho) "
       + "e arraste-o daí, ou use «Escolher ficheiro». Anexos do Outlook e ficheiros dentro de um .zip não podem ser arrastados diretamente.");
   });
@@ -80,7 +82,8 @@
       d.meta.ficheiro_sha256 = await sha256(bytes);
       d.meta.extraido_em = new Date().toISOString().slice(0, 19);
       dados = d;
-      escolhas = R.seccoesSugeridas(dados, dados.externos);
+      perf = null;
+      escolhas = R.seccoesSugeridas(dados, externosBase());
       temas = R.temasSugeridos(dados, escolhas);
       mostrarCarteira(ficheiro.name);
     } catch (err) {
@@ -187,6 +190,7 @@
     )) : [el("li", { text: "Sem pendências registadas no modelo." })]));
 
     desenharIntegridade();
+    desenharPerformance();
     desenharSeccoes();
     desenharTemas();
     atualizarNome();
@@ -205,12 +209,65 @@
     )));
   }
 
+  // ---------- PDF de performance ----------
+
+  $("abrir-pdf").addEventListener("click", () => $("escolher-pdf").click());
+  $("escolher-pdf").addEventListener("change", (e) => {
+    if (e.target.files[0]) abrirPdf(e.target.files[0]);
+    e.target.value = "";
+  });
+  $("retirar-pdf").addEventListener("click", () => {
+    perf = null;
+    escolhas.O1 = false;
+    desenharPerformance();
+    desenharSeccoes();
+  });
+
+  async function abrirPdf(ficheiro) {
+    if (!dados) return mostrarErro("Abra primeiro o Excel do modelo.", "O PDF de performance junta-se depois, na página da carteira.");
+    document.body.classList.add("a-ler");
+    await new Promise((r) => setTimeout(r, 50));
+    try {
+      const r = await Performance.lerPerformance(new Uint8Array(await ficheiro.arrayBuffer()), pdfjsLib);
+      if (!r.performance) return aviso("PDF não usado: " + r.erros.join(" "));
+      const ref = dados.meta.data_referencia.valor, pos = r.performance.data_posicao;
+      if (ref && pos && ref !== pos)
+        r.avisos.unshift(`O PDF é de ${dataPt(pos)} e o Excel de ${dataPt(ref)}. Confirme que são da mesma data.`);
+      perf = r;
+      escolhas.O1 = true;
+      desenharPerformance();
+      desenharSeccoes();
+    } catch (err) {
+      console.error(err);
+      aviso("Não foi possível ler o PDF: " + err.message);
+    } finally {
+      document.body.classList.remove("a-ler");
+    }
+  }
+
+  function desenharPerformance() {
+    $("perf-lido").hidden = !perf;
+    $("perf-ajuda").hidden = Boolean(perf);
+    if (!perf) return;
+    const P = perf.performance, p = (v) => (v > 0 ? "+" : "") + R.pct(v / 100);
+    $("perf-numeros").replaceChildren(...[
+      ["No ano (YTD)", p(P.ytd)], ["Último ano", p(P.ultimo_ano)],
+      ["Anualizado", p(P.anualizado)], [`Acumulado desde ${P.inicio}`, p(P.acumulado)],
+    ].map(([rot, v]) => el("div", {}, el("dt", { text: rot }), el("dd", { text: v }))));
+    $("perf-avisos").replaceChildren(...perf.avisos.map((t) => el("p", {}, el("span", { class: "pendente", text: t }))));
+    const g = P.graficos, figs = [["evolucao", "Evolução histórica da carteira"], ["acumulada", "Rentabilidade acumulada no período"]];
+    $("perf-graficos").replaceChildren(...figs.filter(([k]) => g[k]).map(([k, t]) =>
+      el("figure", {}, el("figcaption", { text: t }), el("img", { src: g[k].data, alt: t }))));
+    $("perf-origem").textContent = `Lido do ${P.fonte}. Método: ${P.metodo}. O nome e a conta do PDF não são lidos.`;
+  }
+
   // ---------- folha do relatório ----------
 
   function desenharSeccoes() {
-    const sug = R.seccoesSugeridas(dados, dados.externos);
+    const ext = externosBase();
+    const sug = R.seccoesSugeridas(dados, ext);
     $("seccoes").replaceChildren(...R.SECCOES.map((s) => {
-      const bloqueada = s.externo && !dados.externos[s.externo];
+      const bloqueada = s.externo && !ext[s.externo];
       const id = "sec-" + s.cod;
       const caixa = el("input", { type: "checkbox", id });
       caixa.checked = Boolean(escolhas[s.cod]);
@@ -218,7 +275,7 @@
       caixa.addEventListener("change", () => { escolhas[s.cod] = caixa.checked; });
       const regra = el("span", { class: "regra" }, s.regra + ". ");
       if (!bloqueada) regra.append(el("span", { class: sug[s.cod] ? "sim" : "", text: sug[s.cod] ? "Sugerida para esta carteira." : "Não sugerida para esta carteira." }));
-      else regra.append("Ainda não disponível nesta página.");
+      else regra.append(s.externo === "performance" ? "Disponível depois de juntar o PDF de performance." : "Ainda não disponível nesta página.");
       return el("li", { class: bloqueada ? "bloqueada" : "" }, caixa, el("label", { for: id, text: s.nome }), regra);
     }));
     $("fixas").textContent = "Incluídas sempre: " + R.FIXAS.join(", ").toLowerCase().replace(/^./, (x) => x.toUpperCase()) + ".";
@@ -326,10 +383,14 @@
 
   // ---------- gerar e guardar ----------
 
+  function externosBase() {
+    return perf ? { ...dados.externos, performance: perf.performance } : { ...dados.externos };
+  }
+
   function externosAtuais() {
     const perfil = $("perfil").value.trim();
     return {
-      ...dados.externos,
+      ...externosBase(),
       perfil_mifid: perfil || null,
       temas_reuniao: temas.filter((t) => t[1].trim()).map((t) => [t[0], t[1].trim()]),
     };

@@ -147,9 +147,14 @@ um PowerPoint sem pedidos à rede.
   - [x] Visão geral: não mostrar contas de liquidez a zero nem contá-las.
   - [x] Mostrar GBX como GBP ao cliente.
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
-- [ ] Performance: ler o PDF de performance na página e usar os gráficos do banco no
-      PowerPoint. Construir com um PDF fictício com o mesmo formato. Por esclarecer: no PDF,
-      a rentabilidade anualizada total difere entre a tabela por classe e a tabela por ativo.
+- [x] Performance: ler o PDF de performance na página e usar os gráficos do banco no
+      PowerPoint (Python e página iguais), com um PDF fictício do mesmo formato (2026-12-10).
+  - [ ] Testar no PC do banco com um PDF real.
+  - [ ] Por esclarecer: no PDF, o anualizado do Total da tabela por classe mostra o total
+        acumulado da tabela por ativo. A página usa a tabela por ativo e avisa.
+- [ ] v1.5 Simulação para clientes novos (pedido do responsável, 2026-12-10): escolher
+      produtos e pesos e gerar o relatório como proposta, marcado «Simulação ilustrativa».
+      Junta-se à Fase 2. Confirmar o formato com compliance.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
       separado do código, mantido pela equipa; ISIN fora da base fica pendente.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.

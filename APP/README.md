@@ -9,11 +9,14 @@ O ficheiro Excel é lido apenas no computador; nada é enviado nem guardado.
    (duplo clique no ficheiro).
 2. Arrastar para qualquer ponto da página o Excel do modelo, já gravado no Excel,
    ou carregar em «Escolher ficheiro».
-3. Rever o resumo e as pendências, preencher o código de cliente e o perfil MiFID,
+3. Opcional: arrastar também o PDF de performance do cliente (ou «escolha o PDF» no bloco
+   Performance). A página mostra o que leu, os gráficos do banco e eventuais avisos, e a secção
+   Performance fica escolhida. O nome e a conta do PDF não são lidos.
+4. Rever o resumo e as pendências, preencher o código de cliente e o perfil MiFID,
    escolher as secções e editar os temas.
-4. «Gerar PowerPoint» cria `<CÓDIGO>_AnaliseCarteira_<DDmmAAAA>.pptx` nas transferências
+5. «Gerar PowerPoint» cria `<CÓDIGO>_AnaliseCarteira_<DDmmAAAA>.pptx` nas transferências
    do browser. Sem código, o ficheiro fica com `CÓDIGO_CLIENTE`.
-5. «Guardar dados (.json)» grava os dados e as escolhas, se forem precisos para conferir.
+6. «Guardar dados (.json)» grava os dados e as escolhas, se forem precisos para conferir.
 
 ## Começar pelas posições da plataforma
 
@@ -42,6 +45,7 @@ Um ISIN que não esteja na base fica pendente.
 | Gerar o PowerPoint na página (`src/gerar_pptx.js`) | Feito. Igual ao gerador Python nas 5 carteiras de teste, com a marca neutra e com um pacote de marca real |
 | Colar posições e preencher o modelo (`src/posicoes.js`) | Feito. Testado com uma colagem fictícia: leitura, verificações, preenchimento, recálculo (LibreOffice) e PowerPoint. Falta confirmar no Excel do banco |
 | Controlo de integridade do Excel (`src/integridade.js`) | Feito. Apanha fórmula apagada, gráfico em falta, instrumento fora da tabela e classificação por IA fora das listas |
+| PDF de performance (`src/performance.js`) | Feito. Testado com PDF fictício (normal e com a divergência do Total) e com dois PDF reais lidos localmente; diapositivo igual ao Python. Falta testar no PC do banco |
 | Cálculos dentro da página | Fase 2 |
 
 ## Estrutura
@@ -53,8 +57,10 @@ Um ISIN que não esteja na base fica pendente.
 - `src/posicoes.js`: leitura da tabela colada, verificações e preenchimento do modelo.
 - `src/integridade.js`: controlo do Excel largado (fórmulas, folhas e gráficos do modelo,
   instrumentos fora das tabelas das bases, classificações feitas por IA).
+- `src/performance.js`: leitura do PDF de performance do banco (DOCS/FORMATO_PDF_PERFORMANCE.md).
 - `src/app.js`: comportamento do ecrã.
-- `vendor/`: SheetJS 0.18.5 e PptxGenJS 4.0.1, com as licenças.
+- `vendor/`: SheetJS 0.18.5, PptxGenJS 4.0.1 e pdf.js 3.11.174 (versão «legacy», Apache 2.0),
+  com as licenças. O pdf.js corre sem «worker» separado e com `isEvalSupported:false`.
 - `build.js`: junta tudo num único ficheiro em `dist/`.
 
 A página é neutra, sem marca. A marca só entra no PowerPoint gerado, através de um
@@ -76,6 +82,7 @@ python APP/tests/test_pagina.py        # browser real, sem internet, incluindo o
 python APP/tests/test_posicoes.py      # colar posições: leitura, verificações e modelo preenchido
 python APP/tests/test_colar_ecra.py    # colar -> Excel -> recalcular -> página -> PowerPoint
 python APP/tests/test_integridade.py   # ficheiros estragados de propósito são apanhados
+python APP/tests/test_performance.py   # PDF de performance fictício: leitura, avisos e ecrã
 ```
 
 O teste do browser precisa de `pip install playwright` e `playwright install chromium`.

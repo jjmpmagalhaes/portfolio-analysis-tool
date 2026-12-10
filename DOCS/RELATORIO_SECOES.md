@@ -66,7 +66,7 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
 | C3 | Obrigações diretas | Condicional | Existem obrigações diretas | Cupão, maturidade, YTM, duration, rating; próximos cupões e reembolsos | Base Obrigações; Fluxos Obrigações; Relatorio A32:H35 | Existe; validação parcial (ver ROADMAP) |
 | C4 | Concentração | Condicional | Maior posição ≥ 20% ou Top 3 ≥ 50% | Maior posição, Top 3, Top 5, maior emitente, principal gestora | Indicadores J6:O14 | Existe e validado, incluindo «≥» |
 | C5 | Produto agrupado (ex.: Fund Mix) | Condicional | Posições marcadas como parte de um produto | Montante investido vs. valor atual, por produto e por fundo | Listagem de operações | Falta campo de agrupamento e montante investido |
-| O1 | Performance | Opcional | Extrato de rentabilidade disponível | Rentabilidade no ano, último ano, acumulada e anualizada; método (ex.: MWR); período; evolução; por classe e por ativo | Extrato de rentabilidade em PDF, fornecido por um colega com acesso | Fora do Excel; leitura do PDF por testar |
+| O1 | Performance | Opcional | Extrato de rentabilidade disponível | Rentabilidade no ano, último ano, acumulada e anualizada; método (ex.: MWR); período; evolução; por classe e por ativo | Extrato de rentabilidade em PDF, fornecido por um colega com acesso | Fora do Excel; PDF lido na página (DOCS/FORMATO_PDF_PERFORMANCE.md); falta teste no banco |
 | O2 | Stress | Opcional | Escolha do colega, nível Detalhado | Impacto por grupo e total, choques usados | Indicadores A16:G27 | Existe; cenário hipotético com choques editáveis (também na app) |
 | D1 | Diagnóstico e ajustes | Fixa | Sempre | Diagnóstico com números da carteira; mercado (F2); perfil a definir na reunião; ajustes a considerar | Diagnóstico a partir do Excel; ajustes escritos pelo colega | Diagnóstico por definir; ajustes manuais |
 | F5 | Próximos passos | Fixa | Sempre | Texto editável | Modelo da equipa | Fora do Excel |
@@ -88,6 +88,8 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
 - **O1:** obrigatório indicar o método de cálculo, o período e a fonte.
   Os números vêm do extrato e não são recalculados pela ferramenta.
   Sem extrato, a secção não aparece.
+  Com o PDF do banco, o diapositivo usa os dois gráficos do próprio relatório (evolução
+  histórica e rentabilidade acumulada) e a nota indica a origem e a data de posição.
 - **D1:** a ferramenta apresenta o diagnóstico com base nos números e
   **sugere temas de ajuste** em texto editável. O colega edita, apaga ou
   acrescenta. A ferramenta não propõe transações nem afirma adequação
@@ -131,8 +133,8 @@ Pendentes:
 
 - Obter a definição oficial dos perfis MiFID do BiG, para referência
   quando o perfil do cliente for fornecido.
-- Obter um extrato de performance em PDF sem dados de clientes,
-  para testar a leitura automática.
+- Extrato de performance: formato confirmado em 2026-12-09 e reproduzido num PDF fictício
+  (TESTES/FIXTURES/PERFORMANCE_ficticio.pdf).
 
 ## 8. Protótipo em PowerPoint
 
