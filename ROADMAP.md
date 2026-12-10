@@ -149,7 +149,7 @@ um PowerPoint sem pedidos à rede.
 - [ ] Liquidez: hoje é indicada à mão na página; ver se a plataforma permite copiar os saldos.
 - [x] Performance: ler o PDF de performance na página e usar os gráficos do banco no
       PowerPoint (Python e página iguais), com um PDF fictício do mesmo formato (2026-12-10).
-  - [ ] Testar no PC do banco com um PDF real.
+  - [x] Testar no PC do banco com um PDF real (2026-12-10): leu e gerou o diapositivo.
   - [ ] Por esclarecer: no PDF, o anualizado do Total da tabela por classe mostra o total
         acumulado da tabela por ativo. A página usa a tabela por ativo e avisa.
 - [ ] v1.5 Simulação para clientes novos (pedido do responsável, 2026-12-10): escolher
@@ -158,6 +158,11 @@ um PowerPoint sem pedidos à rede.
 - [ ] Base de instrumentos (obrigações, fundos e ETF) num ficheiro de dados
       separado do código, mantido pela equipa; ISIN fora da base fica pendente.
 - [ ] Fase 2: cálculos dentro da página, por partes, comparados com o Excel.
+- [ ] Acabamento visual, no fim (página e PowerPoint, de uma só vez; cada mudança no
+      PowerPoint entra nos dois geradores e é confirmada com comparar_pptx.py):
+  - [ ] Performance: gráficos do banco maiores. A 5,4" de largura, eixos e legendas
+        ficam ilegíveis (visto no teste no banco, 2026-12-10).
+  - [ ] Página: infografias e animações modernas (pedido de 2026-12-10).
 
 Objetivo final (pedido em 2026-12-09): largar os PDFs na página e receber o
 relatório, sem abrir o Excel. O Excel fica como referência de verificação.
