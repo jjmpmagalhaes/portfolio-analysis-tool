@@ -126,5 +126,6 @@
 - A página verifica a integridade do Excel largado (APP/src/integridade.js). As bases do
   modelo são tabelas do Excel: linhas escritas abaixo do fim da tabela não são vistas.
 - Preenchimento por IA com a RevPromptIA testado no banco em 2026-12-09 (funcionou).
-- Próximo passo: as 5 correções ao relatório listadas no ROADMAP; depois, o PDF de
-  performance.
+- Correções ao relatório do teste no banco feitas em 2026-12-10 (Python e página iguais,
+  incluindo casos construídos em RELATORIO/tests/casos_sinteticos.py).
+- Próximo passo: o PDF de performance, com um PDF fictício do mesmo formato.

@@ -1,0 +1,50 @@
+"""Casos de teste construídos a partir da carteira DEMO mista (dados fictícios).
+
+Servem para exercitar regras do relatório que as carteiras de teste não cobrem:
+exposição cambial por títulos diretos, GBX, contas de liquidez a zero e o maior emitente.
+Usados pelos testes do gerador Python e pela comparação com a página (APP/tests/comparar_pptx.py).
+"""
+import copy
+import json
+from pathlib import Path
+
+FIX = Path(__file__).resolve().parents[2] / "TESTES" / "FIXTURES"
+
+
+def _base():
+    return json.loads((FIX / "DEMO_mista_contrato.json").read_text(encoding="utf-8"))
+
+
+def acoes_diretas():
+    """Duas posições passam a ações diretas, em USD e em GBX; duas contas de liquidez a zero;
+    o maior emitente é a própria maior posição (não deve repetir-se)."""
+    d = _base()
+    pos = d["posicoes"]
+    ct = next(p for p in pos if p["nome"].startswith("CT (Lux)"))
+    ct.update(nome="Exemplo Tech Inc (fictício)", isin="US0000000AA1", instrumento="Ação", subtipo="Ação ordinária",
+              moeda="USD", emitente="Exemplo Tech Inc")
+    gov = next(p for p in pos if p["nome"].startswith("Vanguard EUR Eurozone"))
+    gov.update(nome="Exemplo Defence PLC (fictício)", isin="GB0000000AA2", instrumento="Ação", subtipo="Ação ordinária",
+               classe="Ações", moeda="GBX", emitente="Exemplo Defence PLC")
+    for nome in ("Utilização conta margem (fictício)", "Saldo CFD (fictício)"):
+        pos.append({k: None for k in pos[0]} | {"nome": nome, "instrumento": "Liquidez", "classe": "Liquidez",
+                                                 "moeda": "EUR", "valor": 0, "peso": 0, "estado": "ok"})
+    usd = d["derivados"]["exposicao_cambial_nao_coberta"]["USD"] + ct["peso"]
+    d["derivados"]["exposicao_cambial_nao_coberta"] = {"USD": usd, "GBX": gov["peso"]}
+    d["composicao"]["por_moeda_cotacao"] = [
+        {"rotulo": "EUR", "peso": 1 - ct["peso"] - gov["peso"], "estado": "ok"},
+        {"rotulo": "USD", "peso": ct["peso"], "estado": "ok"},
+        {"rotulo": "GBX", "peso": gov["peso"], "estado": "ok"}]
+    d["concentracao"]["maior_emitente"]["nome"]["valor"] = d["concentracao"]["maior_posicao"]["nome"]["valor"] + "."
+    return d
+
+
+def emitente_acao():
+    """O maior emitente é uma empresa cotada sem obrigações na carteira: exposição direta, não de crédito."""
+    d = acoes_diretas()
+    d["concentracao"]["maior_emitente"]["nome"]["valor"] = "Exemplo Tech Inc"
+    return d
+
+
+CASOS = {"sintético: ações diretas, GBX e liquidez a zero": acoes_diretas,
+         "sintético: maior emitente é uma ação": emitente_acao}

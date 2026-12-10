@@ -12,6 +12,7 @@ Requer: playwright (pip install playwright && playwright install chromium)
 import asyncio
 import base64
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -24,6 +25,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 from RELATORIO.extrair import extrair  # noqa: E402
 from RELATORIO.gerar_pptx import MARCA_NEUTRA, Relatorio  # noqa: E402
+from RELATORIO.tests.casos_sinteticos import CASOS as SINTETICOS  # noqa: E402
 
 PAGINA = RAIZ / "APP" / "dist" / "Relatorio_Carteira.html"
 FIX = RAIZ / "TESTES" / "FIXTURES"
@@ -118,6 +120,17 @@ async def gerar_na_pagina(page, xlsx: Path, externos, codigo):
     )
 
 
+async def gerar_dados_na_pagina(page, dados, codigo):
+    """Gera na página a partir de dados já extraídos (casos construídos)."""
+    return await page.evaluate(
+        """async ([dados, codigo]) => {
+            const pres = GeradorPPTX.construir(PptxGenJS, dados, window.MARCA, null, codigo, null);
+            const saida = await GeradorPPTX.ficheiro(pres, JSZip);
+            let bin = ""; for (const x of saida) bin += String.fromCharCode(x);
+            return btoa(bin);
+        }""", [dados, codigo])
+
+
 async def main(pasta: Path, marca: Path = MARCA_NEUTRA, pagina: Path = PAGINA):
     falhas = 0
     async with async_playwright() as p:
@@ -137,6 +150,16 @@ async def main(pasta: Path, marca: Path = MARCA_NEUTRA, pagina: Path = PAGINA):
             dif = comparar(descrever(py_path), descrever(js_path))
             n = len(Presentation(str(py_path)).slides)
             print(f"{'OK    ' if not dif else 'FALHOU'} {nome}: {n} diapositivos, {len(dif)} diferenças")
+            for d in dif[:25]:
+                print("   ", d)
+            falhas += bool(dif)
+        for nome, construir in SINTETICOS.items():
+            dados = construir()
+            base = pasta / re.sub(r"\W+", "_", nome)
+            Relatorio(dados, marca, None, "SINT").construir().save(f"{base}_python.pptx")
+            Path(f"{base}_pagina.pptx").write_bytes(base64.b64decode(await gerar_dados_na_pagina(page, dados, "SINT")))
+            dif = comparar(descrever(f"{base}_python.pptx"), descrever(f"{base}_pagina.pptx"))
+            print(f"{'OK    ' if not dif else 'FALHOU'} {nome}: {len(dif)} diferenças")
             for d in dif[:25]:
                 print("   ", d)
             falhas += bool(dif)

@@ -98,6 +98,16 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
   adequação ao cliente.
 - **I1:** se houver pendências críticas, o relatório indica-o e os
   indicadores afetados aparecem como indisponíveis ou mínimos.
+- **Exposição cambial (sumário, F4, C1):** o texto diz de onde vem a
+  exposição a cada moeda: títulos cotados nessa moeda, fundos e ETF com
+  moeda-base estrangeira sem cobertura, ou contas de liquidez nessa moeda.
+  As ações diretas em moeda estrangeira contam na componente acionista.
+  Ao cliente, cotações em pence (GBX) aparecem como libra (GBP).
+- **Maior emitente direto (C4):** só aparece quando é diferente da maior
+  posição. Só se chama «exposição de crédito» quando esse emitente tem
+  obrigações na carteira. Em C3 mostra-se o maior emitente de obrigações.
+- **Liquidez a zero (F3):** contas com saldo zero confirmado não aparecem
+  na tabela nem na contagem; a nota de rodapé indica que foram omitidas.
 
 ## 6. Níveis de detalhe
 

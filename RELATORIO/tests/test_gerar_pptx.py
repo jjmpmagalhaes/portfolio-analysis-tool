@@ -105,3 +105,30 @@ def test_tc12a_diapositivos_sem_zeros_inventados(tmp_path):
     assert "A maior é EDP, S.A., com ≥ 30%" in tudo
     assert "Obrigações valem 0%" not in tudo
     assert "Sonae SGPS SA (25%)" not in tudo
+
+
+def test_regras_moeda_emitente_e_liquidez_a_zero(tmp_path):
+    """Correções do teste no banco (2026-12-09): origem da exposição cambial, GBX como GBP,
+    maior emitente sem repetir nem chamar crédito a uma ação, contas a zero omitidas."""
+    from RELATORIO.tests.casos_sinteticos import acoes_diretas, emitente_acao
+
+    def tudo(dados):
+        caminho = gerar(dados, codigo="TESTE", pasta=tmp_path, data=None)
+        return "\n".join(textos(caminho)[1])
+
+    t = tudo(acoes_diretas())
+    assert "39% da carteira depende do USD sem cobertura cambial: 10% em títulos cotados em USD e 29% através de fundos e ETF." in t
+    assert "Cotação em EUR, USD e GBP." in t and "GBX" not in t
+    assert "sobretudo através de fundos e ETF" not in t and "incluindo fundos e ETF cotados em EUR" not in t
+    assert "Maior emitente direto" not in t                      # é a própria maior posição
+    assert "Utilização conta margem" not in t and "Contas de liquidez com saldo zero não são mostradas." in t
+    assert "7 + 1" in t
+    assert "48% da carteira em ações expostas a moeda estrangeira sem cobertura" in t  # 29% via ETF + 10,5% USD + 8,9% GBX
+    t2 = tudo(emitente_acao())
+    assert "Exemplo Tech Inc é a maior exposição direta a um só emitente." in t2
+    assert "exposição de crédito" not in t2
+
+    demo = tudo(json.loads((FIX / "DEMO_mista_contrato.json").read_text(encoding="utf-8")))
+    assert "29% da carteira depende do USD sem cobertura cambial, através de fundos e ETF." in demo
+    assert "The Goldman Sachs Group, Inc. é a maior exposição de crédito a um só emitente." in demo
+    assert "Maior emitente de obrigações: The Goldman Sachs Group, Inc., com 14% da carteira." in demo

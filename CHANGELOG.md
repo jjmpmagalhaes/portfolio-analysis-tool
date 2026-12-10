@@ -2,6 +2,27 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-10 — Correções ao relatório (teste no banco)
+
+### Corrigido (gerador Python e página)
+
+- Exposição cambial: o texto diz de onde vem (títulos cotados na moeda, fundos e ETF,
+  contas de liquidez), em vez de afirmar sempre «sobretudo através de fundos e ETF».
+- Componente acionista: «Moeda sem cobertura» conta também as ações diretas em moeda
+  estrangeira (antes só os fundos e ETF).
+- GBX aparece como GBP ao cliente.
+- Concentração: o maior emitente direto só aparece se for diferente da maior posição e só
+  é «exposição de crédito» quando tem obrigações na carteira. Obrigações diretas: mostra o
+  maior emitente de obrigações e o peso.
+- Gráfico da valorização: os nomes passam para a margem, sem barras por cima.
+- Visão geral: contas de liquidez com saldo zero não aparecem nem contam; a nota indica-o.
+
+### Verificado
+
+- Casos construídos a partir da carteira DEMO (`RELATORIO/tests/casos_sinteticos.py`):
+  ações diretas em USD e GBX, contas a zero e maior emitente; teste novo no Python.
+- Página e Python iguais nas 5 carteiras de teste e nos 2 casos construídos.
+
 ## 2026-12-09 — Controlo de integridade do Excel
 
 ### Adicionado

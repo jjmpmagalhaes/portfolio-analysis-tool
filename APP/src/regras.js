@@ -29,6 +29,22 @@
     return { texto: e === "minimo" ? "≥ " + t : t, estado: e };
   }
 
+  // Pence de libra (GBX) é uma convenção de cotação: ao cliente mostra-se a moeda, GBP.
+  const MOEDAS_CLIENTE = { GBX: "GBP", GBp: "GBP" };
+  const moedaCliente = (m) => MOEDAS_CLIENTE[m] || m;
+  function exposicaoCambial(d) {
+    const out = {};
+    for (const [m, v] of Object.entries(d.derivados.exposicao_cambial_nao_coberta)) out[moedaCliente(m)] = (out[moedaCliente(m)] || 0) + v;
+    return out;
+  }
+  const juntar = (xs) => (xs.length <= 1 ? (xs[0] || "") : xs.slice(0, -1).join(", ") + " e " + xs[xs.length - 1]);
+  /* Nomes da mesma entidade, ignorando pontuação e sufixos (ex.: «Palo Alto Networks Inc.»). */
+  function mesmoNome(a, b) {
+    const n = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const na = n(a), nb = n(b);
+    return Boolean(na && nb) && (na.startsWith(nb) || nb.startsWith(na));
+  }
+
   const curto = (nome) => (nome.length <= NOMES_CURTOS_MAX ? nome : nome.slice(0, NOMES_CURTOS_MAX - 1) + "…");
 
   function nomeFicheiro(codigo, data = new Date()) {
@@ -93,7 +109,7 @@
     const mp = d.concentracao.maior_posicao;
     if (sec.C4 && mp.nome.valor && num(mp.peso.valor) !== null)
       temas.push(["↔", `Rever o peso de ${curto(mp.nome.valor)} (${mostrar(mp.peso, (v) => pct(v, 0)).texto}) e a diversificação das maiores posições`]);
-    const fx = Object.entries(d.derivados.exposicao_cambial_nao_coberta);
+    const fx = Object.entries(exposicaoCambial(d));
     if (fx.length) {
       const [m, v] = fx.reduce((a, b) => (b[1] > a[1] ? b : a));
       temas.push(["?", `Avaliar a cobertura cambial de parte dos ${pct(v, 0)} expostos ao ${m}`]);
@@ -109,7 +125,7 @@
   }
 
   const api = {
-    CODIGO_VAZIO, nf, pct, eur, mil, num, mostrar, curto, nomeFicheiro,
+    CODIGO_VAZIO, nf, pct, eur, mil, num, mostrar, curto, nomeFicheiro, moedaCliente, exposicaoCambial, juntar, mesmoNome,
     SECCOES, FIXAS, seccoesSugeridas, composicaoConhecida, fraseComposicao, perfilCarteira, maiorPosicao, temasSugeridos,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

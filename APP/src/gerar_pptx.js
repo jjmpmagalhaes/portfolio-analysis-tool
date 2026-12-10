@@ -10,7 +10,7 @@
 (function (raiz) {
   "use strict";
   const R = typeof module !== "undefined" && module.exports ? require("./regras.js") : raiz.Regras;
-  const { nf, pct, eur, mil, num, curto, CODIGO_VAZIO } = R;
+  const { nf, pct, eur, mil, num, curto, CODIGO_VAZIO, moedaCliente, juntar, mesmoNome } = R;
 
   const mostrar = (campo, fmt) => R.mostrar(campo, fmt).texto;
   const spct = (v, d = 1) => (v > 0 ? "+" : "") + pct(v, d);
@@ -243,7 +243,44 @@
     fundos() { return Object.fromEntries(this.d.fundos.map((f) => [f.isin, f])); }
     frase_composicao() { return R.fraseComposicao(this.d); }
     perfil_carteira() { return R.perfilCarteira(this.d); }
-    exposicao_cambial() { return this.d.derivados.exposicao_cambial_nao_coberta; }
+    exposicao_cambial() { return R.exposicaoCambial(this.d); }
+
+    /* Moeda a que a posição está exposta: moeda-base de um fundo ou ETF sem cobertura, senão a da posição. */
+    moeda_exposicao(p) {
+      const fi = this.fundos()[p.isin] || {};
+      if (fi.moeda_base && fi.moeda_base !== "EUR" && String(fi.cobertura_cambial ?? "").toLowerCase().startsWith("não")) return fi.moeda_base;
+      return p.moeda;
+    }
+
+    /* Peso da exposição a uma moeda por origem: títulos diretos, fundos e ETF, liquidez. */
+    origem_cambial(moeda) {
+      const partes = { titulos: 0, fundos: 0, liquidez: 0 };
+      for (const p of this.d.posicoes) {
+        if (num(p.valor) === null || !this.total) continue;
+        const m = this.moeda_exposicao(p);
+        if (!m || moedaCliente(m) !== moeda) continue;
+        const tipo = ["Fundo", "ETF"].includes(p.instrumento) ? "fundos" : p.instrumento === "Liquidez" ? "liquidez" : "titulos";
+        partes[tipo] += p.valor / this.total;
+      }
+      return partes;
+    }
+
+    frase_cambial() {
+      const [m, v] = this.maiorFx();
+      const desc = { titulos: `em títulos cotados em ${m}`, fundos: "através de fundos e ETF", liquidez: `em contas de liquidez em ${m}` };
+      const origens = Object.entries(this.origem_cambial(m)).filter(([, peso]) => peso > 0.0005).map(([k, peso]) => [peso, desc[k]]);
+      const base = `${pct(v, 0)} da carteira depende do ${m} sem cobertura cambial`;
+      if (origens.length === 1) return `${base}, ${origens[0][1]}.`;
+      return `${base}: ` + juntar(origens.map(([peso, d]) => `${pct(peso, 0)} ${d}`)) + ".";
+    }
+
+    maior_emitente_txt() {
+      const e = this.d.concentracao.maior_emitente, nome = e.nome.valor, mp = this.maior_pos();
+      if (!nome || !num(e.peso.valor) || (mp && mesmoNome(nome, mp.nome))) return null;
+      const credito = this.pos.some((p) => p.instrumento === "Obrigação" && mesmoNome(p.emitente || "", nome));
+      return [`Maior emitente direto: ${mostrar(e.peso, (v) => pct(v, 0))}`,
+        `${nome} é a maior exposição ${credito ? "de crédito" : "direta"} a um só emitente.`];
+    }
     maiorFx() { return maxPor(Object.entries(this.exposicao_cambial()), (kv) => kv[1]); }
     temFx() { return Object.keys(this.exposicao_cambial()).length > 0; }
     temas_sugeridos() {
@@ -303,7 +340,7 @@
         + `A maior é ${curto(mp.nome)}, com ${this.peso_maior()}.`]);
       if (this.temFx()) {
         const [m, v] = this.maiorFx();
-        pontos.push([`${m} sem cobertura`, `${pct(v, 0)} da carteira depende do ${m}, incluindo fundos e ETF cotados em EUR.`]);
+        pontos.push([`${m} sem cobertura`, this.frase_cambial()]);
       }
       if (this.sec.C3) {
         const anos = d.derivados.prazo_residual_anos.map((p) => p.anos);
@@ -363,7 +400,10 @@
         + (mp ? `, com ${curto(mp.nome)} como maior posição (${this.peso_maior()})` : "");
       const s = k.base("Análise de Carteira | Visão Geral", msg);
       const linhas = [], cores = {};
-      d.posicoes.slice(0, 12).forEach((p, i) => {
+      // Contas de liquidez com saldo zero confirmado não entram na tabela nem na contagem.
+      const mostrarPos = d.posicoes.filter((p) => !(p.instrumento === "Liquidez" && num(p.valor) === 0));
+      const omitidas = d.posicoes.length - mostrarPos.length;
+      mostrarPos.slice(0, 12).forEach((p, i) => {
         const v = num(p.variacao_pct);
         linhas.push([curto(p.nome), p.classe || "—", p.instrumento || "—",
           num(p.valor) !== null ? nf(p.valor) : "Por confirmar",
@@ -377,10 +417,11 @@
       k.tabela(s, 0.6, 1.7, 8.9, ["Posição", "Classe", "Instrumento", "Valor (€)", "Peso", "Var.*"], linhas,
         [3.25, 1.2, 1.15, 1.25, 1.0, 1.05], { alinhar: ["l", "l", "l", "r", "r", "r"], cores, rh });
       k.kpi(s, 9.85, 1.7, 2.9, 1.05, mil(this.total), "Património total");
-      k.kpi(s, 9.85, 2.9, 2.9, 1.05, `${this.pos.length} + ${d.posicoes.length - this.pos.length}`, "Títulos + contas de liquidez");
+      k.kpi(s, 9.85, 2.9, 2.9, 1.05, `${this.pos.length} + ${mostrarPos.length - this.pos.length}`, "Títulos + contas de liquidez");
       k.kpi(s, 9.85, 4.1, 2.9, 1.05, this.cl_txt("Ações"), "Exposição a ações (sem misto)");
       k.kpi(s, 9.85, 5.3, 2.9, 1.05, mostrar(d.resumo.liquidez_peso, (v) => pct(v, 0)), "Liquidez em conta");
-      const extra = d.posicoes.length > 12 ? " Tabela limitada às 12 primeiras posições." : "";
+      let extra = mostrarPos.length > 12 ? " Tabela limitada às 12 primeiras posições." : "";
+      if (omitidas) extra += " Contas de liquidez com saldo zero não são mostradas.";
       k.nota(s, this.fonte("* Variação face ao custo médio, em EUR, conforme o extrato." + extra));
     }
 
@@ -409,14 +450,10 @@
       if (reg.length) k.grafico_barras(s, 4.55, 2.0, 4.1, 3.3, reg.map((r) => r[0]), reg.map((r) => pyRound(r[1] * 100, 1)),
         this.C.primaria, { maximo: Math.max(...reg.map((r) => r[1])) * 100 * 1.3 });
       k.rect(s, 9.0, 1.75, 3.85, 1.85, this.C.claro, true);
-      const moedas = d.composicao.por_moeda_cotacao.filter((l) => num(l.peso)).map((l) => l.rotulo);
-      let txt;
-      if (this.temFx()) {
-        const [m, v] = this.maiorFx();
-        txt = `Cotação em ${moedas.join(", ")}, mas ${pct(v)} da carteira depende do ${m} sem cobertura, sobretudo através de fundos e ETF.`;
-      } else {
-        txt = `Cotação em ${moedas.join(", ") || "EUR"} e sem exposição cambial não coberta identificada nos fundos documentados.`;
-      }
+      const moedas = [...new Set(d.composicao.por_moeda_cotacao.filter((l) => num(l.peso)).map((l) => moedaCliente(l.rotulo)))];
+      const txt = this.temFx()
+        ? `Cotação em ${juntar(moedas)}. ${this.frase_cambial()}`
+        : `Cotação em ${juntar(moedas) || "EUR"} e sem exposição cambial não coberta identificada nos fundos documentados.`;
       k.text(s, 9.2, 1.88, 3.5, 1.6, [[["Moeda: o que a cotação não mostra", { bold: true, size: 13.5, color: this.C.primaria }]], [[txt, { size: 12 }]]]);
       k.rect(s, 9.0, 3.8, 3.85, 1.85, this.C.primaria, true);
       const perfil = this.x.perfil_mifid;
@@ -451,8 +488,7 @@
       }
       const g = conc.principal_gestora;
       if (g.nome.valor) pts.push([`Uma gestora com ${mostrar(g.peso, (v) => pct(v, 0))}`, `${g.nome.valor} gere a maior parte dos fundos e ETF. Os ativos de fundos UCITS estão segregados dos da gestora.`]);
-      const e = conc.maior_emitente;
-      if (e.nome.valor && num(e.peso.valor)) pts.push([`Maior emitente direto: ${mostrar(e.peso, (v) => pct(v, 0))}`, `${e.nome.valor} é a maior exposição de crédito a um só emitente.`]);
+      if (this.maior_emitente_txt()) pts.push(this.maior_emitente_txt());
       pts.slice(0, 3).forEach(([t, c], i) => k.ponto(s, i + 1, 7.45, 3.2 + i * 1.1, 5.4, t, c, { bh: 0.72 }));
       const extra = this.ranking_minimo() ? " Valores mínimos («≥»): há posições sem ISIN fora do ranking." : "";
       k.nota(s, this.fonte("Ranking por ISIN, sem liquidez em conta, com pesos sobre a carteira total." + extra));
@@ -476,17 +512,15 @@
       if (vr.length) k.grafico_barras(s, 0.5, 4.35, 5.9, 2.0, vr.map((v) => v[0]), vr.map((v) => pyRound(v[1] * 100, 1)),
         vr.map((v) => (v[1] >= 0 ? this.C.positivo : this.C.negativo)), {
           fmt: '+0.0"%";−0.0"%"', maximo: Math.max(...vr.map((v) => Math.abs(v[1]))) * 100 * 1.35,
-          minimo: Math.min(0, Math.min(...vr.map((v) => v[1])) * 135), gap: 40,
+          minimo: Math.min(0, Math.min(...vr.map((v) => v[1])) * 135), rotulosEmBaixo: true, gap: 40,
         });
       const regioes = {};
       for (const p of acc) regioes[p.regiao || "—"] = (regioes[p.regiao || "—"] || 0) + p.valor;
       const regTxt = ordenarDesc(Object.entries(regioes), (kv) => kv[1]).map(([r, v]) => `${r} ${pct(v / totalAcc, 0)}`).join(", ");
       const pts = [["Distribuição geográfica", `${regTxt}. Sem exposição dedicada às regiões ausentes desta lista.`]];
-      const naoCob = acc.filter((p) => {
-        const fi = f[p.isin] || {};
-        return ![null, undefined, "EUR"].includes(fi.moeda_base) && String(fi.cobertura_cambial ?? "").toLowerCase().startsWith("não");
-      });
-      if (naoCob.length) pts.push(["Moeda sem cobertura", `${pct(soma(naoCob.map((p) => p.peso)), 0)} da carteira em ações com moeda-base estrangeira e sem cobertura: a valorização do euro reduz o retorno.`]);
+      // Ações diretas cotadas em moeda estrangeira e fundos ou ETF com moeda-base estrangeira sem cobertura.
+      const naoCob = acc.filter((p) => ![null, undefined, "EUR"].includes(this.moeda_exposicao(p)));
+      if (naoCob.length) pts.push(["Moeda sem cobertura", `${pct(soma(naoCob.map((p) => p.peso)), 0)} da carteira em ações expostas a moeda estrangeira sem cobertura: a valorização do euro reduz o retorno.`]);
       const ganhos = acc.filter((p) => num(p.variacao_eur) && p.variacao_eur > 0);
       if (ganhos.length) pts.push(["Ganhos latentes a considerar", `+${mil(soma(ganhos.map((p) => p.variacao_eur)))} em ações. Um rebalanceamento deve ponderar o impacto fiscal.`]);
       if (this.cl("Misto") > 0) pts.push(["Fundo misto à parte", `O fundo misto (${pct(this.cl("Misto"))}) também tem ações, sem decomposição disponível.`]);
@@ -572,7 +606,14 @@
       const anos = Object.values(prazos).sort((a, b) => a - b);
       k.ponto(s, 1, 6.35, 1.8, 6.5, "Prazos residuais", `Entre ${nf(anos[0], 1)} e ${nf(anos[anos.length - 1], 1)} anos: `
         + (anos[anos.length - 1] < 4 ? "pouca sensibilidade a taxas, mas pouco tempo a fixar as yields atuais." : "sensibilidade relevante a variações de taxas."), { bh: 0.8 });
-      k.ponto(s, 2, 6.35, 2.95, 6.5, "Crédito", `Maior emitente direto: ${d.concentracao.maior_emitente.nome.valor || "—"}.`, { bh: 0.6 });
+      const porEmitente = {};
+      for (const p of bd) if (p.emitente && num(p.peso) !== null) porEmitente[p.emitente] = (porEmitente[p.emitente] || 0) + p.peso;
+      if (Object.keys(porEmitente).length) {
+        const [em, pe] = maxPor(Object.entries(porEmitente), (kv) => kv[1]);
+        k.ponto(s, 2, 6.35, 2.95, 6.5, "Crédito", `Maior emitente de obrigações: ${em}, com ${pct(pe, 0)} da carteira.`, { bh: 0.6 });
+      } else {
+        k.ponto(s, 2, 6.35, 2.95, 6.5, "Crédito", "Emitentes das obrigações por confirmar.", { bh: 0.6 });
+      }
       if (pend.length || linhas.some((r) => r[6] === "Por confirmar")) {
         k.label_box(s, 0.6, 5.65, 2.6, 0.3, "YTM e duration indicativos", this.C.destaque, BRANCO, 10);
         k.text(s, 3.35, 5.6, 8.4, 0.45, "Valores das fontes registadas, ainda por confirmar no modelo. A agenda de cupões fica disponível após confirmar o nominal detido.", { size: 11, anchor: "middle" });

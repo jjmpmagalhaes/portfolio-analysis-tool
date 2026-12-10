@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 from PIL import Image
@@ -458,7 +459,55 @@ class Relatorio:
         return "equilibrada entre crescimento e proteção"
 
     def exposicao_cambial(self):
-        return self.d["derivados"]["exposicao_cambial_nao_coberta"]
+        """Exposição cambial sem cobertura, por moeda, com GBX (pence) mostrado como GBP."""
+        out = {}
+        for m, v in self.d["derivados"]["exposicao_cambial_nao_coberta"].items():
+            out[moeda_cliente(m)] = out.get(moeda_cliente(m), 0) + v
+        return out
+
+    def moeda_exposicao(self, p):
+        """Moeda a que a posição está exposta: a moeda-base de um fundo ou ETF sem cobertura,
+        senão a moeda da posição (mesma regra do derivado do extrator)."""
+        fi = self.fundos().get(p.get("isin")) or {}
+        if fi.get("moeda_base") and fi["moeda_base"] != "EUR" and str(fi.get("cobertura_cambial") or "").lower().startswith("não"):
+            return fi["moeda_base"]
+        return p.get("moeda")
+
+    def origem_cambial(self, moeda):
+        """Peso da exposição a uma moeda por origem: títulos diretos, fundos e ETF, liquidez.
+        Mesma regra do derivado do extrator: fundo ou ETF com moeda-base estrangeira e sem
+        cobertura conta na moeda-base."""
+        partes = {"titulos": 0.0, "fundos": 0.0, "liquidez": 0.0}
+        for p in self.d["posicoes"]:
+            if num(p.get("valor")) is None or not self.total:
+                continue
+            m = self.moeda_exposicao(p)
+            if not m or moeda_cliente(m) != moeda:
+                continue
+            tipo = "fundos" if p.get("instrumento") in ("Fundo", "ETF") else "liquidez" if p.get("instrumento") == "Liquidez" else "titulos"
+            partes[tipo] += p["valor"] / self.total
+        return partes
+
+    def frase_cambial(self):
+        """Ex.: «80% da carteira depende do USD sem cobertura cambial, em títulos cotados em USD.»"""
+        m, v = max(self.exposicao_cambial().items(), key=lambda kv: kv[1])
+        desc = {"titulos": f"em títulos cotados em {m}", "fundos": "através de fundos e ETF",
+                "liquidez": f"em contas de liquidez em {m}"}
+        origens = [(peso, desc[k]) for k, peso in self.origem_cambial(m).items() if peso > 0.0005]
+        base = f"{pct(v, 0)} da carteira depende do {m} sem cobertura cambial"
+        if len(origens) == 1:
+            return f"{base}, {origens[0][1]}."
+        return f"{base}: " + juntar([f"{pct(peso, 0)} {d}" for peso, d in origens]) + "."
+
+    def maior_emitente_txt(self):
+        """Ponto do maior emitente direto, só quando acrescenta informação à maior posição."""
+        e = self.d["concentracao"]["maior_emitente"]
+        nome, mp = e["nome"]["valor"], self.maior_pos()
+        if not nome or not num(e["peso"]["valor"]) or (mp and mesmo_nome(nome, mp["nome"])):
+            return None
+        credito = any(p.get("instrumento") == "Obrigação" and mesmo_nome(p.get("emitente") or "", nome) for p in self.pos)
+        return [f"Maior emitente direto: {mostrar(e['peso'], lambda v: pct(v, 0))}",
+                f"{nome} é a maior exposição {'de crédito' if credito else 'direta'} a um só emitente."]
 
     def temas_sugeridos(self):
         if self.x.get("temas_reuniao"):
@@ -559,7 +608,7 @@ class Relatorio:
                            f"A maior é {curto(mp['nome'])}, com {self.peso_maior()}."])
         if fx:
             m, v = max(fx.items(), key=lambda kv: kv[1])
-            pontos.append([f"{m} sem cobertura", f"{pct(v, 0)} da carteira depende do {m}, incluindo fundos e ETF cotados em EUR."])
+            pontos.append([f"{m} sem cobertura", self.frase_cambial()])
         if self.sec.get("C3"):
             prazos = d["derivados"]["prazo_residual_anos"]
             pontos.append(["Obrigações diretas", f"{len(prazos)} emissões, com prazos residuais entre {nf(min(p['anos'] for p in prazos), 1)} e {nf(max(p['anos'] for p in prazos), 1)} anos."])
@@ -621,7 +670,10 @@ class Relatorio:
               (f", com {curto(mp['nome'])} como maior posição ({self.peso_maior()})" if mp else "")
         s = k.base("Análise de Carteira | Visão Geral", msg)
         linhas, cores = [], {}
-        for i, p in enumerate(d["posicoes"][:12]):
+        # Contas de liquidez com saldo zero confirmado não entram na tabela nem na contagem.
+        mostrar_pos = [p for p in d["posicoes"] if not (p.get("instrumento") == "Liquidez" and num(p.get("valor")) == 0)]
+        omitidas = len(d["posicoes"]) - len(mostrar_pos)
+        for i, p in enumerate(mostrar_pos[:12]):
             v = num(p.get("variacao_pct"))
             linhas.append([curto(p["nome"]), p.get("classe") or "—", p.get("instrumento") or "—",
                            nf(p["valor"]) if num(p.get("valor")) is not None else "Por confirmar",
@@ -636,10 +688,12 @@ class Relatorio:
                  [3.25, 1.2, 1.15, 1.25, 1.0, 1.05], ["l", "l", "l", "r", "r", "r"], cores=cores, rh=rh)
         liq = d["resumo"]["liquidez_peso"]
         k.kpi(s, 9.85, 1.7, 2.9, 1.05, mil(self.total), "Património total")
-        k.kpi(s, 9.85, 2.9, 2.9, 1.05, f"{len(self.pos)} + {len(d['posicoes']) - len(self.pos)}", "Títulos + contas de liquidez")
+        k.kpi(s, 9.85, 2.9, 2.9, 1.05, f"{len(self.pos)} + {len(mostrar_pos) - len(self.pos)}", "Títulos + contas de liquidez")
         k.kpi(s, 9.85, 4.1, 2.9, 1.05, self.cl_txt("Ações"), "Exposição a ações (sem misto)")
         k.kpi(s, 9.85, 5.3, 2.9, 1.05, mostrar(liq, lambda v: pct(v, 0)), "Liquidez em conta")
-        extra = " Tabela limitada às 12 primeiras posições." if len(d["posicoes"]) > 12 else ""
+        extra = " Tabela limitada às 12 primeiras posições." if len(mostrar_pos) > 12 else ""
+        if omitidas:
+            extra += " Contas de liquidez com saldo zero não são mostradas."
         k.nota(s, self.fonte("* Variação face ao custo médio, em EUR, conforme o extrato." + extra))
 
     def exposicao(self):
@@ -668,12 +722,11 @@ class Relatorio:
                              self.C["primaria"], maximo=max(r[1] for r in reg) * 100 * 1.3)
         fx = self.exposicao_cambial()
         k.rect(s, 9.0, 1.75, 3.85, 1.85, self.C["claro"], redondo=True)
-        moedas = [l["rotulo"] for l in d["composicao"]["por_moeda_cotacao"] if num(l.get("peso"))]
+        moedas = list(dict.fromkeys(moeda_cliente(l["rotulo"]) for l in d["composicao"]["por_moeda_cotacao"] if num(l.get("peso"))))
         if fx:
-            m, v = max(fx.items(), key=lambda kv: kv[1])
-            txt = f"Cotação em {', '.join(moedas)}, mas {pct(v)} da carteira depende do {m} sem cobertura, sobretudo através de fundos e ETF."
+            txt = f"Cotação em {juntar(moedas)}. {self.frase_cambial()}"
         else:
-            txt = f"Cotação em {', '.join(moedas) or 'EUR'} e sem exposição cambial não coberta identificada nos fundos documentados."
+            txt = f"Cotação em {juntar(moedas) or 'EUR'} e sem exposição cambial não coberta identificada nos fundos documentados."
         k.text(s, 9.2, 1.88, 3.5, 1.6, [[("Moeda: o que a cotação não mostra", {"bold": True, "size": 13.5, "color": self.C["primaria"]})],
                [(txt, {"size": 12})]])
         k.rect(s, 9.0, 3.8, 3.85, 1.85, self.C["primaria"], redondo=True)
@@ -713,9 +766,8 @@ class Relatorio:
         g = conc["principal_gestora"]
         if g["nome"]["valor"]:
             pts.append([f"Uma gestora com {mostrar(g['peso'], lambda v: pct(v, 0))}", f"{g['nome']['valor']} gere a maior parte dos fundos e ETF. Os ativos de fundos UCITS estão segregados dos da gestora."])
-        e = conc["maior_emitente"]
-        if e["nome"]["valor"] and num(e["peso"]["valor"]):
-            pts.append([f"Maior emitente direto: {mostrar(e['peso'], lambda v: pct(v, 0))}", f"{e['nome']['valor']} é a maior exposição de crédito a um só emitente."])
+        if self.maior_emitente_txt():
+            pts.append(self.maior_emitente_txt())
         for i, (t, c) in enumerate(pts[:3]):
             k.ponto(s, i + 1, 7.45, 3.2 + i * 1.1, 5.4, t, c, bh=0.72)
         extra = " Valores mínimos («≥»): há posições sem ISIN fora do ranking." if self.ranking_minimo() else ""
@@ -741,18 +793,19 @@ class Relatorio:
         if var:
             k.grafico_barras(s, 0.5, 4.35, 5.9, 2.0, [v[0] for v in var], [round(v[1] * 100, 1) for v in var],
                              [self.C["positivo"] if v[1] >= 0 else self.C["negativo"] for v in var], fmt='+0.0"%";−0.0"%"',
-                             maximo=max(abs(v[1]) for v in var) * 100 * 1.35, minimo=min(0, min(v[1] for v in var) * 135), gap=40)
+                             maximo=max(abs(v[1]) for v in var) * 100 * 1.35, minimo=min(0, min(v[1] for v in var) * 135),
+                             rotulos_em_baixo=True, gap=40)
         regioes = {}
         for p in acc:
             regioes[p.get("regiao") or "—"] = regioes.get(p.get("regiao") or "—", 0) + p["valor"]
         reg_txt = ", ".join(f"{r} {pct(v / total_acc, 0)}" for r, v in sorted(regioes.items(), key=lambda kv: -kv[1]))
         pts = [["Distribuição geográfica", f"{reg_txt}. Sem exposição dedicada às regiões ausentes desta lista."]]
         fx = self.exposicao_cambial()
-        nao_cob = [p for p in acc if (f.get(p.get("isin")) or {}).get("moeda_base") not in (None, "EUR")
-                   and str((f.get(p.get("isin")) or {}).get("cobertura_cambial", "")).lower().startswith("não")]
+        # Ações diretas cotadas em moeda estrangeira e fundos ou ETF com moeda-base estrangeira sem cobertura.
+        nao_cob = [p for p in acc if self.moeda_exposicao(p) not in (None, "EUR")]
         if nao_cob:
             peso = sum(p["peso"] for p in nao_cob)
-            pts.append(["Moeda sem cobertura", f"{pct(peso, 0)} da carteira em ações com moeda-base estrangeira e sem cobertura: a valorização do euro reduz o retorno."])
+            pts.append(["Moeda sem cobertura", f"{pct(peso, 0)} da carteira em ações expostas a moeda estrangeira sem cobertura: a valorização do euro reduz o retorno."])
         ganhos = [p for p in acc if num(p.get("variacao_eur")) and p["variacao_eur"] > 0]
         if ganhos:
             pts.append(["Ganhos latentes a considerar", f"+{mil(sum(p['variacao_eur'] for p in ganhos))} em ações. Um rebalanceamento deve ponderar o impacto fiscal."])
@@ -841,7 +894,15 @@ class Relatorio:
         anos = sorted(prazos.values())
         k.ponto(s, 1, 6.35, 1.8, 6.5, "Prazos residuais",
                 f"Entre {nf(anos[0], 1)} e {nf(anos[-1], 1)} anos: " + ("pouca sensibilidade a taxas, mas pouco tempo a fixar as yields atuais." if anos[-1] < 4 else "sensibilidade relevante a variações de taxas."), bh=0.8)
-        k.ponto(s, 2, 6.35, 2.95, 6.5, "Crédito", f"Maior emitente direto: {d['concentracao']['maior_emitente']['nome']['valor'] or '—'}.", bh=0.6)
+        por_emitente = {}
+        for p in bd:
+            if p.get("emitente") and num(p.get("peso")) is not None:
+                por_emitente[p["emitente"]] = por_emitente.get(p["emitente"], 0) + p["peso"]
+        if por_emitente:
+            em, pe = max(por_emitente.items(), key=lambda kv: kv[1])
+            k.ponto(s, 2, 6.35, 2.95, 6.5, "Crédito", f"Maior emitente de obrigações: {em}, com {pct(pe, 0)} da carteira.", bh=0.6)
+        else:
+            k.ponto(s, 2, 6.35, 2.95, 6.5, "Crédito", "Emitentes das obrigações por confirmar.", bh=0.6)
         if pend or any(r[6] == "Por confirmar" for r in linhas):
             k.label_box(s, 0.6, 5.65, 2.6, 0.3, "YTM e duration indicativos", self.C["destaque"], RGBColor(255, 255, 255), size=10)
             k.text(s, 3.35, 5.6, 8.4, 0.45, "Valores das fontes registadas, ainda por confirmar no modelo. A agenda de cupões fica disponível após confirmar o nominal detido.", size=11, anchor=MSO_ANCHOR.MIDDLE)
@@ -1037,6 +1098,24 @@ class Relatorio:
         cp.subject = "Reunião de acompanhamento"
         cp.keywords = cp.comments = ""
         return self.k.prs
+
+
+MOEDAS_CLIENTE = {"GBX": "GBP", "GBp": "GBP"}  # pence de libra: cotação, não moeda
+
+
+def moeda_cliente(m: str) -> str:
+    return MOEDAS_CLIENTE.get(m, m)
+
+
+def juntar(itens) -> str:
+    itens = list(itens)
+    return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1] if itens else ""
+
+
+def mesmo_nome(a: str, b: str) -> bool:
+    """Nomes da mesma entidade, ignorando pontuação e sufixos (ex.: «Palo Alto Networks Inc.»)."""
+    na, nb = re.sub(r"[^a-z0-9]", "", a.lower()), re.sub(r"[^a-z0-9]", "", b.lower())
+    return bool(na and nb) and (na.startswith(nb) or nb.startswith(na))
 
 
 def nome_ficheiro(codigo: str | None, data: dt.date | None = None) -> str:
