@@ -65,6 +65,9 @@ regra escrita e testável:
 - **Prazo residual das obrigações:** (maturidade − data de referência) / 365,25.
 - **Custo estimado:** valor dos títulos − P/L estimado.
 - **Secções sugeridas:** limiares de [RELATORIO_SECOES.md](RELATORIO_SECOES.md).
+- **Simulação:** `{ativa, perfil}` a partir de `meta.referencia` (Instruções!D5). Ativa quando D5 tem a
+  parte «simulação ilustrativa» (separada por «·»); `perfil` vem da parte «perfil <Nome>», se existir.
+  A página escreve D5 assim ao criar a simulação. Ver [SIMULACAO.md](SIMULACAO.md).
 
 ## 5. Entradas externas
 

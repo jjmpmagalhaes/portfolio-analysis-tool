@@ -121,6 +121,14 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
 - **Maior emitente direto (C4):** só aparece quando é diferente da maior
   posição. Só se chama «exposição de crédito» quando esse emitente tem
   obrigações na carteira. Em C3 mostra-se o maior emitente de obrigações.
+- **Simulação (2026-12-11, regras prudentes; compliance ainda não consultado):** quando
+  `derivados.simulacao.ativa`, a capa diz «Simulação de carteira · Simulação ilustrativa · Perfil …»,
+  cada diapositivo de conteúdo tem a etiqueta «Simulação ilustrativa», e saem a variação face ao
+  custo médio, os ganhos latentes, a performance (O1), a composição por ativo (O3) e os produtos
+  agrupados (C5). O perfil aparece como **indicativo** (sumário, exposição, temas). Na C1 o gráfico
+  de valorização dá lugar à distribuição por região. A fonte passa a «simulação na página». Os
+  próximos passos e as notas metodológicas têm texto próprio. Teste: `test_relatorio_em_modo_simulacao`
+  e `comparar_pptx.py` (SIMULACAO_ficticia_libreoffice.xlsx).
 - **Liquidez a zero (F3):** contas com saldo zero confirmado não aparecem
   na tabela nem na contagem; a nota de rodapé indica que foram omitidas.
 

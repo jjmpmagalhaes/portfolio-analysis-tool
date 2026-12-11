@@ -136,6 +136,15 @@ gerado na página. Teste fictício em `test_simulacao.py` (fundo XX0000000010).
 ## Próximos passos
 
 1. Ecrã «Simular carteira» na página: feito (2026-12-10).
-2. Relatório em modo simulação: marcado «Simulação ilustrativa», sem performance, valias nem custo médio.
+2. Relatório em modo simulação: feito (2026-12-11). Regras em RELATORIO_SECOES.md §5.
+3. Realocação a partir da carteira atual (ROADMAP).
+
+### Limitação conhecida: exposição cambial dos fundos
+
+A Base Fundos ETF dos 12 fundos não tem a **moeda-base** preenchida (a IA deixou-a vazia e não há
+fonte registada). Sem moeda-base, a exposição cambial só conta fundos cuja classe está noutra moeda
+(ex.: classes em USD). Fundos globais em classe EUR não coberta (ex.: Threadneedle Global Focus)
+têm exposição ao USD que não é contada: a exposição cambial da simulação é um mínimo. Correção:
+preencher a moeda-base com a ficha de cada fundo (pendente).
 
 Sem estes dados nada é inventado: os exemplos do repositório são fictícios.

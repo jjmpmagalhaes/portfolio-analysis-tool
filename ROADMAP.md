@@ -179,7 +179,9 @@ um PowerPoint sem pedidos à rede.
   - [ ] Testar no PC do banco: simulação Moderado → abrir no Excel → gravar → página → PowerPoint.
 - [ ] Verificação de integridade: avisar quando linhas das bases não têm as fórmulas das colunas
       calculadas (a IA deixou-as vazias na Base Fundos ETF no ficheiro FUNDOS_MODELO, 2026-12-10).
-  - [ ] Relatório em modo simulação.
+  - [x] Relatório em modo simulação (2026-12-11): Python e página iguais (comparar_pptx.py),
+        test_relatorio_em_modo_simulacao. Falta testar no banco.
+  - [ ] Moeda-base dos 12 fundos (ficha de cada fundo): sem ela a exposição cambial da simulação é um mínimo.
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
   - [ ] Realocação (pedido do utilizador, 2026-12-10): botão «Importar carteira atual» no ecrã de
         simulação (posições coladas ou Excel do cliente); o colega muda %, acrescenta e retira ações,

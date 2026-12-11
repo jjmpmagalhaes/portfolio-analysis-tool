@@ -538,7 +538,8 @@
     try {
       const m = Simulacao.paraModelo({ total, linhas: simLinhas }, pf);
       const data = $("sim-data").value || null;
-      const extras = { codigo, liquidez: m.liquidez ?? 0, data_referencia: data, origem: "simulacao", bases: CFG && CFG.bases };
+      const extras = { codigo, liquidez: m.liquidez ?? 0, data_referencia: data, origem: "simulacao", bases: CFG && CFG.bases,
+        perfil: pf ? pf.nome : null };
       const bytes = await Posicoes.preencherModelo(new Uint8Array(await f.arrayBuffer()),
         { linhas: m.linhas, total: m.total, data_referencia: data }, extras, JSZip);
       const nome = Posicoes.nomeModelo(codigo).replace("_Modelo_", "_Simulacao_");

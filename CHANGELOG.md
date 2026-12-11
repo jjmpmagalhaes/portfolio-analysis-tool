@@ -2,6 +2,28 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 — Relatório em modo simulação
+
+### Adicionado
+
+- Extrator (Python e página): `derivados.simulacao` `{ativa, perfil}` a partir de Instruções!D5.
+- A página escreve D5 «<código> · simulação ilustrativa · perfil <Nome>».
+- Relatório (Python e página): capa «Simulação de carteira», etiqueta «Simulação ilustrativa» em
+  cada diapositivo, perfil indicativo no sumário, exposição e temas; sem variação face ao custo,
+  ganhos latentes, performance, composição por ativo nem produtos agrupados; C1 com distribuição
+  por região; fonte «simulação na página»; próximos passos e notas próprios.
+- `TESTES/FIXTURES/SIMULACAO_ficticia_libreoffice.xlsx` (criada por `criar_simulacao_ficticia.py`).
+
+### Verificado
+
+- `comparar_pptx.py`: PowerPoints iguais, incluindo a simulação (13 diapositivos, 0 diferenças).
+- `comparar_extrator.js`: 6 carteiras iguais. `pytest RELATORIO/tests`: 21 testes.
+- Página BiG: Moderado 300.000 € → Excel → recálculo → PowerPoint; validação do pptx sem erros.
+
+### Limitação
+
+- Exposição cambial da simulação é um mínimo enquanto a moeda-base dos fundos não estiver preenchida.
+
 ## 2026-12-10 — Simulação: bases dos fundos das carteiras-modelo
 
 ### Adicionado

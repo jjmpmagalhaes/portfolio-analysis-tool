@@ -36,6 +36,7 @@ CASOS = [  # (ficheiro, externos, código)
     ("TC13_RevRankingISIN_excel.xlsx", None, None),
     ("DEMO_mista_RevRankingISIN_libreoffice.xlsx", "externos_DEMO_mista.json", "DEMO01"),
     ("DEMO_defensiva_RevRankingISIN_libreoffice.xlsx", "externos_DEMO_defensiva.json", "DEMO02"),
+    ("SIMULACAO_ficticia_libreoffice.xlsx", None, "SIM001"),  # relatório em modo simulação
 ]
 EMU = 914400
 

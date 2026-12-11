@@ -221,3 +221,28 @@ def test_pdf_de_outro_periodo_e_ativo_fora_do_excel(tmp_path):
     sl = prs.slides[next(i for i, t in enumerate(txt) if "A carteira rende" in t)]
     ch = next(sh.chart for sh in sl.shapes if sh.has_chart)
     assert [s.name for s in ch.plots[0].series] == ["Últimos 6 meses", "No ano", "Último ano"]
+
+
+def test_relatorio_em_modo_simulacao(tmp_path):
+    """Simulação criada na página (D5 «… · simulação ilustrativa · perfil …»): marcada em todo o
+    relatório, sem variação face ao custo, sem ganhos latentes, sem performance nem extrato do banco."""
+    d = extrair(FIX / "SIMULACAO_ficticia_libreoffice.xlsx")
+    assert d["derivados"]["simulacao"] == {"ativa": True, "perfil": "Intermédio (fictício)"}
+    externos = {"performance": {"ytd": 0.05}, "composicao_ativos": {"linhas": [{"nome": "x"}]}}
+    prs, sl = textos(gerar(d, externos=externos, codigo="SIM001", pasta=tmp_path))
+    tudo = "\n".join(sl)
+    assert "SIMULAÇÃO DE CARTEIRA" in sl[0] and "PERFIL INTERMÉDIO (FICTÍCIO)" in sl[0]
+    conteudo = [s for s in sl[2:] if "DISCLAIMER" not in s and s.strip()]
+    assert all("Simulação ilustrativa" in s for s in conteudo)
+    assert "Var.*" not in tudo and "Ganhos latentes" not in tudo and "face ao custo médio" not in tudo
+    assert "Performance da Carteira" not in tudo and "Composição por Ativo" not in tudo
+    assert "extrato de posição" not in tudo and "simulação na página" in tudo
+    assert "Perfil MiFID: Intermédio (fictício) (indicativo)" in tudo
+    assert prs.core_properties.title == "SIM001 · Simulação de Carteira"
+
+
+def test_relatorio_normal_nao_fica_em_modo_simulacao(tmp_path):
+    d = extrair(FIX / "DEMO_mista_RevRankingISIN_libreoffice.xlsx")
+    assert d["derivados"]["simulacao"] == {"ativa": False, "perfil": None}
+    _, sl = textos(gerar(d, codigo="DEMO01", pasta=tmp_path))
+    assert "ANÁLISE DE CARTEIRA" in sl[0] and not any("Simulação ilustrativa" in s for s in sl)

@@ -145,4 +145,7 @@
   test_simulacao.py). Ecrã «Simular carteira» feito em 2026-12-10 (test_simular_ecra.py); página BiG
   montada com `--simulacao` (configuração fora do repositório, ISIN candidatos por confirmar).
   As linhas revistas das bases dos 12 fundos estão na configuração (`bases`) e a página escreve-as
-  no modelo (sem passo da IA para as carteiras-modelo). Falta o relatório em modo simulação.
+  no modelo (sem passo da IA para as carteiras-modelo). Simulação testada no banco em 2026-12-11
+  (Excel → página → PowerPoint). Relatório em modo simulação feito em 2026-12-11 (Python e página
+  iguais), falta testar no banco. Correções ao Excel ficam juntas para uma v11.4 (IDEAS.md), não já.
+  Próximo: realocação a partir da carteira atual (ROADMAP).

@@ -186,7 +186,16 @@ def _derivados(out: dict, limiares: dict) -> dict:
         "custo_estimado": custo,
         "obrig_monetario_via_fundos": via_fundos,
         "seccoes_sugeridas": seccoes,
+        "simulacao": _simulacao(out["meta"]["referencia"]["valor"]),
     }
+
+
+def _simulacao(ref) -> dict:
+    """Carteira simulada na página: Instruções!D5 «<código> · simulação ilustrativa[ · perfil <Nome>]»."""
+    partes = [p.strip() for p in str(ref or "").split("·")]
+    ativa = any(p.lower() == "simulação ilustrativa" for p in partes)
+    perfil = next((p[len("perfil "):].strip() for p in partes if p.lower().startswith("perfil ")), None)
+    return {"ativa": ativa, "perfil": (perfil or None) if ativa else None}
 
 
 # ---------- função principal ----------

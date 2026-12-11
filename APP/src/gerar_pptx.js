@@ -54,6 +54,7 @@
       this.ST = this.prs.ShapeType;
       this.CT = this.prs.ChartType;
       this.n = 0;
+      this.etiqueta = null; // ex.: «Simulação ilustrativa», no canto de cada diapositivo de conteúdo
     }
 
     img(nome) { return (this.m.imagens || {})[nome] || null; }
@@ -122,6 +123,7 @@
       this.text(s, 0.6, 0.32, 11.0, 0.52, titulo, { size: 24, bold: true, color: this.C.primaria, anchor: "middle" });
       this.text(s, 0.6, 0.86, 11.4, 0.62, mensagem, { size: 15 });
       this.text(s, 0.6, 7.05, 0.5, 0.25, String(this.n), { size: 9, color: this.C.cinza });
+      if (this.etiqueta) this.label_box(s, 10.75, 0.38, 2.0, 0.34, this.etiqueta, this.C.destaque, BRANCO, 10.5);
       this.canto_marca(s);
       return s;
     }
@@ -221,12 +223,21 @@
       this.classes = Object.fromEntries(dados.composicao.por_classe.map((l) => [l.rotulo, num(l.peso)]));
       this.dataRef = dados.meta.data_referencia.valor || "";
       this.sec = { ...R.seccoesSugeridas(dados, this.x), ...(escolhas || {}) };
+      // Simulação (carteira criada na página a partir de um perfil): sem histórico, sem extrato do banco.
+      const sim = dados.derivados.simulacao || {};
+      this.sim = Boolean(sim.ativa);
+      this.perfilSim = sim.perfil || null;
+      if (this.sim) {
+        for (const c of ["O1", "O3", "C5"]) this.sec[c] = false;
+        this.k.etiqueta = "Simulação ilustrativa";
+      }
     }
 
     // ---------- utilitários ----------
     data_pt() { return dataPt(this.dataRef) || "data por confirmar"; }
     fonte(extra = "") {
-      return (extra + " " + `Fonte: extrato de posição a ${this.data_pt()}; modelo de diagnóstico v${this.d.meta.versao_modelo.valor}.`).trim();
+      const origem = this.sim ? "simulação na página" : "extrato de posição";
+      return (extra + " " + `Fonte: ${origem} a ${this.data_pt()}; modelo de diagnóstico v${this.d.meta.versao_modelo.valor}.`).trim();
     }
     cl(nome) { return this.classes[nome] || 0; }
     // Ativos do relatório de performance que não estão no extrato de posições (ex.: seguros Unit Linked):
@@ -315,8 +326,9 @@
       }
       k.rect(s, 5.82, 2.08, 7.48, 0.9, this.C.primaria, true, 0.12);
       if (k.img("icone_capa")) k.picture(s, k.img("icone_capa"), 6.0, 2.18, 0.7, 0.7);
-      k.text(s, 6.8, 2.08, 6.3, 0.9, "ANÁLISE DE CARTEIRA", { size: 28, color: BRANCO, align: "center", anchor: "middle" });
-      k.label_box(s, 5.82, 3.07, 7.48, 0.41, "REUNIÃO DE ACOMPANHAMENTO", this.C.claro, this.C.primaria, 13);
+      k.text(s, 6.8, 2.08, 6.3, 0.9, this.sim ? "SIMULAÇÃO DE CARTEIRA" : "ANÁLISE DE CARTEIRA", { size: 28, color: BRANCO, align: "center", anchor: "middle" });
+      const rotulo = this.sim ? "SIMULAÇÃO ILUSTRATIVA" + (this.perfilSim ? ` · PERFIL ${this.perfilSim.toUpperCase()}` : "") : "REUNIÃO DE ACOMPANHAMENTO";
+      k.label_box(s, 5.82, 3.07, 7.48, 0.41, rotulo, this.C.claro, this.C.primaria, 13);
       const hoje = new Date();
       k.text(s, 7.8, 3.6, 3.4, 0.32, `${MESES[hoje.getMonth()]} ${hoje.getFullYear()}`, { size: 12, align: "center" });
       k.text(s, 6.2, 4.45, 6.6, 0.45, this.codigo, { size: 20, bold: true, align: "center" });
@@ -343,7 +355,7 @@
       const destaque = [];
       if (this.sec.C4) destaque.push("concentrada nas maiores posições");
       if (this.fxRelevante()) destaque.push("com exposição cambial sem cobertura");
-      const baseMsg = this.composicao_conhecida() ? `Carteira ${perfil}` : "Carteira com composição por classe por confirmar";
+      const baseMsg = this.composicao_conhecida() ? (this.sim ? `Carteira simulada ${perfil}` : `Carteira ${perfil}`) : "Carteira com composição por classe por confirmar";
       const s = k.base("Sumário Executivo", baseMsg + (destaque.length ? ", mas " + destaque.join(" e ") : ""));
       const pontos = this.composicao_conhecida()
         ? [[perfil[0].toUpperCase() + perfil.slice(1), capitalizar(this.frase_composicao()) + "."]]
@@ -363,8 +375,9 @@
       if (conc.ranking_minimo.valor) pontos.push(["Dados por completar", `${eur(conc.valor_sem_isin.valor)} em posições sem ISIN: a concentração é um mínimo.`]);
       pontos.slice(0, 4).forEach(([t, c], i) => k.ponto(s, i + 1, 0.6, 1.8 + i * 1.12, 7.4, t, c, { bh: 0.62, fs: 12.5 }));
       const pl = d.resumo.pl_estimado, custo = d.derivados.custo_estimado;
-      k.kpi(s, 8.55, 1.75, 2.1, 1.35, mil(this.total), "Património total");
-      if (num(pl.valor) !== null && custo)
+      k.kpi(s, 8.55, 1.75, 2.1, 1.35, mil(this.total), this.sim ? "Montante simulado" : "Património total");
+      if (this.sim) k.kpi(s, 10.8, 1.75, 2.1, 1.35, this.perfilSim || "—", "Perfil (indicativo)");
+      else if (num(pl.valor) !== null && custo)
         k.kpi(s, 10.8, 1.75, 2.1, 1.35, spct(pl.valor / custo), `Ganhos latentes estimados (${mil(pl.valor)})`,
           pl.valor >= 0 ? this.C.positivo : this.C.negativo);
       else k.kpi(s, 10.8, 1.75, 2.1, 1.35, "Por confirmar", "Ganhos latentes estimados");
@@ -373,7 +386,11 @@
       else k.kpi(s, 10.8, 3.3, 2.1, 1.35, this.cl_txt("Obrigações"), "Em obrigações", this.C.destaque);
       k.rect(s, 8.55, 4.85, 4.35, 1.25, this.C.tint, true);
       const fora = this.fora();
-      if (fora.length) {
+      if (this.sim) {
+        k.text(s, 8.75, 4.95, 4.0, 1.1, [[["Simulação ilustrativa", { bold: true, color: this.C.primaria }]],
+          "Carteira-modelo" + (this.perfilSim ? ` do perfil ${this.perfilSim}` : "")
+          + ", ajustável na reunião. Não é uma carteira existente nem uma recomendação personalizada."], { size: 11 });
+      } else if (fora.length) {
         // Âmbito: ativos do relatório do banco que não estão no extrato de posições ficam fora da análise.
         const tot = (this.x.fora_da_analise || {}).total_pdf, v = soma(fora.map((f) => f.valor || 0));
         k.text(s, 8.75, 4.95, 4.0, 1.1, [[["Âmbito desta análise", { bold: true, color: this.C.primaria }]],
@@ -383,7 +400,8 @@
         k.text(s, 8.75, 4.97, 4.0, 1.05, [[["Para decidir na reunião", { bold: true, color: this.C.primaria }]],
           "Se o perfil, o horizonte e as necessidades de liquidez do cliente pedem ajustes à carteira atual."], { size: 12 });
       }
-      k.nota(s, this.fonte("Ganhos latentes: estimativa face ao custo médio, sem rendimentos, custos ou fiscalidade."));
+      k.nota(s, this.fonte(this.sim ? "Simulação: valores = montante indicado × percentagem de cada produto; sem histórico nem custo médio."
+        : "Ganhos latentes: estimativa face ao custo médio, sem rendimentos, custos ou fiscalidade."));
       k.falar(s, "Conclusões logo no início. Os pontos resumem as secções de análise.");
     }
 
@@ -417,7 +435,7 @@
 
     visao_geral() {
       const k = this.k, d = this.d, mp = this.maior_pos();
-      const msg = `Carteira de ${mil(this.total)} em ${this.pos.length} títulos e liquidez`
+      const msg = (this.sim ? `Carteira simulada de ${mil(this.total)} em ${this.pos.length} produtos` : `Carteira de ${mil(this.total)} em ${this.pos.length} títulos e liquidez`)
         + (mp ? `, com ${curto(mp.nome)} como maior posição (${this.peso_maior()})` : "");
       const s = k.base("Análise de Carteira | Visão Geral", msg);
       const linhas = [], cores = {};
@@ -435,16 +453,20 @@
       linhas.push(["Total", "", "", nf(this.total), "100%", ""]);
       cores[`bold,${linhas.length - 1}`] = true;
       const rh = Math.min(0.42, 5.0 / (linhas.length + 1));
-      k.tabela(s, 0.6, 1.7, 8.9, ["Posição", "Classe", "Instrumento", "Valor (€)", "Peso", "Var.*"], linhas,
-        [3.25, 1.2, 1.15, 1.25, 1.0, 1.05], { alinhar: ["l", "l", "l", "r", "r", "r"], cores, rh });
-      k.kpi(s, 9.85, 1.7, 2.9, 1.05, mil(this.total), "Património total");
+      if (this.sim) // sem custo médio: sem coluna de variação
+        k.tabela(s, 0.6, 1.7, 8.9, ["Produto", "Classe", "Instrumento", "Valor (€)", "Peso"], linhas.map((l) => l.slice(0, 5)),
+          [4.3, 1.2, 1.15, 1.25, 1.0], { alinhar: ["l", "l", "l", "r", "r"], cores, rh });
+      else
+        k.tabela(s, 0.6, 1.7, 8.9, ["Posição", "Classe", "Instrumento", "Valor (€)", "Peso", "Var.*"], linhas,
+          [3.25, 1.2, 1.15, 1.25, 1.0, 1.05], { alinhar: ["l", "l", "l", "r", "r", "r"], cores, rh });
+      k.kpi(s, 9.85, 1.7, 2.9, 1.05, mil(this.total), this.sim ? "Montante simulado" : "Património total");
       k.kpi(s, 9.85, 2.9, 2.9, 1.05, `${this.pos.length} + ${mostrarPos.length - this.pos.length}`, "Títulos + contas de liquidez");
       k.kpi(s, 9.85, 4.1, 2.9, 1.05, this.cl_txt("Ações"), "Exposição a ações (sem misto)");
       k.kpi(s, 9.85, 5.3, 2.9, 1.05, mostrar(d.resumo.liquidez_peso, (v) => pct(v, 0)), "Liquidez em conta");
       let extra = mostrarPos.length > 12 ? " Tabela limitada às 12 primeiras posições." : "";
       if (omitidas) extra += " Contas de liquidez com saldo zero não são mostradas.";
       extra += this.fora_txt();
-      k.nota(s, this.fonte("* Variação face ao custo médio, em EUR, conforme o extrato." + extra));
+      k.nota(s, this.fonte((this.sim ? "Simulação: valores = montante indicado × percentagem." : "* Variação face ao custo médio, em EUR, conforme o extrato.") + extra));
     }
 
     exposicao() {
@@ -478,9 +500,9 @@
         : `Cotação em ${juntar(moedas) || "EUR"} e sem exposição cambial não coberta identificada nos fundos documentados.`;
       k.text(s, 9.2, 1.88, 3.5, 1.6, [[["Moeda: o que a cotação não mostra", { bold: true, size: 13.5, color: this.C.primaria }]], [[txt, { size: 12 }]]]);
       k.rect(s, 9.0, 3.8, 3.85, 1.85, this.C.primaria, true);
-      const perfil = this.x.perfil_mifid;
+      const perfil = this.x.perfil_mifid || (this.sim && this.perfilSim ? `${this.perfilSim} (indicativo)` : null);
       k.text(s, 9.2, 3.93, 3.5, 1.6, [[[`Perfil da carteira: ${this.perfil_carteira()}`, { bold: true, size: 13.5 }]],
-        [["Descrição da carteira atual. A adequação depende do perfil MiFID do cliente: ", { size: 12.5 }],
+        [[(this.sim ? "Descrição da carteira simulada. A adequação" : "Descrição da carteira atual. A adequação") + " depende do perfil MiFID do cliente: ", { size: 12.5 }],
           [perfil || "[a preencher pelo gestor]", { size: 12.5, italic: !perfil, bold: Boolean(perfil) }]]], { color: BRANCO });
       k.nota(s, this.fonte("Classes em look-through quando há composição documentada. Exposição cambial a partir da moeda-base e cobertura dos fundos e ETF documentados."));
     }
@@ -529,15 +551,20 @@
       const seis = acc.slice(0, 6);
       k.grafico_barras(s, 0.5, 1.95, 5.9, 2.0, seis.map((p) => `${curto(p.nome)} · ${p.regiao || "—"}`),
         seis.map((p) => pyRound(p.valor / totalAcc * 100, 1)), this.C.primaria, { maximo: 100, gap: 40 });
-      k.subtitulo(s, 0.6, 4.05, 5.6, "Valorização face ao custo médio  (%)");
+      const regioes = {};
+      for (const p of acc) regioes[p.regiao || "—"] = (regioes[p.regiao || "—"] || 0) + p.valor;
       const vr = seis.filter((p) => num(p.variacao_pct) !== null).map((p) => [curto(p.nome), p.variacao_pct]);
-      if (vr.length) k.grafico_barras(s, 0.5, 4.35, 5.9, 2.0, vr.map((v) => v[0]), vr.map((v) => pyRound(v[1] * 100, 1)),
+      if (this.sim) { // sem custo médio: distribuição por região no lugar da valorização
+        k.subtitulo(s, 0.6, 4.05, 5.6, "Bloco acionista por região  (%)");
+        const reg = ordenarDesc(Object.entries(regioes), (kv) => kv[1]);
+        k.grafico_barras(s, 0.5, 4.35, 5.9, 2.0, reg.map(([r]) => r), reg.map(([, v]) => pyRound(v / totalAcc * 100, 1)),
+          this.C.destaque, { maximo: 100, gap: 40 });
+      } else k.subtitulo(s, 0.6, 4.05, 5.6, "Valorização face ao custo médio  (%)");
+      if (vr.length && !this.sim) k.grafico_barras(s, 0.5, 4.35, 5.9, 2.0, vr.map((v) => v[0]), vr.map((v) => pyRound(v[1] * 100, 1)),
         vr.map((v) => (v[1] >= 0 ? this.C.positivo : this.C.negativo)), {
           fmt: '+0.0"%";−0.0"%"', maximo: Math.max(...vr.map((v) => Math.abs(v[1]))) * 100 * 1.35,
           minimo: Math.min(0, Math.min(...vr.map((v) => v[1])) * 135), rotulosEmBaixo: true, gap: 40,
         });
-      const regioes = {};
-      for (const p of acc) regioes[p.regiao || "—"] = (regioes[p.regiao || "—"] || 0) + p.valor;
       const regTxt = ordenarDesc(Object.entries(regioes), (kv) => kv[1]).map(([r, v]) => `${r} ${pct(v / totalAcc, 0)}`).join(", ");
       const pts = [["Distribuição geográfica", `${regTxt}. Sem exposição dedicada às regiões ausentes desta lista.`]];
       // Ações diretas cotadas em moeda estrangeira e fundos ou ETF com moeda-base estrangeira sem cobertura.
@@ -547,7 +574,7 @@
       if (ganhos.length) pts.push(["Ganhos latentes a considerar", `+${mil(soma(ganhos.map((p) => p.variacao_eur)))} em ações. Um rebalanceamento deve ponderar o impacto fiscal.`]);
       if (this.cl("Misto") > 0) pts.push(["Fundo misto à parte", `O fundo misto (${pct(this.cl("Misto"))}) também tem ações, sem decomposição disponível.`]);
       pts.slice(0, 4).forEach(([t, c], i) => k.ponto(s, i + 1, 6.95, 1.8 + i * 1.25, 5.9, t, c, { bh: 0.85 }));
-      k.nota(s, this.fonte("Ações em sentido económico, sem fundos mistos. Variação face ao custo médio, em EUR."));
+      k.nota(s, this.fonte("Ações em sentido económico, sem fundos mistos." + (this.sim ? "" : " Variação face ao custo médio, em EUR.")));
     }
 
     obrig_fundos() {
@@ -828,7 +855,8 @@
       const m = this.x.enquadramento_mercado || {};
       let merc = (m.destaques || []).map(([t]) => t).concat((m.pontos || []).map(([t]) => t).slice(0, 2));
       if (!merc.length) merc = ["[Pontos da visão de mercado]"];
-      const perfil = this.x.perfil_mifid;
+      let perfil = this.x.perfil_mifid;
+      if (this.sim && !perfil && this.perfilSim) perfil = `${this.perfilSim} (indicativo)`;
       const cli = [perfil ? `Perfil MiFID: ${perfil}` : "Perfil MiFID: [a preencher]", "Horizonte temporal: [a preencher]",
         "Necessidades de liquidez: [a preencher]", "Preferências e convicções: [a preencher]"];
       [["Diagnóstico da carteira", diag], ["Enquadramento de mercado", merc.slice(0, 4)], ["Perfil do cliente", cli]].forEach(([tit, itens], i) => {
@@ -851,11 +879,15 @@
 
     proximos() {
       const k = this.k;
-      const passos = this.x.proximos_passos && this.x.proximos_passos.length ? this.x.proximos_passos : [
+      const passos = this.x.proximos_passos && this.x.proximos_passos.length ? this.x.proximos_passos : this.sim ? [
+        ["Confirmar objetivos e perfil", "Horizonte temporal, necessidades de liquidez, tolerância a perdas e perfil MiFID."],
+        ["Ajustar a carteira simulada", "Pesos por classe e produtos, em linha com o perfil e as preferências do cliente."],
+        ["Formalizar a proposta", "Documentação de adequação, seleção final de produtos e calendário de execução."]] : [
         ["Confirmar objetivos e perfil", "Horizonte temporal, necessidades de liquidez, tolerância a perdas e perfil MiFID."],
         ["Decidir a alocação-alvo", "Peso-alvo de liquidez, obrigações e ações, em linha com o perfil definido."],
         ["Escolher a implementação", "Seleção de fundos, ETF e/ou obrigações, cobertura cambial e calendário de execução."]];
-      const s = k.base("Próximos Passos", "Três decisões para transformar o diagnóstico numa carteira à medida do cliente");
+      const s = k.base("Próximos Passos", this.sim ? "Três passos para passar da simulação a uma proposta à medida do cliente"
+        : "Três decisões para transformar o diagnóstico numa carteira à medida do cliente");
       passos.slice(0, 3).forEach(([t, c], i) => {
         const y = 1.85 + i * 1.5;
         k.rect(s, 0.6, y, 11.6, 1.2, this.C.claro, true);
@@ -868,9 +900,14 @@
       const k = this.k;
       const s = k.base("Notas Metodológicas e Fontes", "Cada indicador tem uma base e uma fonte identificadas");
       [
-        ["Variação das posições", "Face ao custo médio, em EUR, conforme o extrato de posição."],
-        ["Performance", "Valores do extrato de rentabilidade (método MWR). Nunca misturados com a variação face ao custo."],
-        ["Produtos agrupados", "Montante investido vs. valor atual, sem rendimentos distribuídos."],
+        ...(this.sim ? [
+          ["Simulação ilustrativa", "Carteira-modelo ajustável: valores = montante indicado × percentagem. Sem histórico, custo médio nem performance."],
+          ["Perfil", "Indicativo, do questionário do cliente. Não limita a escolha de produtos nem afirma adequação."],
+        ] : [
+          ["Variação das posições", "Face ao custo médio, em EUR, conforme o extrato de posição."],
+          ["Performance", "Valores do extrato de rentabilidade (método MWR). Nunca misturados com a variação face ao custo."],
+          ["Produtos agrupados", "Montante investido vs. valor atual, sem rendimentos distribuídos."],
+        ]),
         ["Classes de ativos", "Classe económica, com look-through dos fundos e ETF quando a composição está documentada."],
         ["Concentração", "Ranking por ISIN, sem liquidez em conta. Posições sem ISIN ficam fora e os valores passam a mínimos («≥»)."],
         ["Obrigações", "Cupão e maturidade contratuais. YTM e duration das fontes registadas, com data; indicativos até confirmação."],
@@ -924,7 +961,7 @@
       this.disclaimer();
       this.fecho();
       const p = this.k.prs;
-      p.title = `${this.codigo} · Análise de Carteira`;
+      p.title = `${this.codigo} · ${this.sim ? "Simulação de Carteira" : "Análise de Carteira"}`;
       p.author = this.k.m.autor || "";
       p.subject = "Reunião de acompanhamento";
       p.company = "";

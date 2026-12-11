@@ -103,6 +103,7 @@ class Deck:
         self.prs.slide_width, self.prs.slide_height = Inches(self.W), Inches(self.H)
         self.blank = self.prs.slide_layouts[6]
         self.n = 0
+        self.etiqueta = None  # ex.: «Simulação ilustrativa», no canto de cada diapositivo de conteúdo
 
     # ---------- imagens da marca ----------
     def img(self, nome):
@@ -207,6 +208,8 @@ class Deck:
         self.text(s, 0.6, 0.32, 11.0, 0.52, titulo, size=24, bold=True, color=self.C["primaria"], anchor=MSO_ANCHOR.MIDDLE)
         self.text(s, 0.6, 0.86, 11.4, 0.62, mensagem, size=15)
         self.text(s, 0.6, 7.05, 0.5, 0.25, str(self.n), size=9, color=self.C["cinza"])
+        if self.etiqueta:
+            self.label_box(s, 10.75, 0.38, 2.0, 0.34, self.etiqueta, self.C["destaque"], RGBColor(255, 255, 255), size=10.5)
         self.canto_marca(s)
         return s
 
@@ -406,6 +409,13 @@ class Relatorio:
             sug[c] = True
         for c in excluir:
             sug[c] = False
+        # Simulação (carteira criada na página a partir de um perfil): sem histórico, sem extrato do banco.
+        self.sim = bool((dados["derivados"].get("simulacao") or {}).get("ativa"))
+        self.perfil_sim = (dados["derivados"].get("simulacao") or {}).get("perfil")
+        if self.sim:
+            for c in ("O1", "O3", "C5"):
+                sug[c] = False
+            self.k.etiqueta = "Simulação ilustrativa"
         self.sec = sug
 
     # ---------- utilitários ----------
@@ -435,7 +445,8 @@ class Relatorio:
                 + " no relatório de performance do banco mas não no extrato de posições.")
 
     def fonte(self, extra="") -> str:
-        base = f"Fonte: extrato de posição a {self.data_pt()}; modelo de diagnóstico v{self.d['meta']['versao_modelo']['valor']}."
+        origem = "simulação na página" if self.sim else "extrato de posição"
+        base = f"Fonte: {origem} a {self.data_pt()}; modelo de diagnóstico v{self.d['meta']['versao_modelo']['valor']}."
         return (extra + " " + base).strip()
 
     def cl(self, nome):
@@ -589,9 +600,11 @@ class Relatorio:
         k.rect(s, 5.82, 2.08, 7.48, 0.9, self.C["primaria"], redondo=True, raio=0.12)
         if k.img("icone_capa"):
             k.picture(s, k.img("icone_capa"), 6.0, 2.18, 0.7, 0.7)
-        k.text(s, 6.8, 2.08, 6.3, 0.9, "ANÁLISE DE CARTEIRA", size=28, color=RGBColor(255, 255, 255),
-               align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        k.label_box(s, 5.82, 3.07, 7.48, 0.41, "REUNIÃO DE ACOMPANHAMENTO", self.C["claro"], self.C["primaria"], size=13)
+        k.text(s, 6.8, 2.08, 6.3, 0.9, "SIMULAÇÃO DE CARTEIRA" if self.sim else "ANÁLISE DE CARTEIRA", size=28,
+               color=RGBColor(255, 255, 255), align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        rotulo = ("SIMULAÇÃO ILUSTRATIVA" + (f" · PERFIL {self.perfil_sim.upper()}" if self.perfil_sim else "")) \
+            if self.sim else "REUNIÃO DE ACOMPANHAMENTO"
+        k.label_box(s, 5.82, 3.07, 7.48, 0.41, rotulo, self.C["claro"], self.C["primaria"], size=13)
         meses = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
         hoje = dt.date.today()
         k.text(s, 7.8, 3.6, 3.4, 0.32, f"{meses[hoje.month - 1]} {hoje.year}", size=12, align=PP_ALIGN.CENTER)
@@ -624,7 +637,8 @@ class Relatorio:
             destaque.append("concentrada nas maiores posições")
         if fx:
             destaque.append("com exposição cambial sem cobertura")
-        base_msg = f"Carteira {perfil}" if self.composicao_conhecida() else "Carteira com composição por classe por confirmar"
+        base_msg = (f"Carteira simulada {perfil}" if self.sim else f"Carteira {perfil}") if self.composicao_conhecida() \
+            else "Carteira com composição por classe por confirmar"
         msg = base_msg + (", mas " + " e ".join(destaque) if destaque else "")
         s = k.base("Sumário Executivo", msg)
         if self.composicao_conhecida():
@@ -649,8 +663,10 @@ class Relatorio:
             k.ponto(s, i + 1, 0.6, 1.8 + i * 1.12, 7.4, t, c, bh=0.62, fs=12.5)
         pl = d["resumo"]["pl_estimado"]
         custo = d["derivados"]["custo_estimado"]
-        k.kpi(s, 8.55, 1.75, 2.1, 1.35, mil(self.total), "Património total")
-        if num(pl["valor"]) is not None and custo:
+        k.kpi(s, 8.55, 1.75, 2.1, 1.35, mil(self.total), "Montante simulado" if self.sim else "Património total")
+        if self.sim:
+            k.kpi(s, 10.8, 1.75, 2.1, 1.35, self.perfil_sim or "—", "Perfil (indicativo)")
+        elif num(pl["valor"]) is not None and custo:
             k.kpi(s, 10.8, 1.75, 2.1, 1.35, spct(pl["valor"] / custo), f"Ganhos latentes estimados ({mil(pl['valor'])})",
                   self.C["positivo"] if pl["valor"] >= 0 else self.C["negativo"])
         else:
@@ -662,7 +678,11 @@ class Relatorio:
             k.kpi(s, 10.8, 3.3, 2.1, 1.35, self.cl_txt("Obrigações"), "Em obrigações", self.C["destaque"])
         k.rect(s, 8.55, 4.85, 4.35, 1.25, self.C["tint"], redondo=True)
         fora = self.fora()
-        if fora:
+        if self.sim:
+            k.text(s, 8.75, 4.95, 4.0, 1.1, [[("Simulação ilustrativa", {"bold": True, "color": self.C["primaria"]})],
+                   "Carteira-modelo" + (f" do perfil {self.perfil_sim}" if self.perfil_sim else "")
+                   + ", ajustável na reunião. Não é uma carteira existente nem uma recomendação personalizada."], size=11)
+        elif fora:
             # Âmbito: ativos do relatório do banco que não estão no extrato de posições ficam fora da análise.
             tot = (self.x.get("fora_da_analise") or {}).get("total_pdf")
             v = sum(f.get("valor") or 0 for f in fora)
@@ -673,7 +693,8 @@ class Relatorio:
         else:
             k.text(s, 8.75, 4.97, 4.0, 1.05, [[("Para decidir na reunião", {"bold": True, "color": self.C["primaria"]})],
                    "Se o perfil, o horizonte e as necessidades de liquidez do cliente pedem ajustes à carteira atual."], size=12)
-        k.nota(s, self.fonte("Ganhos latentes: estimativa face ao custo médio, sem rendimentos, custos ou fiscalidade."))
+        k.nota(s, self.fonte("Simulação: valores = montante indicado × percentagem de cada produto; sem histórico nem custo médio."
+                             if self.sim else "Ganhos latentes: estimativa face ao custo médio, sem rendimentos, custos ou fiscalidade."))
         k.falar(s, "Conclusões logo no início. Os pontos resumem as secções de análise.")
 
     def mercado(self):
@@ -705,7 +726,8 @@ class Relatorio:
     def visao_geral(self):
         k, d = self.k, self.d
         mp = self.maior_pos()
-        msg = f"Carteira de {mil(self.total)} em {len(self.pos)} títulos e liquidez" + \
+        msg = (f"Carteira simulada de {mil(self.total)} em {len(self.pos)} produtos" if self.sim
+               else f"Carteira de {mil(self.total)} em {len(self.pos)} títulos e liquidez") + \
               (f", com {curto(mp['nome'])} como maior posição ({self.peso_maior()})" if mp else "")
         s = k.base("Análise de Carteira | Visão Geral", msg)
         linhas, cores = [], {}
@@ -723,10 +745,14 @@ class Relatorio:
         linhas.append(["Total", "", "", nf(self.total), "100%", ""])
         cores[("bold", len(linhas) - 1)] = True
         rh = min(0.42, 5.0 / (len(linhas) + 1))
-        k.tabela(s, 0.6, 1.7, 8.9, ["Posição", "Classe", "Instrumento", "Valor (€)", "Peso", "Var.*"], linhas,
-                 [3.25, 1.2, 1.15, 1.25, 1.0, 1.05], ["l", "l", "l", "r", "r", "r"], cores=cores, rh=rh)
+        if self.sim:  # sem custo médio: sem coluna de variação
+            k.tabela(s, 0.6, 1.7, 8.9, ["Produto", "Classe", "Instrumento", "Valor (€)", "Peso"], [l[:5] for l in linhas],
+                     [4.3, 1.2, 1.15, 1.25, 1.0], ["l", "l", "l", "r", "r"], cores=cores, rh=rh)
+        else:
+            k.tabela(s, 0.6, 1.7, 8.9, ["Posição", "Classe", "Instrumento", "Valor (€)", "Peso", "Var.*"], linhas,
+                     [3.25, 1.2, 1.15, 1.25, 1.0, 1.05], ["l", "l", "l", "r", "r", "r"], cores=cores, rh=rh)
         liq = d["resumo"]["liquidez_peso"]
-        k.kpi(s, 9.85, 1.7, 2.9, 1.05, mil(self.total), "Património total")
+        k.kpi(s, 9.85, 1.7, 2.9, 1.05, mil(self.total), "Montante simulado" if self.sim else "Património total")
         k.kpi(s, 9.85, 2.9, 2.9, 1.05, f"{len(self.pos)} + {len(mostrar_pos) - len(self.pos)}", "Títulos + contas de liquidez")
         k.kpi(s, 9.85, 4.1, 2.9, 1.05, self.cl_txt("Ações"), "Exposição a ações (sem misto)")
         k.kpi(s, 9.85, 5.3, 2.9, 1.05, mostrar(liq, lambda v: pct(v, 0)), "Liquidez em conta")
@@ -734,7 +760,8 @@ class Relatorio:
         if omitidas:
             extra += " Contas de liquidez com saldo zero não são mostradas."
         extra += self.fora_txt()
-        k.nota(s, self.fonte("* Variação face ao custo médio, em EUR, conforme o extrato." + extra))
+        k.nota(s, self.fonte(("Simulação: valores = montante indicado × percentagem." if self.sim
+                              else "* Variação face ao custo médio, em EUR, conforme o extrato.") + extra))
 
     def exposicao(self):
         k, d = self.k, self.d
@@ -770,10 +797,11 @@ class Relatorio:
         k.text(s, 9.2, 1.88, 3.5, 1.6, [[("Moeda: o que a cotação não mostra", {"bold": True, "size": 13.5, "color": self.C["primaria"]})],
                [(txt, {"size": 12})]])
         k.rect(s, 9.0, 3.8, 3.85, 1.85, self.C["primaria"], redondo=True)
-        perfil = self.x.get("perfil_mifid")
+        perfil = self.x.get("perfil_mifid") or (f"{self.perfil_sim} (indicativo)" if self.sim and self.perfil_sim else None)
         branco = RGBColor(255, 255, 255)
         k.text(s, 9.2, 3.93, 3.5, 1.6, [[(f"Perfil da carteira: {self.perfil_carteira()}", {"bold": True, "size": 13.5})],
-               [("Descrição da carteira atual. A adequação depende do perfil MiFID do cliente: ", {"size": 12.5}),
+               [(("Descrição da carteira simulada. A adequação" if self.sim else "Descrição da carteira atual. A adequação")
+                 + " depende do perfil MiFID do cliente: ", {"size": 12.5}),
                 (perfil if perfil else "[a preencher pelo gestor]", {"size": 12.5, "italic": not perfil, "bold": bool(perfil)})]],
                color=branco)
         k.nota(s, self.fonte("Classes em look-through quando há composição documentada. Exposição cambial a partir da moeda-base e cobertura dos fundos e ETF documentados."))
@@ -828,16 +856,22 @@ class Relatorio:
         rot = [f"{curto(p['nome'])} · {p.get('regiao') or '—'}" for p in acc[:6]]
         k.grafico_barras(s, 0.5, 1.95, 5.9, 2.0, rot, [round(p["valor"] / total_acc * 100, 1) for p in acc[:6]],
                          self.C["primaria"], maximo=100, gap=40)
-        k.subtitulo(s, 0.6, 4.05, 5.6, "Valorização face ao custo médio  (%)")
+        regioes = {}
+        for p in acc:
+            regioes[p.get("regiao") or "—"] = regioes.get(p.get("regiao") or "—", 0) + p["valor"]
         var = [(curto(p["nome"]), num(p.get("variacao_pct"))) for p in acc[:6] if num(p.get("variacao_pct")) is not None]
-        if var:
+        if self.sim:  # sem custo médio: distribuição por região no lugar da valorização
+            k.subtitulo(s, 0.6, 4.05, 5.6, "Bloco acionista por região  (%)")
+            reg = sorted(regioes.items(), key=lambda kv: -kv[1])
+            k.grafico_barras(s, 0.5, 4.35, 5.9, 2.0, [r for r, _ in reg], [round(v / total_acc * 100, 1) for _, v in reg],
+                             self.C["destaque"], maximo=100, gap=40)
+        else:
+            k.subtitulo(s, 0.6, 4.05, 5.6, "Valorização face ao custo médio  (%)")
+        if var and not self.sim:
             k.grafico_barras(s, 0.5, 4.35, 5.9, 2.0, [v[0] for v in var], [round(v[1] * 100, 1) for v in var],
                              [self.C["positivo"] if v[1] >= 0 else self.C["negativo"] for v in var], fmt='+0.0"%";−0.0"%"',
                              maximo=max(abs(v[1]) for v in var) * 100 * 1.35, minimo=min(0, min(v[1] for v in var) * 135),
                              rotulos_em_baixo=True, gap=40)
-        regioes = {}
-        for p in acc:
-            regioes[p.get("regiao") or "—"] = regioes.get(p.get("regiao") or "—", 0) + p["valor"]
         reg_txt = ", ".join(f"{r} {pct(v / total_acc, 0)}" for r, v in sorted(regioes.items(), key=lambda kv: -kv[1]))
         pts = [["Distribuição geográfica", f"{reg_txt}. Sem exposição dedicada às regiões ausentes desta lista."]]
         fx = self.exposicao_cambial()
@@ -853,7 +887,7 @@ class Relatorio:
             pts.append(["Fundo misto à parte", f"O fundo misto ({pct(self.cl('Misto'))}) também tem ações, sem decomposição disponível."])
         for i, (t, c) in enumerate(pts[:4]):
             k.ponto(s, i + 1, 6.95, 1.8 + i * 1.25, 5.9, t, c, bh=0.85)
-        k.nota(s, self.fonte("Ações em sentido económico, sem fundos mistos. Variação face ao custo médio, em EUR."))
+        k.nota(s, self.fonte("Ações em sentido económico, sem fundos mistos." + ("" if self.sim else " Variação face ao custo médio, em EUR.")))
 
     def obrig_fundos(self):
         k, d = self.k, self.d
@@ -1170,6 +1204,8 @@ class Relatorio:
         m = self.x.get("enquadramento_mercado") or {}
         merc = [t for t, _ in m.get("destaques", [])] + [t for t, _ in m.get("pontos", [])][:2] or ["[Pontos da visão de mercado]"]
         perfil = self.x.get("perfil_mifid")
+        if self.sim and not perfil and self.perfil_sim:
+            perfil = f"{self.perfil_sim} (indicativo)"
         cli = [f"Perfil MiFID: {perfil}" if perfil else "Perfil MiFID: [a preencher]", "Horizonte temporal: [a preencher]",
                "Necessidades de liquidez: [a preencher]", "Preferências e convicções: [a preencher]"]
         for i, (tit, itens) in enumerate([("Diagnóstico da carteira", diag), ("Enquadramento de mercado", merc[:4]), ("Perfil do cliente", cli)]):
@@ -1188,11 +1224,15 @@ class Relatorio:
 
     def proximos(self):
         k = self.k
-        passos = self.x.get("proximos_passos") or [
+        passos = self.x.get("proximos_passos") or ([
+            ["Confirmar objetivos e perfil", "Horizonte temporal, necessidades de liquidez, tolerância a perdas e perfil MiFID."],
+            ["Ajustar a carteira simulada", "Pesos por classe e produtos, em linha com o perfil e as preferências do cliente."],
+            ["Formalizar a proposta", "Documentação de adequação, seleção final de produtos e calendário de execução."]] if self.sim else [
             ["Confirmar objetivos e perfil", "Horizonte temporal, necessidades de liquidez, tolerância a perdas e perfil MiFID."],
             ["Decidir a alocação-alvo", "Peso-alvo de liquidez, obrigações e ações, em linha com o perfil definido."],
-            ["Escolher a implementação", "Seleção de fundos, ETF e/ou obrigações, cobertura cambial e calendário de execução."]]
-        s = k.base("Próximos Passos", "Três decisões para transformar o diagnóstico numa carteira à medida do cliente")
+            ["Escolher a implementação", "Seleção de fundos, ETF e/ou obrigações, cobertura cambial e calendário de execução."]])
+        s = k.base("Próximos Passos", "Três passos para passar da simulação a uma proposta à medida do cliente" if self.sim
+                   else "Três decisões para transformar o diagnóstico numa carteira à medida do cliente")
         for i, (t, c) in enumerate(passos[:3]):
             y = 1.85 + i * 1.5
             k.rect(s, 0.6, y, 11.6, 1.2, self.C["claro"], redondo=True)
@@ -1203,9 +1243,14 @@ class Relatorio:
         k = self.k
         s = k.base("Notas Metodológicas e Fontes", "Cada indicador tem uma base e uma fonte identificadas")
         notas = [
+            ("Simulação ilustrativa", "Carteira-modelo ajustável: valores = montante indicado × percentagem. Sem histórico, custo médio nem performance."),
+            ("Perfil", "Indicativo, do questionário do cliente. Não limita a escolha de produtos nem afirma adequação."),
+        ] if self.sim else [
             ("Variação das posições", "Face ao custo médio, em EUR, conforme o extrato de posição."),
             ("Performance", "Valores do extrato de rentabilidade (método MWR). Nunca misturados com a variação face ao custo."),
             ("Produtos agrupados", "Montante investido vs. valor atual, sem rendimentos distribuídos."),
+        ]
+        notas += [
             ("Classes de ativos", "Classe económica, com look-through dos fundos e ETF quando a composição está documentada."),
             ("Concentração", "Ranking por ISIN, sem liquidez em conta. Posições sem ISIN ficam fora e os valores passam a mínimos («≥»)."),
             ("Obrigações", "Cupão e maturidade contratuais. YTM e duration das fontes registadas, com data; indicativos até confirmação."),
@@ -1267,7 +1312,7 @@ class Relatorio:
         self.disclaimer()
         self.fecho()
         cp = self.k.prs.core_properties
-        cp.title = f"{self.codigo} · Análise de Carteira"
+        cp.title = f"{self.codigo} · {'Simulação de Carteira' if self.sim else 'Análise de Carteira'}"
         cp.author = cp.last_modified_by = self.k.m.get("autor", "")
         cp.subject = "Reunião de acompanhamento"
         cp.keywords = cp.comments = ""

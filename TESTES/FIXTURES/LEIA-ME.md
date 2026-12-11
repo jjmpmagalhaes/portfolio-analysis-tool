@@ -35,3 +35,11 @@ Todos têm a tabela «Composição da carteira por ativo» (pág. 3), com grupos
 células vazias; na versão «longo» a tabela ocupa duas páginas e tem PPR e plataformas só com valor atual.
 Usados por `APP/tests/test_performance.py`, `APP/tests/comparar_pptx.py` e pelo teste Python.
 Formato em [DOCS/FORMATO_PDF_PERFORMANCE.md](../../DOCS/FORMATO_PDF_PERFORMANCE.md).
+
+## SIMULACAO_ficticia_libreoffice.xlsx
+
+Simulação FICTÍCIA do perfil «Intermédio (fictício)» de `SIMULACAO_config_ficticia.json`, 250.000 €,
+criada por `criar_simulacao_ficticia.py` pelo mesmo caminho da página (preencherModelo com origem
+simulação, perfil e bases) e recalculada no LibreOffice. D5 = «SIM001 · simulação ilustrativa ·
+perfil Intermédio (fictício)». Usada por `APP/tests/comparar_pptx.py` e `test_relatorio_em_modo_simulacao`.
+

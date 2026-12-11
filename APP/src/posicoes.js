@@ -294,7 +294,7 @@
 
     let ins = await zip.file(pIns).async("string");
     // A referência diz de onde vêm as posições; «simulação ilustrativa» marca uma carteira simulada.
-    const vIns = { D5: (extras.codigo || "CÓDIGO_CLIENTE") + (extras.origem === "simulacao" ? " · simulação ilustrativa" : " · posições coladas da plataforma") };
+    const vIns = { D5: (extras.codigo || "CÓDIGO_CLIENTE") + (extras.origem === "simulacao" ? " · simulação ilustrativa" + (extras.perfil ? ` · perfil ${extras.perfil}` : "") : " · posições coladas da plataforma") };
     if (data) Object.assign(vIns, { J5: serial(data), D7: serial(data) });
     if (Number.isFinite(extras.liquidez)) {
       Object.assign(vIns, { D8: "Saldos fornecidos", D9: extras.liquidez });

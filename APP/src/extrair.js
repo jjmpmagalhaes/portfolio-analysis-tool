@@ -163,7 +163,16 @@
         C4: maior >= lim.C4_maior_posicao_min || top3 >= lim.C4_top3_min,
         C5: false,
       },
+      simulacao: simulacao(out.meta.referencia.valor),
     };
+  }
+
+  // Carteira simulada na página: Instruções!D5 «<código> · simulação ilustrativa[ · perfil <Nome>]».
+  function simulacao(ref) {
+    const partes = String(ref ?? "").split("·").map((p) => p.trim());
+    const ativa = partes.some((p) => p.toLowerCase() === "simulação ilustrativa");
+    const p = partes.find((x) => x.toLowerCase().startsWith("perfil "));
+    return { ativa, perfil: ativa && p ? p.slice("perfil ".length).trim() || null : null };
   }
 
   // Folhas do modelo que o contrato usa (as outras não são lidas, o que poupa tempo).
