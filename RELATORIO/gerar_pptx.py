@@ -1131,11 +1131,16 @@ class Relatorio:
         k, A = self.k, self.x["composicao_ativos"]
         total = next((l for l in A["linhas"] if l["tipo"] == "total"), {})
         com_moeda = any(l.get("vi_moeda") is not None for l in A["linhas"])
-        campos = (["vi_moeda"] if com_moeda else []) + ["vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos"]
+        com_jc = any(l.get("juros_corridos") is not None for l in A["linhas"])
+        # Somatório (A)+(B)+(C) do banco (pedido do responsável, 2026-12-11); juros corridos só se tiverem valores.
+        campos = (["vi_moeda"] if com_moeda else []) + ["vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos"] \
+            + (["juros_corridos"] if com_jc else []) + ["somatorio"]
         rotulos = {"vi_moeda": "Valor inicial (moeda)", "vi_eur": "Valor inicial", "va_eur": "Valor atual",
-                   "valia_cambial": "Valia cambial", "valia_preco": "Valia de preço", "juros_dividendos": "Juros e dividendos"}
-        w_nome = 12.2 - 0.75 - 1.35 * len(campos)
-        lim = 52 if w_nome >= 4 else 38
+                   "valia_cambial": "Valia cambial", "valia_preco": "Valia de preço", "juros_dividendos": "Juros e dividendos",
+                   "juros_corridos": "Juros corridos", "somatorio": "Somatório (A+B+C)"}
+        cw = 1.35 if len(campos) <= 6 else 1.15 if len(campos) == 7 else 1.05
+        w_nome = 12.2 - 0.75 - cw * len(campos)
+        lim = 52 if w_nome >= 4 else 45 if w_nome >= 3.3 else 38
 
         def cortar(n):
             return n if len(n) <= lim else n[: lim - 1] + "…"
@@ -1173,14 +1178,15 @@ class Relatorio:
                               + ["—" if l.get(c) is None else nf(l[c], 2) for c in campos])
                 if l["tipo"] != "ativo":
                     cores[("bold", i)] = True
-                for c in ("valia_cambial", "valia_preco"):
+                for c in ("valia_cambial", "valia_preco", "somatorio"):
                     if l.get(c):
                         cores[(i, 2 + campos.index(c))] = self.C["positivo"] if l[c] > 0 else self.C["negativo"]
             rh = min(0.4, 5.0 / (len(parte) + 2))
             k.tabela(s, 0.6, 1.7, 12.2, ["Ativo", "Moeda"] + [rotulos[c] for c in campos], linhas,
-                     [w_nome, 0.75] + [1.35] * len(campos), ["l", "l"] + ["r"] * len(campos), fs=10, rh=rh, cores=cores)
-            k.nota(s, f"Valores em euros, do {A['fonte']}. Valia potencial = valor atual − valor inicial (câmbio da liquidação "
-                      "de cada lote): não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR."
+                     [w_nome, 0.75] + [cw] * len(campos), ["l", "l"] + ["r"] * len(campos), fs=10, rh=rh, cores=cores)
+            k.nota(s, f"Valores em euros, do {A['fonte']}. Valia potencial (A) = valor atual − valor inicial (câmbio da liquidação "
+                      "de cada lote): não está realizada. Somatório = (A) + juros e dividendos recebidos (B) + juros corridos (C), "
+                      "como no extrato. Não misturar com a rentabilidade MWR."
                       + (" † Não está no extrato de posições: fora da análise do modelo."
                          if any(l["tipo"] == "ativo" and any(f["nome"] == l["nome"] for f in self.fora()) for l in parte) else ""))
 

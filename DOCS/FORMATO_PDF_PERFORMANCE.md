@@ -10,7 +10,7 @@ O PDF fictício `TESTES/FIXTURES/PERFORMANCE_ficticio.pdf` reproduz este formato
 |---|---|---|
 | 1 | Capa: nome do cliente, número da conta, data de emissão, **DATA DE POSIÇÃO** (dd-mm-aaaa), moeda, **TIPO DE RENTABILIDADE** (ex.: «MWR (XIRR)») | Só data de posição e tipo de rentabilidade. **Nome e conta nunca são lidos.** |
 | 2 | Composição do património e alocação por classe (imagem) | Não |
-| 3 | «COMPOSIÇÃO DA CARTEIRA POR ATIVO A dd-mm-aaaa»: grupos (ex.: Liquidez, Ações, ETFs, Fundos, Plano Poupança Reforma, Plataformas) com subtotal, ativos e TOTAL; colunas Ativo, Moeda, Valor Inicial (Moeda), Valor Inicial (EUR), Valor Atual (EUR), Valias Potenciais Cambiais e Preço, (B) Juros/Dividendos Recebidos, (C) Juros Corridos, Somatório, Rentabilidade % Total | Sim, até à coluna Juros/Dividendos (secção O3) |
+| 3 | «COMPOSIÇÃO DA CARTEIRA POR ATIVO A dd-mm-aaaa»: grupos (ex.: Liquidez, Ações, ETFs, Fundos, Plano Poupança Reforma, Plataformas) com subtotal, ativos e TOTAL; colunas Ativo, Moeda, Valor Inicial (Moeda), Valor Inicial (EUR), Valor Atual (EUR), Valias Potenciais Cambiais e Preço, (B) Juros/Dividendos Recebidos, (C) Juros Corridos, Somatório, Rentabilidade % Total | Sim, até à coluna Juros/Dividendos e o Somatório; Juros corridos se tiver valores (secção O3) |
 | 4 | Montantes por período | Não |
 | 5 | «EVOLUÇÃO HISTÓRICA DA CARTEIRA»: gráfico (imagem, cerca de 3035×974) | Sim, a imagem |
 | 6 | «RENTABILIDADE ACUMULADA NO PERÍODO DE … A …»: gráfico (imagem, cerca de 2917×974) | Sim, a imagem |

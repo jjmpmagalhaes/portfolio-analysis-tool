@@ -327,7 +327,10 @@ def main():
 
     def esperado_comp(comp):
         chaves = ("tipo", "nome", "moeda", "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos")
-        return [dict(zip(chaves, (t, n.replace("|", " "), m, *vs))) for t, n, m, *vs in linhas_composicao(comp)]
+        out = [dict(zip(chaves, (t, n.replace("|", " "), m, *vs))) for t, n, m, *vs in linhas_composicao(comp)]
+        for l in out:  # Somatório (A)+(B)+(C), como desenhado na tabela (sem juros corridos nos fictícios)
+            l["somatorio"] = None if l["valia_cambial"] is None else round(l["valia_cambial"] + l["valia_preco"] + (l["juros_dividendos"] or 0), 2)
+        return out
     esperado = {
         "data_posicao": "2026-12-09", "inicio": "2025-02-18", "fim": "2026-12-09", "metodo": "MWR (XIRR)",
         "ytd": TOTAL["ytd"], "ultimo_ano": TOTAL["ultimo_ano"], "anualizado": TOTAL["anualizado"],

@@ -42,7 +42,8 @@
    "va_eur": 8250.0,
    "valia_cambial": null,
    "valia_preco": null,
-   "juros_dividendos": null
+   "juros_dividendos": null,
+   "somatorio": null
   },
   {
    "tipo": "ativo",
@@ -52,7 +53,8 @@
    "va_eur": 8250.0,
    "valia_cambial": null,
    "valia_preco": null,
-   "juros_dividendos": null
+   "juros_dividendos": null,
+   "somatorio": null
   },
   {
    "tipo": "grupo",
@@ -62,7 +64,8 @@
    "va_eur": 41000.8,
    "valia_cambial": -65.1,
    "valia_preco": 5665.9,
-   "juros_dividendos": 151.3
+   "juros_dividendos": 151.3,
+   "somatorio": 5752.1
   },
   {
    "tipo": "ativo",
@@ -72,7 +75,8 @@
    "va_eur": 26480.5,
    "valia_cambial": -310.2,
    "valia_preco": 6790.7,
-   "juros_dividendos": 112.4
+   "juros_dividendos": 112.4,
+   "somatorio": 6592.9
   },
   {
    "tipo": "ativo",
@@ -82,7 +86,8 @@
    "va_eur": 14520.3,
    "valia_cambial": 245.1,
    "valia_preco": -1124.8,
-   "juros_dividendos": 38.9
+   "juros_dividendos": 38.9,
+   "somatorio": -840.8
   },
   {
    "tipo": "grupo",
@@ -92,7 +97,8 @@
    "va_eur": 30870.0,
    "valia_cambial": 0.0,
    "valia_preco": 720.0,
-   "juros_dividendos": 450.0
+   "juros_dividendos": 450.0,
+   "somatorio": 1170.0
   },
   {
    "tipo": "ativo",
@@ -102,7 +108,8 @@
    "va_eur": 30870.0,
    "valia_cambial": 0.0,
    "valia_preco": 720.0,
-   "juros_dividendos": 450.0
+   "juros_dividendos": 450.0,
+   "somatorio": 1170.0
   },
   {
    "tipo": "grupo",
@@ -112,7 +119,8 @@
    "va_eur": 27060.0,
    "valia_cambial": 0.0,
    "valia_preco": 2060.0,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": 2060.0
   },
   {
    "tipo": "ativo",
@@ -122,7 +130,8 @@
    "va_eur": 27060.0,
    "valia_cambial": 0.0,
    "valia_preco": 2060.0,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": 2060.0
   },
   {
    "tipo": "total",
@@ -132,7 +141,8 @@
    "va_eur": 107180.8,
    "valia_cambial": -65.1,
    "valia_preco": 8445.9,
-   "juros_dividendos": 601.3
+   "juros_dividendos": 601.3,
+   "somatorio": 8982.1
   }
  ],
  "composicao_longo": [
@@ -144,7 +154,8 @@
    "va_eur": 59650.85,
    "valia_cambial": null,
    "valia_preco": null,
-   "juros_dividendos": null
+   "juros_dividendos": null,
+   "somatorio": null
   },
   {
    "tipo": "ativo",
@@ -154,7 +165,8 @@
    "va_eur": 41250.75,
    "valia_cambial": null,
    "valia_preco": null,
-   "juros_dividendos": null
+   "juros_dividendos": null,
+   "somatorio": null
   },
   {
    "tipo": "ativo",
@@ -164,7 +176,8 @@
    "va_eur": 18400.1,
    "valia_cambial": null,
    "valia_preco": null,
-   "juros_dividendos": null
+   "juros_dividendos": null,
+   "somatorio": null
   },
   {
    "tipo": "grupo",
@@ -174,7 +187,8 @@
    "va_eur": 5120.4,
    "valia_cambial": null,
    "valia_preco": null,
-   "juros_dividendos": null
+   "juros_dividendos": null,
+   "somatorio": null
   },
   {
    "tipo": "ativo",
@@ -184,7 +198,8 @@
    "va_eur": 5120.4,
    "valia_cambial": null,
    "valia_preco": null,
-   "juros_dividendos": null
+   "juros_dividendos": null,
+   "somatorio": null
   },
   {
    "tipo": "grupo",
@@ -194,7 +209,8 @@
    "va_eur": 191712.85,
    "valia_cambial": -37.15,
    "valia_preco": 0.0,
-   "juros_dividendos": 384.15
+   "juros_dividendos": 384.15,
+   "somatorio": 347.0
   },
   {
    "tipo": "ativo",
@@ -204,7 +220,8 @@
    "va_eur": 3790.15,
    "valia_cambial": -37.15,
    "valia_preco": -422.7,
-   "juros_dividendos": 9.85
+   "juros_dividendos": 9.85,
+   "somatorio": -450.0
   },
   {
    "tipo": "ativo",
@@ -214,7 +231,8 @@
    "va_eur": 4288.65,
    "valia_cambial": 0.0,
    "valia_preco": -211.35,
-   "juros_dividendos": 19.7
+   "juros_dividendos": 19.7,
+   "somatorio": -191.65
   },
   {
    "tipo": "ativo",
@@ -224,7 +242,8 @@
    "va_eur": 4787.15,
    "valia_cambial": 37.15,
    "valia_preco": 0.0,
-   "juros_dividendos": 29.55
+   "juros_dividendos": 29.55,
+   "somatorio": 66.7
   },
   {
    "tipo": "ativo",
@@ -234,7 +253,8 @@
    "va_eur": 5285.65,
    "valia_cambial": 74.3,
    "valia_preco": 211.35,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": 285.65
   },
   {
    "tipo": "ativo",
@@ -244,7 +264,8 @@
    "va_eur": 5598.4,
    "valia_cambial": -74.3,
    "valia_preco": 422.7,
-   "juros_dividendos": 9.85
+   "juros_dividendos": 9.85,
+   "somatorio": 358.25
   },
   {
    "tipo": "ativo",
@@ -254,7 +275,8 @@
    "va_eur": 6096.9,
    "valia_cambial": -37.15,
    "valia_preco": 634.05,
-   "juros_dividendos": 19.7
+   "juros_dividendos": 19.7,
+   "somatorio": 616.6
   },
   {
    "tipo": "ativo",
@@ -264,7 +286,8 @@
    "va_eur": 5115.95,
    "valia_cambial": 0.0,
    "valia_preco": -634.05,
-   "juros_dividendos": 29.55
+   "juros_dividendos": 29.55,
+   "somatorio": -604.5
   },
   {
    "tipo": "ativo",
@@ -274,7 +297,8 @@
    "va_eur": 5614.45,
    "valia_cambial": 37.15,
    "valia_preco": -422.7,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": -385.55
   },
   {
    "tipo": "ativo",
@@ -284,7 +308,8 @@
    "va_eur": 6112.95,
    "valia_cambial": 74.3,
    "valia_preco": -211.35,
-   "juros_dividendos": 9.85
+   "juros_dividendos": 9.85,
+   "somatorio": -127.2
   },
   {
    "tipo": "ativo",
@@ -294,7 +319,8 @@
    "va_eur": 6425.7,
    "valia_cambial": -74.3,
    "valia_preco": 0.0,
-   "juros_dividendos": 19.7
+   "juros_dividendos": 19.7,
+   "somatorio": -54.6
   },
   {
    "tipo": "ativo",
@@ -304,7 +330,8 @@
    "va_eur": 6924.2,
    "valia_cambial": -37.15,
    "valia_preco": 211.35,
-   "juros_dividendos": 29.55
+   "juros_dividendos": 29.55,
+   "somatorio": 203.75
   },
   {
    "tipo": "ativo",
@@ -314,7 +341,8 @@
    "va_eur": 7422.7,
    "valia_cambial": 0.0,
    "valia_preco": 422.7,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": 422.7
   },
   {
    "tipo": "ativo",
@@ -324,7 +352,8 @@
    "va_eur": 7921.2,
    "valia_cambial": 37.15,
    "valia_preco": 634.05,
-   "juros_dividendos": 9.85
+   "juros_dividendos": 9.85,
+   "somatorio": 681.05
   },
   {
    "tipo": "ativo",
@@ -334,7 +363,8 @@
    "va_eur": 6940.25,
    "valia_cambial": 74.3,
    "valia_preco": -634.05,
-   "juros_dividendos": 19.7
+   "juros_dividendos": 19.7,
+   "somatorio": -540.05
   },
   {
    "tipo": "ativo",
@@ -344,7 +374,8 @@
    "va_eur": 7253.0,
    "valia_cambial": -74.3,
    "valia_preco": -422.7,
-   "juros_dividendos": 29.55
+   "juros_dividendos": 29.55,
+   "somatorio": -467.45
   },
   {
    "tipo": "ativo",
@@ -354,7 +385,8 @@
    "va_eur": 7751.5,
    "valia_cambial": -37.15,
    "valia_preco": -211.35,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": -248.5
   },
   {
    "tipo": "ativo",
@@ -364,7 +396,8 @@
    "va_eur": 8250.0,
    "valia_cambial": 0.0,
    "valia_preco": 0.0,
-   "juros_dividendos": 9.85
+   "juros_dividendos": 9.85,
+   "somatorio": 9.85
   },
   {
    "tipo": "ativo",
@@ -374,7 +407,8 @@
    "va_eur": 8748.5,
    "valia_cambial": 37.15,
    "valia_preco": 211.35,
-   "juros_dividendos": 19.7
+   "juros_dividendos": 19.7,
+   "somatorio": 268.2
   },
   {
    "tipo": "ativo",
@@ -384,7 +418,8 @@
    "va_eur": 9247.0,
    "valia_cambial": 74.3,
    "valia_preco": 422.7,
-   "juros_dividendos": 29.55
+   "juros_dividendos": 29.55,
+   "somatorio": 526.55
   },
   {
    "tipo": "ativo",
@@ -394,7 +429,8 @@
    "va_eur": 9559.75,
    "valia_cambial": -74.3,
    "valia_preco": 634.05,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": 559.75
   },
   {
    "tipo": "ativo",
@@ -404,7 +440,8 @@
    "va_eur": 8578.8,
    "valia_cambial": -37.15,
    "valia_preco": -634.05,
-   "juros_dividendos": 9.85
+   "juros_dividendos": 9.85,
+   "somatorio": -661.35
   },
   {
    "tipo": "ativo",
@@ -414,7 +451,8 @@
    "va_eur": 9077.3,
    "valia_cambial": 0.0,
    "valia_preco": -422.7,
-   "juros_dividendos": 19.7
+   "juros_dividendos": 19.7,
+   "somatorio": -403.0
   },
   {
    "tipo": "ativo",
@@ -424,7 +462,8 @@
    "va_eur": 9575.8,
    "valia_cambial": 37.15,
    "valia_preco": -211.35,
-   "juros_dividendos": 29.55
+   "juros_dividendos": 29.55,
+   "somatorio": -144.65
   },
   {
    "tipo": "ativo",
@@ -434,7 +473,8 @@
    "va_eur": 10074.3,
    "valia_cambial": 74.3,
    "valia_preco": 0.0,
-   "juros_dividendos": 0.0
+   "juros_dividendos": 0.0,
+   "somatorio": 74.3
   },
   {
    "tipo": "ativo",
@@ -444,7 +484,8 @@
    "va_eur": 10387.05,
    "valia_cambial": -74.3,
    "valia_preco": 211.35,
-   "juros_dividendos": 9.85
+   "juros_dividendos": 9.85,
+   "somatorio": 146.9
   },
   {
    "tipo": "ativo",
@@ -454,7 +495,8 @@
    "va_eur": 10885.55,
    "valia_cambial": -37.15,
    "valia_preco": 422.7,
-   "juros_dividendos": 19.7
+   "juros_dividendos": 19.7,
+   "somatorio": 405.25
   },
   {
    "tipo": "total",
@@ -464,7 +506,8 @@
    "va_eur": 256484.1,
    "valia_cambial": -37.15,
    "valia_preco": 0.0,
-   "juros_dividendos": 384.15
+   "juros_dividendos": 384.15,
+   "somatorio": 347.0
   }
  ],
  "periodo_ytd": {
@@ -516,7 +559,8 @@
     "va_eur": 16802.0,
     "valia_cambial": null,
     "valia_preco": null,
-    "juros_dividendos": null
+    "juros_dividendos": null,
+    "somatorio": null
    },
    {
     "tipo": "ativo",
@@ -526,7 +570,8 @@
     "va_eur": 16802.0,
     "valia_cambial": null,
     "valia_preco": null,
-    "juros_dividendos": null
+    "juros_dividendos": null,
+    "somatorio": null
    },
    {
     "tipo": "grupo",
@@ -536,7 +581,8 @@
     "va_eur": 54960.0,
     "valia_cambial": 0.0,
     "valia_preco": 3360.0,
-    "juros_dividendos": 95.2
+    "juros_dividendos": 95.2,
+    "somatorio": 3455.2
    },
    {
     "tipo": "ativo",
@@ -546,7 +592,8 @@
     "va_eur": 42000.0,
     "valia_cambial": 0.0,
     "valia_preco": 3500.0,
-    "juros_dividendos": 0.0
+    "juros_dividendos": 0.0,
+    "somatorio": 3500.0
    },
    {
     "tipo": "ativo",
@@ -556,7 +603,8 @@
     "va_eur": 12960.0,
     "valia_cambial": 0.0,
     "valia_preco": -140.0,
-    "juros_dividendos": 95.2
+    "juros_dividendos": 95.2,
+    "somatorio": -44.8
    },
    {
     "tipo": "grupo",
@@ -566,7 +614,8 @@
     "va_eur": 29228.0,
     "valia_cambial": 0.0,
     "valia_preco": 428.0,
-    "juros_dividendos": 817.5
+    "juros_dividendos": 817.5,
+    "somatorio": 1245.5
    },
    {
     "tipo": "ativo",
@@ -576,7 +625,8 @@
     "va_eur": 19578.0,
     "valia_cambial": 0.0,
     "valia_preco": 278.0,
-    "juros_dividendos": 390.0
+    "juros_dividendos": 390.0,
+    "somatorio": 668.0
    },
    {
     "tipo": "ativo",
@@ -586,7 +636,8 @@
     "va_eur": 9650.0,
     "valia_cambial": 0.0,
     "valia_preco": 150.0,
-    "juros_dividendos": 427.5
+    "juros_dividendos": 427.5,
+    "somatorio": 577.5
    },
    {
     "tipo": "grupo",
@@ -596,7 +647,8 @@
     "va_eur": 44010.0,
     "valia_cambial": 0.0,
     "valia_preco": 1610.0,
-    "juros_dividendos": 0.0
+    "juros_dividendos": 0.0,
+    "somatorio": 1610.0
    },
    {
     "tipo": "ativo",
@@ -606,7 +658,8 @@
     "va_eur": 18360.0,
     "valia_cambial": 0.0,
     "valia_preco": 360.0,
-    "juros_dividendos": 0.0
+    "juros_dividendos": 0.0,
+    "somatorio": 360.0
    },
    {
     "tipo": "ativo",
@@ -616,7 +669,8 @@
     "va_eur": 15200.0,
     "valia_cambial": 0.0,
     "valia_preco": 1100.0,
-    "juros_dividendos": 0.0
+    "juros_dividendos": 0.0,
+    "somatorio": 1100.0
    },
    {
     "tipo": "ativo",
@@ -626,7 +680,8 @@
     "va_eur": 10450.0,
     "valia_cambial": 0.0,
     "valia_preco": 150.0,
-    "juros_dividendos": 0.0
+    "juros_dividendos": 0.0,
+    "somatorio": 150.0
    },
    {
     "tipo": "grupo",
@@ -636,7 +691,8 @@
     "va_eur": 60000.0,
     "valia_cambial": null,
     "valia_preco": null,
-    "juros_dividendos": null
+    "juros_dividendos": null,
+    "somatorio": null
    },
    {
     "tipo": "ativo",
@@ -646,7 +702,8 @@
     "va_eur": 60000.0,
     "valia_cambial": null,
     "valia_preco": null,
-    "juros_dividendos": null
+    "juros_dividendos": null,
+    "somatorio": null
    },
    {
     "tipo": "total",
@@ -656,7 +713,8 @@
     "va_eur": 205000.0,
     "valia_cambial": 0.0,
     "valia_preco": 5398.0,
-    "juros_dividendos": 912.7
+    "juros_dividendos": 912.7,
+    "somatorio": 6310.7
    }
   ],
   "fora_do_excel": [

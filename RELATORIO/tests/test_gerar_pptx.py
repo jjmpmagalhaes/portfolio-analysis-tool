@@ -180,6 +180,8 @@ def test_composicao_por_ativo_do_pdf(tmp_path):
     i = next(n for n, t in enumerate(txt) if "Valia de preço" in t)
     t = txt[i]
     assert "Valias potenciais de €8.381: €8.446 de preço e −€65 de câmbio; €601 em juros e dividendos recebidos" in t
+    # Somatório (A)+(B)+(C) do banco (2026-12-11); sem juros corridos no PDF, essa coluna não aparece.
+    assert "Somatório (A+B+C)" in t and "8.982,10" in t and "Juros corridos" not in t
     assert "GBP" in t and "GBX" not in t
     assert "Depósitos à Ordem" in t and "8.250,00" in t and "—" in t
     assert "Exemplo Tecnologia Global Holdings Class A" in t and "−1.124,80" in t and "107.180,80" in t

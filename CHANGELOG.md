@@ -2,6 +2,19 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 — O3: coluna Somatório (A)+(B)+(C)
+
+### Adicionado
+
+- Pedido do responsável: a tabela «Composição por ativo» mostra também o Somatório do extrato
+  (valias + juros e dividendos + juros corridos). Juros corridos aparecem só se o PDF os tiver.
+- A página lê as colunas Juros corridos e Somatório e avisa se o Somatório não for (A)+(B)+(C).
+
+### Verificado
+
+- `test_performance.py` (somatório lido = (A)+(B)+(C) nos 4 PDF fictícios), `pytest RELATORIO/tests`
+  (21), `comparar_pptx.py` (PowerPoints iguais).
+
 ## 2026-12-11 — Relatório em modo simulação
 
 ### Adicionado

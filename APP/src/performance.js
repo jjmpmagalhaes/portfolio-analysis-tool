@@ -25,7 +25,7 @@
     ["valia_preco", /^Preço/], ["juros_dividendos", /^\(B\)/], ["juros_corridos", /^\(C\)/], ["somatorio", /^Somatório/],
     ["rentabilidade", /^Rentabilidade/],
   ];
-  const CAMPOS_COMPOSICAO = ["vi_moeda", "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos"];
+  const CAMPOS_COMPOSICAO = ["vi_moeda", "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos", "juros_corridos", "somatorio"];
   const CLASSES = ["Liquidez", "Obrigações", "Ações", "Outros"];
   const NUMERO = /^-?\d{1,3}(?:[   ]\d{3})*,\d{2}%?$/;
   const DATA = /(\d{2})-(\d{2})-(\d{4})/;
@@ -194,6 +194,10 @@
     if (maus.length) avisos.push(`Composição por ativo: as linhas não somam o subtotal de ${maus.join(", ")}. Confirme no extrato.`);
     const base = grupos.length ? grupos : linhasOut.filter((r) => r.tipo === "ativo");
     if (difere(base, total)) avisos.push("Composição por ativo: as linhas não somam o TOTAL. Confirme no extrato.");
+    // Somatório do banco = (A) valias cambiais e de preço + (B) juros e dividendos + (C) juros corridos.
+    const somaMal = linhasOut.filter((r) => r.somatorio !== null && Math.abs(
+      ["valia_cambial", "valia_preco", "juros_dividendos", "juros_corridos"].reduce((a, c) => a + (r[c] || 0), 0) - r.somatorio) > 0.011);
+    if (somaMal.length) avisos.push(`Composição por ativo: o Somatório não é (A)+(B)+(C) em ${somaMal.map((r) => r.tipo === "total" ? "TOTAL" : r.nome).join(", ")}. Confirme no extrato.`);
     return { data_posicao: isoDe(titulo), linhas: linhasOut };
   }
 

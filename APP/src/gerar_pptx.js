@@ -795,10 +795,14 @@
       const total = A.linhas.find((l) => l.tipo === "total") || {};
       const v = (x) => (x === null || x === undefined ? null : x);
       const comMoeda = A.linhas.some((l) => v(l.vi_moeda) !== null);
-      const campos = [...(comMoeda ? ["vi_moeda"] : []), "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos"];
+      const comJc = A.linhas.some((l) => v(l.juros_corridos) !== null);
+      // Somatório (A)+(B)+(C) do banco (pedido do responsável, 2026-12-11); juros corridos só se tiverem valores.
+      const campos = [...(comMoeda ? ["vi_moeda"] : []), "vi_eur", "va_eur", "valia_cambial", "valia_preco", "juros_dividendos",
+        ...(comJc ? ["juros_corridos"] : []), "somatorio"];
       const rotulos = { vi_moeda: "Valor inicial (moeda)", vi_eur: "Valor inicial", va_eur: "Valor atual", valia_cambial: "Valia cambial",
-        valia_preco: "Valia de preço", juros_dividendos: "Juros e dividendos" };
-      const wNome = 12.2 - 0.75 - 1.35 * campos.length, lim = wNome >= 4 ? 52 : 38;
+        valia_preco: "Valia de preço", juros_dividendos: "Juros e dividendos", juros_corridos: "Juros corridos", somatorio: "Somatório (A+B+C)" };
+      const cw = campos.length <= 6 ? 1.35 : campos.length === 7 ? 1.15 : 1.05;
+      const wNome = 12.2 - 0.75 - cw * campos.length, lim = wNome >= 4 ? 52 : wNome >= 3.3 ? 45 : 38;
       const cortar = (n) => (n.length <= lim ? n : n.slice(0, lim - 1) + "…");
       let msg = "Valores por ativo do relatório de performance do banco";
       if (v(total.valia_cambial) !== null && v(total.valia_preco) !== null) {
@@ -826,15 +830,15 @@
           linhas.push([l.tipo === "total" ? "Total" : cortar(l.nome) + marca, l.moeda ? moedaCliente(l.moeda) : "",
             ...campos.map((c) => (v(l[c]) === null ? "—" : nf(l[c], 2)))]);
           if (l.tipo !== "ativo") cores[`bold,${i}`] = true;
-          ["valia_cambial", "valia_preco"].forEach((c) => {
+          ["valia_cambial", "valia_preco", "somatorio"].forEach((c) => {
             if (v(l[c])) cores[`${i},${2 + campos.indexOf(c)}`] = l[c] > 0 ? this.C.positivo : this.C.negativo;
           });
         });
         const rh = Math.min(0.4, 5.0 / (parte.length + 2));
         k.tabela(s, 0.6, 1.7, 12.2, ["Ativo", "Moeda", ...campos.map((c) => rotulos[c])], linhas,
-          [wNome, 0.75, ...campos.map(() => 1.35)], { alinhar: ["l", "l", ...campos.map(() => "r")], cores, fs: 10, rh });
-        k.nota(s, `Valores em euros, do ${A.fonte}. Valia potencial = valor atual − valor inicial (câmbio da liquidação de cada lote): `
-          + "não está realizada e não inclui juros corridos. Não misturar com a rentabilidade MWR."
+          [wNome, 0.75, ...campos.map(() => cw)], { alinhar: ["l", "l", ...campos.map(() => "r")], cores, fs: 10, rh });
+        k.nota(s, `Valores em euros, do ${A.fonte}. Valia potencial (A) = valor atual − valor inicial (câmbio da liquidação de cada lote): `
+          + "não está realizada. Somatório = (A) + juros e dividendos recebidos (B) + juros corridos (C), como no extrato. Não misturar com a rentabilidade MWR."
           + (parte.some((l) => l.tipo === "ativo" && this.fora().some((f) => f.nome === l.nome)) ? " † Não está no extrato de posições: fora da análise do modelo." : ""));
       });
     }

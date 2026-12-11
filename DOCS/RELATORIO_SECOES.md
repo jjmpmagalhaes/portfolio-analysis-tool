@@ -99,7 +99,9 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
   depois a evolução histórica em largura total).
 - **Exposição cambial no sumário e nos temas:** só a partir de 10% da carteira.
 - **O3:** reproduz a tabela do banco até à coluna Juros/Dividendos (pedido do responsável,
-  2026-12-10). Vazio aparece como «—», nunca como 0. GBX aparece como GBP. A coluna Valor
+  2026-12-10) e, desde 2026-12-11, também o **Somatório (A)+(B)+(C)** do extrato (lido, não
+  recalculado; a página avisa se não for igual a (A)+(B)+(C)). A coluna Juros corridos (C) só aparece
+  se tiver valores. Com 7 ou 8 colunas de valores, as colunas estreitam (1,15 / 1,05 pol.). Vazio aparece como «—», nunca como 0. GBX aparece como GBP. A coluna Valor
   inicial (moeda) só aparece se tiver valores. Até 14 linhas por diapositivo; um grupo não
   fica sozinho no fim. A nota diz que as valias potenciais não estão realizadas, não incluem
   juros corridos e não se misturam com a rentabilidade MWR.

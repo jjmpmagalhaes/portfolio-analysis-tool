@@ -72,6 +72,12 @@ def confere(nome, r, falhas, avisos_esperados):
     if not comp:
         falhas.append(f"{nome}: composição não lida")
     else:
+        # Somatório do banco = (A) + (B) + (C); em branco quando o ativo não tem valias (ex.: liquidez).
+        for l in comp["linhas"]:
+            esp = None if l["valia_cambial"] is None else round(l["valia_cambial"] + l["valia_preco"] + (l["juros_dividendos"] or 0) + (l["juros_corridos"] or 0), 2)
+            if l["somatorio"] != esp:
+                falhas.append(f"{nome}: somatório de {l['nome']} {l['somatorio']} != {esp}")
+                break
         lidas = [{k: l[k] for k in ESPERADO[chave][0]} for l in comp["linhas"]]
         if lidas != ESPERADO[chave]:
             for a, b in zip(lidas, ESPERADO[chave]):
