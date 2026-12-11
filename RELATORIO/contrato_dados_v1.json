@@ -407,7 +407,9 @@
         "fonte": "L",
         "estado_look_through": "M",
         "ytm_media": "O",
-        "duration": "P"
+        "duration": "P",
+        "tipo_duration": "Q",
+        "data_fonte": "W"
       },
       "descricao": "Dados dos fundos e ETF da carteira."
     }

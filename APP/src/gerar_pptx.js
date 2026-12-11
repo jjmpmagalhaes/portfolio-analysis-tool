@@ -577,6 +577,26 @@
       k.nota(s, this.fonte("Ações em sentido económico, sem fundos mistos." + (this.sim ? "" : " Variação face ao custo médio, em EUR.")));
     }
 
+    // YTM e duration médias ponderadas pelo valor, só com os fundos que têm o dado da ficha (nunca 0 por falta).
+    metricas_fundos(bf, f) {
+      const media = (campo) => {
+        const com = bf.map((p) => [p.valor, num((f[p.isin] || {})[campo])]).filter(([, x]) => x !== null);
+        return com.length ? [soma(com.map(([v, x]) => v * x)) / soma(com.map(([v]) => v)), com.length] : [null, 0];
+      };
+      const [ytm, nY] = media("ytm_media"), [dur, nD] = media("duration");
+      if (ytm === null && dur === null)
+        return ["YTM e duration médias dos fundos por confirmar nas fichas.", "YTM e duration dos fundos só quando documentadas."];
+      const partes = [...(ytm !== null ? [`YTM média ponderada de ${pct(ytm, 2)}`] : []), ...(dur !== null ? [`duration de ${nf(dur, 1)} anos`] : [])];
+      const n = Math.max(nY, nD);
+      const txt = partes.join(" e ") + (n < bf.length ? `, em ${n} de ${bf.length} fundos com ficha (os restantes por confirmar).` : ".");
+      const datas = bf.filter((p) => num((f[p.isin] || {}).ytm_media) !== null || num((f[p.isin] || {}).duration) !== null)
+        .map((p) => (f[p.isin] || {}).data_fonte).filter(Boolean).sort();
+      const nota = "YTM e duration das fichas das gestoras"
+        + (datas.length ? ` (ficha mais antiga de ${datas[0].split("-").reverse().join("/")})` : "")
+        + ", ponderadas pelo valor: indicativas, mudam todos os meses.";
+      return [txt[0].toUpperCase() + txt.slice(1), nota];
+    }
+
     obrig_fundos() {
       const k = this.k, d = this.d, f = this.fundos();
       let bf = this.pos.filter((p) => ["Fundo", "ETF"].includes(p.instrumento) && ["Obrigações", "Liquidez", "Monetário"].includes(p.classe));
@@ -612,10 +632,11 @@
       const tiposTxt = ordenarDesc(Object.entries(tipos), (kv) => kv[1]).map(([t, v]) => `${t} ${pct(v / totalBf, 0)}`).join(", ");
       k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", `${tiposTxt} dos fundos de obrigações e monetário.`, { bh: 0.8 });
       const hy = tipos["High yield"] || 0;
+      const [textoM, notaM] = this.metricas_fundos(bf, f);
       k.ponto(s, 2, 6.95, 2.85, 5.9, "Risco e prazo",
         (hy ? `High yield com ${pct(hy / this.total, 0)} da carteira: maior rendimento e maior risco de crédito. ` : "")
-        + "YTM e duration médias dos fundos por confirmar nas fichas.", { bh: 0.8 });
-      k.nota(s, this.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. YTM e duration dos fundos só quando documentadas."));
+        + textoM, { bh: 0.8 });
+      k.nota(s, this.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. " + notaM));
       k.falar(s, "Secção C2: sugerida quando monetário e obrigações via fundos ≥ 40%.");
     }
 

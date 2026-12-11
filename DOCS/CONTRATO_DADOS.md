@@ -51,7 +51,7 @@ Cada valor sai acompanhado de um estado:
 | reconciliacao | Diferenças e estado de títulos, liquidez e carteira | Pendências C7:F9 |
 | posicoes | Uma linha por posição tratada | Posições da carteira, linha 8 em diante |
 | obrigacoes | Cupão, maturidade, preço, YTM, duration, rating, fonte e nominal | Base Obrigações (só ISIN da carteira) |
-| fundos | Categoria, gestora, moeda-base, cobertura, TER, look-through | Base Fundos ETF (só ISIN da carteira) |
+| fundos | Categoria, gestora, moeda-base, cobertura, TER, look-through, YTM média, duration e tipo, data da fonte | Base Fundos ETF (só ISIN da carteira) |
 | pendencias | Resumo e lista. **Uso interno** | Pendências A3 e linha 11 em diante |
 
 ## 4. Derivados

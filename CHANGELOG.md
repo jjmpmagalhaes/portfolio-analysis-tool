@@ -2,6 +2,26 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 — YTM e duration dos fundos pelas factsheets
+
+### Adicionado
+
+- Prompt da IA (ponto 4, modelo RevPromptIA regenerado, só texto): factsheet de cada fundo e ETF
+  com URL e data; YTM média, duration e tipo, rating, % IG/HY e maturidade nos de obrigações e
+  monetários; moeda-base, cobertura e acumulação da classe do ISIN da carteira; nunca de memória.
+  Também: prolongar as fórmulas K, M, N, X e Y da Base Fundos ETF; Japão → Outros, China → Emergentes.
+- Contrato: `fundos.tipo_duration` (Q) e `fundos.data_fonte` (W).
+- Relatório C2 (Python e página): YTM e duration médias ponderadas, só com fundos com ficha, e data
+  da ficha mais antiga na nota.
+
+### Verificado
+
+- Teste no banco do Copilot (2026-12-11): encontra a factsheet com link e data; foi a outra classe do
+  fundo, por isso o prompt fixa a classe do ISIN da carteira.
+- `pytest RELATORIO/tests` (22), `comparar_pptx.py` com o caso sintético «fundos de obrigações com
+  factsheet», `comparar_extrator.js`, testes da página.
+- Falta: correr o prompt novo no banco numa carteira com fundos de obrigações.
+
 ## 2026-12-11 — O3: coluna Somatório (A)+(B)+(C)
 
 ### Adicionado

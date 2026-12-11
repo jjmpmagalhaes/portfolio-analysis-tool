@@ -889,6 +889,28 @@ class Relatorio:
             k.ponto(s, i + 1, 6.95, 1.8 + i * 1.25, 5.9, t, c, bh=0.85)
         k.nota(s, self.fonte("Ações em sentido económico, sem fundos mistos." + ("" if self.sim else " Variação face ao custo médio, em EUR.")))
 
+    @staticmethod
+    def metricas_fundos(bf, f):
+        """YTM e duration médias ponderadas pelo valor, só com os fundos que têm o dado da ficha (nunca 0 por falta)."""
+        def media(campo):
+            com = [(p["valor"], num((f.get(p["isin"]) or {}).get(campo))) for p in bf]
+            com = [(v, x) for v, x in com if x is not None]
+            return (sum(v * x for v, x in com) / sum(v for v, _ in com), len(com)) if com else (None, 0)
+        (ytm, n_y), (dur, n_d) = media("ytm_media"), media("duration")
+        if ytm is None and dur is None:
+            return "YTM e duration médias dos fundos por confirmar nas fichas.", "YTM e duration dos fundos só quando documentadas."
+        partes = ([f"YTM média ponderada de {pct(ytm, 2)}"] if ytm is not None else []) + \
+                 ([f"duration de {nf(dur, 1)} anos"] if dur is not None else [])
+        n = max(n_y, n_d)
+        txt = " e ".join(partes) + (f", em {n} de {len(bf)} fundos com ficha (os restantes por confirmar)." if n < len(bf) else ".")
+        datas = sorted(d for d in ((f.get(p["isin"]) or {}).get("data_fonte") for p in bf
+                                   if num((f.get(p["isin"]) or {}).get("ytm_media")) is not None
+                                   or num((f.get(p["isin"]) or {}).get("duration")) is not None) if d)
+        nota = "YTM e duration das fichas das gestoras" + \
+               (f" (ficha mais antiga de {'/'.join(reversed(datas[0].split('-')))})" if datas else "") + \
+               ", ponderadas pelo valor: indicativas, mudam todos os meses."
+        return txt[0].upper() + txt[1:], nota
+
     def obrig_fundos(self):
         k, d = self.k, self.d
         f = self.fundos()
@@ -931,10 +953,11 @@ class Relatorio:
         tipos_txt = ", ".join(f"{t} {pct(v / total_bf, 0)}" for t, v in sorted(tipos.items(), key=lambda kv: -kv[1]))
         k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", f"{tipos_txt} dos fundos de obrigações e monetário.", bh=0.8)
         hy = tipos.get("High yield", 0)
+        texto_m, nota_m = self.metricas_fundos(bf, f)
         k.ponto(s, 2, 6.95, 2.85, 5.9, "Risco e prazo",
                 (f"High yield com {pct(hy / self.total, 0)} da carteira: maior rendimento e maior risco de crédito. " if hy else "") +
-                "YTM e duration médias dos fundos por confirmar nas fichas.", bh=0.8)
-        k.nota(s, self.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. YTM e duration dos fundos só quando documentadas."))
+                texto_m, bh=0.8)
+        k.nota(s, self.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. " + nota_m))
         k.falar(s, "Secção C2: sugerida quando monetário e obrigações via fundos ≥ 40%.")
 
     def obrig_diretas(self):

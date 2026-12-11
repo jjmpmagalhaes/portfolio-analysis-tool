@@ -148,4 +148,6 @@
   no modelo (sem passo da IA para as carteiras-modelo). Simulação testada no banco em 2026-12-11
   (Excel → página → PowerPoint). Relatório em modo simulação feito em 2026-12-11 (Python e página
   iguais), falta testar no banco. Correções ao Excel ficam juntas para uma v11.4 (IDEAS.md), não já.
+  Prompt da IA alargado em 2026-12-11: factsheets dos fundos (YTM, duration, moeda-base, cobertura,
+  com URL e data); o relatório C2 mostra as médias ponderadas. Falta testar no banco.
   Próximo: realocação a partir da carteira atual (ROADMAP).

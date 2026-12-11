@@ -123,6 +123,10 @@ secção é **sugerida**: o colega pode sempre acrescentá-la ou retirá-la.
 - **Maior emitente direto (C4):** só aparece quando é diferente da maior
   posição. Só se chama «exposição de crédito» quando esse emitente tem
   obrigações na carteira. Em C3 mostra-se o maior emitente de obrigações.
+- **YTM e duration dos fundos (C2, 2026-12-11):** vêm da factsheet de cada fundo (Base Fundos ETF O, P,
+  com fonte e data em L e W), preenchida pela IA a partir do prompt. O ponto «Risco e prazo» mostra as
+  médias ponderadas pelo valor, só com os fundos que têm ficha (diz «n de m fundos» quando faltam); a
+  nota indica a ficha mais antiga. Sem fichas, mantém «por confirmar». Nunca 0 por falta.
 - **Simulação (2026-12-11, regras prudentes; compliance ainda não consultado):** quando
   `derivados.simulacao.ativa`, a capa diz «Simulação de carteira · Simulação ilustrativa · Perfil …»,
   cada diapositivo de conteúdo tem a etiqueta «Simulação ilustrativa», e saem a variação face ao

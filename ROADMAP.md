@@ -182,6 +182,9 @@ um PowerPoint sem pedidos à rede.
   - [x] Relatório em modo simulação (2026-12-11): Python e página iguais (comparar_pptx.py),
         test_relatorio_em_modo_simulacao. Falta testar no banco.
   - [ ] Moeda-base dos 12 fundos (ficha de cada fundo): sem ela a exposição cambial da simulação é um mínimo.
+        Caminho: correr o prompt novo (factsheets) no ficheiro FUNDOS_MODELO e atualizar `bases` na configuração.
+- [x] Prompt da IA com factsheets dos fundos (YTM, duration, moeda-base, cobertura), 2026-12-11.
+  - [ ] Testar no banco numa carteira com fundos de obrigações.
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
   - [ ] Realocação (pedido do utilizador, 2026-12-10): botão «Importar carteira atual» no ecrã de
         simulação (posições coladas ou Excel do cliente); o colega muda %, acrescenta e retira ações,

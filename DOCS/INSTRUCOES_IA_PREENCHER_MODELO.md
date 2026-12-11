@@ -4,7 +4,8 @@ O modelo traz, na folha **Instruções**, célula **A40**, o prompt para uma IA 
 banco (por exemplo, o Copilot com a conta do trabalho) preencher uma cópia do modelo a
 partir dos prints, extratos ou tabelas copiadas da plataforma. Não é preciso outro prompt.
 
-Estado: prompt revisto em 2026-12-09 (revisão **v11.3 RevPromptIA**), **em teste**.
+Estado: prompt revisto em 2026-12-09 (revisão **v11.3 RevPromptIA**), testado no banco; ponto 4
+alargado em 2026-12-11 (factsheets dos fundos, fórmulas da Base Fundos ETF, regiões Japão e China).
 
 ## Quando a IA salta passos (visto em 2026-12-10)
 
@@ -16,7 +17,8 @@ Instruções!D8. A página avisa destes dois casos. Pedido de correção à mesm
 > (alarga a tabela e prolonga as fórmulas das colunas N, O e Q a T) e preenche A ISIN, B código
 > original, C nome, D tipo, E classe, F setor, G tema, H região, I país, J moeda, K emitente, L fonte,
 > M data da fonte e P subtipo, usando em D, E, H e P só valores das listas de validação. Para os
-> fundos e ETF, faz o mesmo na tabela tblBaseFundosETF, sem escrever em K, M, N, X e Y. Se a
+> fundos e ETF, faz o mesmo na tabela tblBaseFundosETF e prolonga as fórmulas das colunas K, M, N, X
+> e Y (não escrevas valores nelas). Se a
 > classificação vier do teu conhecimento, escreve em L «Classificação por IA, a confirmar» e a data
 > de hoje. Em Instruções, muda D8 para «Saldos fornecidos». Não alteres mais nada e devolve o ficheiro.
 
@@ -45,6 +47,14 @@ O texto original mantém-se. Foram acrescentados, nos pontos a que dizem respeit
   listas de validação, o país da empresa (não o prefixo do ISIN) e a fonte «Classificação
   por IA, a confirmar» quando não houver documento consultado.
 - Ponto 10: no resumo, os instrumentos acrescentados às bases e as classificações menos certas.
+- Ponto 4 (2026-12-11): (a) na Base Fundos ETF, prolongar as fórmulas de K, M, N, X e Y nas linhas
+  novas (num teste a IA deixou-as vazias); (b) região Japão → «Outros» e China → «Emergentes»
+  (a distribuição por região do v11.3 não conhece Japão nem China, ver IDEAS.md); (c) factsheet
+  de cada fundo e ETF: YTM média, duration, tipo, rating e percentagens IG/HY nos de obrigações e
+  monetários; moeda-base, cobertura e acumulação em todos; fonte com URL e data da ficha.
+  Motivo: no relatório, YTM e duration dos fundos apareciam «Por confirmar». Teste no banco com o
+  Copilot (2026-12-11): encontrou a factsheet com link e data; foi à classe errada do fundo, por
+  isso o prompt diz que moeda, cobertura e acumulação são da classe do ISIN da carteira.
 
 Também a célula D19 («Entregar ao Copilot») passa a lembrar o Ctrl+Shift+V.
 
@@ -61,7 +71,7 @@ Preenche uma cópia deste modelo Excel com os prints e extratos anexos e devolve
 
 3. Transcreve títulos em Importação A:J e N:P, uma linha por posição a partir da linha 2: A nome, B ISIN (só quando tem 12 caracteres e dígito de controlo válido; caso contrário deixa B vazio e regista o código apresentado em H), C moeda, D quantidade, E custo médio na moeda e convenção do extrato (GBX em pence), F valor atual em EUR, G variação em decimal (89,77% passa a 0,8977), H código original ou ticker, J dúvidas. K, L, M, U e V têm fórmulas. Introduz em R6 apenas o subtotal explícito dos títulos. Usa J para dúvidas e ações e W para notas de origem, data da cotação e sobreposições resolvidas. Regista saldos em Liquidez A:F e I. Usa o contravalor EUR do extrato quando exista. Documenta câmbios com data e fonte. Regista como número um zero explícito no extrato e indica a moeda. Um saldo a zero não exige taxa de câmbio. Mantém campos em falta em branco e assinala qualquer contradição entre o saldo e o contravalor. Confirma pelo contexto se saldo disponível e saldo para transferência representam o mesmo dinheiro. Não somes vistas repetidas do saldo. Não inventes câmbios, custos, quantidades ou nominais e não substituas a valorização do extrato por um preço externo.
 
-4. Separa instrumento e posição do cliente. Confirma ISIN, moeda, nominal unitário e nominal total. Usa documentação oficial para termos contratuais e fontes de mercado identificadas para preços. Nas bases, conserva os valores originais e regista fonte, URL, data do documento quando conhecida, data da observação e data de consulta. Corrige erros de transcrição ou parametrização apenas com evidência documental, registando a correção e o impacto. A data do prospeto é distinta da data do preço, da YTM e da duration. Para cada ISIN da carteira que ainda não esteja na Base ativos, acrescenta uma linha dentro da tabela tblbaseativos: alarga a tabela e prolonga as fórmulas das colunas N, O e Q a T; uma linha escrita abaixo do fim da tabela não é lida pelo modelo. Preenche A ISIN, B código original, C nome, D tipo, E classe, F setor, G tema, H região, I país, J moeda, K emitente, L fonte, M data da fonte e P subtipo. Em D, E, H e P usa apenas os valores das listas de validação dessas colunas. O país é o da empresa ou do emitente, não o prefixo do ISIN (um ISIN «US» pode ser de uma empresa europeia). Para fundos e ETF, faz o mesmo na tabela tblBaseFundosETF, sem escrever em K, M, N, X e Y. Quando uma classificação vier do teu conhecimento e não de um documento consultado, escreve em fonte «Classificação por IA, a confirmar» e a data de hoje; nunca a apresentes como documentada.
+4. Separa instrumento e posição do cliente. Confirma ISIN, moeda, nominal unitário e nominal total. Usa documentação oficial para termos contratuais e fontes de mercado identificadas para preços. Nas bases, conserva os valores originais e regista fonte, URL, data do documento quando conhecida, data da observação e data de consulta. Corrige erros de transcrição ou parametrização apenas com evidência documental, registando a correção e o impacto. A data do prospeto é distinta da data do preço, da YTM e da duration. Para cada ISIN da carteira que ainda não esteja na Base ativos, acrescenta uma linha dentro da tabela tblbaseativos: alarga a tabela e prolonga as fórmulas das colunas N, O e Q a T; uma linha escrita abaixo do fim da tabela não é lida pelo modelo. Preenche A ISIN, B código original, C nome, D tipo, E classe, F setor, G tema, H região, I país, J moeda, K emitente, L fonte, M data da fonte e P subtipo. Em D, E, H e P usa apenas os valores das listas de validação dessas colunas. O país é o da empresa ou do emitente, não o prefixo do ISIN (um ISIN «US» pode ser de uma empresa europeia). Em H, para o Japão usa «Outros» e para a China usa «Emergentes». Para fundos e ETF, faz o mesmo na tabela tblBaseFundosETF: alarga a tabela e prolonga as fórmulas das colunas K, M, N, X e Y, sem escrever valores nelas. Abre a factsheet mais recente de cada fundo e ETF no site da gestora. Em todos, preenche G moeda-base, H cobertura cambial e I acumulação/distribuição. Nos de obrigações e monetários, copia também O YTM média e P duration, em anos, com Q tipo de duration (Efetiva ou Modificada), e, quando a ficha os tiver, R rating médio, S percentagem investment grade, T percentagem high yield e U maturidade média. Escreve percentagens como fração (5,90% passa a 0,059). YTM, duration e rating são do fundo; moeda, cobertura e acumulação são da classe: usa sempre a classe do ISIN da carteira, não outra classe do mesmo fundo. Em L escreve a gestora, o URL da factsheet e a data da ficha; em W a data da ficha. Se não encontrares a factsheet, deixa estas colunas em branco: nunca escrevas uma YTM, duration ou rating de memória. Quando uma classificação vier do teu conhecimento e não de um documento consultado, escreve em fonte «Classificação por IA, a confirmar» e a data de hoje; nunca a apresentes como documentada.
 
 5. Para obrigações, reutiliza Base Obrigações. O, Q e R conservam preço, YTM e duration originais. A base está oculta para consulta técnica. Para preços manuais autorizados, usa apenas a área Instruções, linhas 123 a 372: A para ISIN, D para preço, F para data e H para fonte. K apresenta a validação. AR:AT na base são fórmulas. Um preço manual é limpo, por 100 de nominal, positivo, com data até à data da carteira e fonte identificada. AU:BG registam datas, origem, tipo e dados publicados ou externos. BH regista a consulta. As colunas seguintes calculam a seleção, atualidade e métricas. Respeita os cabeçalhos e as fórmulas. Um override incompleto gera aviso e o modelo usa um dado original elegível. Ao limpar os quatro campos na linha de Instruções, o modelo volta automaticamente aos dados elegíveis. Não preenchas uma data ausente por aproximação.
 
@@ -93,3 +103,5 @@ No Copilot do banco, anexe a cópia e todos os prints ou extratos. Cole tabelas 
      do modelo assinalados.
 3. O total bate com a plataforma.
 4. As classificações novas estão certas (país, setor, região).
+5. Nos fundos de obrigações e monetários, a Base Fundos ETF tem YTM média, duration, fonte (com o URL
+   da factsheet) e data da ficha. Abrir um ou dois links e confirmar os números e a classe.

@@ -248,3 +248,18 @@ def test_relatorio_normal_nao_fica_em_modo_simulacao(tmp_path):
     assert d["derivados"]["simulacao"] == {"ativa": False, "perfil": None}
     _, sl = textos(gerar(d, codigo="DEMO01", pasta=tmp_path))
     assert "ANÁLISE DE CARTEIRA" in sl[0] and not any("Simulação ilustrativa" in s for s in sl)
+
+
+def test_ytm_e_duration_dos_fundos_com_factsheet(tmp_path):
+    """Médias ponderadas pelo valor, só com os fundos que têm ficha; a falta não conta como zero."""
+    from RELATORIO.tests.casos_sinteticos import fundos_com_ficha
+    d = fundos_com_ficha()
+    bf = [p for p in d["posicoes"] if p.get("instrumento") in ("Fundo", "ETF") and p.get("classe") in ("Obrigações", "Liquidez", "Monetário")]
+    f = {x["isin"]: x for x in d["fundos"]}
+    com = [p for p in bf if f.get(p["isin"], {}).get("ytm_media") is not None]
+    ytm = sum(p["valor"] * f[p["isin"]]["ytm_media"] for p in com) / sum(p["valor"] for p in com)
+    _, sl = textos(gerar(d, codigo="DEMO02", pasta=tmp_path))
+    t = next(s for s in sl if "Análise de Carteira | Obrigações e Liquidez" in s)
+    assert f"YTM média ponderada de {ytm * 100:.2f}".replace(".", ",") in t
+    assert f"em {len(com)} de {len(bf)} fundos com ficha" in t
+    assert "ficha mais antiga de 31/10/2026" in t and "2,65%" in t and "6,8" in t

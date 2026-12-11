@@ -1,7 +1,8 @@
 """Casos de teste construídos a partir da carteira DEMO mista (dados fictícios).
 
 Servem para exercitar regras do relatório que as carteiras de teste não cobrem:
-exposição cambial por títulos diretos, GBX, contas de liquidez a zero e o maior emitente.
+exposição cambial por títulos diretos, GBX, contas de liquidez a zero, o maior emitente e
+YTM e duration dos fundos de obrigações vindas das factsheets.
 Usados pelos testes do gerador Python e pela comparação com a página (APP/tests/comparar_pptx.py).
 """
 import copy
@@ -46,5 +47,18 @@ def emitente_acao():
     return d
 
 
+def fundos_com_ficha():
+    """Carteira DEMO defensiva com YTM e duration da factsheet em parte dos fundos de obrigações
+    (valores fictícios): médias ponderadas só com os fundos que têm ficha, data da ficha mais antiga."""
+    d = json.loads((FIX / "DEMO_defensiva_contrato.json").read_text(encoding="utf-8"))
+    fichas = {"IE00BH04GL39": (0.0265, 6.8, "2026-11-30"), "LU0119099819": (0.0341, 4.2, "2026-10-31")}
+    for f in d["fundos"]:
+        if f["isin"] in fichas:
+            y, dur, data = fichas[f["isin"]]
+            f.update(ytm_media=y, duration=dur, tipo_duration="Modificada", data_fonte=data)
+    return d
+
+
 CASOS = {"sintético: ações diretas, GBX e liquidez a zero": acoes_diretas,
-         "sintético: maior emitente é uma ação": emitente_acao}
+         "sintético: maior emitente é uma ação": emitente_acao,
+         "sintético: fundos de obrigações com factsheet": fundos_com_ficha}
