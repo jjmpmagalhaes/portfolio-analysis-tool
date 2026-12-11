@@ -409,6 +409,9 @@ class Relatorio:
             sug[c] = True
         for c in excluir:
             sug[c] = False
+        # Sem obrigações diretas não há secção C3, mesmo que tenha sido escolhida.
+        if not any(p.get("instrumento") == "Obrigação" for p in self.pos):
+            sug["C3"] = False
         # Simulação (carteira criada na página a partir de um perfil): sem histórico, sem extrato do banco.
         self.sim = bool((dados["derivados"].get("simulacao") or {}).get("ativa"))
         self.perfil_sim = (dados["derivados"].get("simulacao") or {}).get("perfil")
@@ -651,7 +654,7 @@ class Relatorio:
                            f"A maior é {curto(mp['nome'])}, com {self.peso_maior()}."])
         if fx:
             m, v = max(fx.items(), key=lambda kv: kv[1])
-            pontos.append([f"{m} sem cobertura", self.frase_cambial()])
+            pontos.append([f"{m} sem cobertura" if len(fx) == 1 else "Moeda sem cobertura", self.frase_cambial()])
         if self.sec.get("C3"):
             prazos = d["derivados"]["prazo_residual_anos"]
             pontos.append(["Obrigações diretas", f"{len(prazos)} emissões, com prazos residuais entre {nf(min(p['anos'] for p in prazos), 1)} e {nf(max(p['anos'] for p in prazos), 1)} anos."])
@@ -781,7 +784,7 @@ class Relatorio:
                 k.text(s, x + 0.24, y, 1.7, 0.3, f"{r} {pct(v)}", size=11, anchor=MSO_ANCHOR.MIDDLE)
         else:
             k.text(s, 0.6, 2.2, 3.6, 1, "Composição por classe indisponível enquanto houver pendências críticas.", size=12, color=self.C["cinza"])
-        reg = [(l["rotulo"] if l["rotulo"] != "Outros" else "Liquidez e outros", num(l.get("peso")))
+        reg = [(l["rotulo"] if l["rotulo"] != "Outros" else ("Liquidez e outros" if num(d["resumo"]["liquidez_peso"]["valor"]) else "Outros"), num(l.get("peso")))
                for l in d["composicao"]["por_regiao"] if num(l.get("peso"))]
         k.subtitulo(s, 4.65, 1.65, 4, "Região de investimento  (% da carteira)")
         if reg:
@@ -833,7 +836,7 @@ class Relatorio:
                 pts.append(["Concentração num emitente", f"{curto(mp['nome'])} pesa {self.peso_maior()}: risco específico relevante."])
         g = conc["principal_gestora"]
         if g["nome"]["valor"]:
-            pts.append([f"Uma gestora com {mostrar(g['peso'], lambda v: pct(v, 0))}", f"{g['nome']['valor']} gere a maior parte dos fundos e ETF. Os ativos de fundos UCITS estão segregados dos da gestora."])
+            pts.append([f"Uma gestora com {mostrar(g['peso'], lambda v: pct(v, 0))}", f"{g['nome']['valor']} é a gestora com mais peso nos fundos e ETF. Os ativos de fundos UCITS estão segregados dos da gestora."])
         if self.maior_emitente_txt():
             pts.append(self.maior_emitente_txt())
         for i, (t, c) in enumerate(pts[:3]):

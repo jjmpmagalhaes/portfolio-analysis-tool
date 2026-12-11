@@ -232,6 +232,8 @@
       this.classes = Object.fromEntries(dados.composicao.por_classe.map((l) => [l.rotulo, num(l.peso)]));
       this.dataRef = dados.meta.data_referencia.valor || "";
       this.sec = { ...R.seccoesSugeridas(dados, this.x), ...(escolhas || {}) };
+      // Sem obrigações diretas não há secção C3, mesmo que tenha sido escolhida.
+      if (!this.pos.some((p) => p.instrumento === "Obrigação")) this.sec.C3 = false;
       // Simulação (carteira criada na página a partir de um perfil): sem histórico, sem extrato do banco.
       const sim = dados.derivados.simulacao || {};
       this.sim = Boolean(sim.ativa);
@@ -373,7 +375,7 @@
         + `A maior é ${curto(mp.nome)}, com ${this.peso_maior()}.`]);
       if (this.fxRelevante()) {
         const [m, v] = this.maiorFx();
-        pontos.push([`${m} sem cobertura`, this.frase_cambial()]);
+        pontos.push([Object.keys(this.exposicao_cambial()).length === 1 ? `${m} sem cobertura` : "Moeda sem cobertura", this.frase_cambial()]);
       }
       if (this.sec.C3) {
         const anos = d.derivados.prazo_residual_anos.map((p) => p.anos);
@@ -498,7 +500,7 @@
       } else {
         k.text(s, 0.6, 2.2, 3.6, 1, "Composição por classe indisponível enquanto houver pendências críticas.", { size: 12, color: this.C.cinza });
       }
-      const reg = d.composicao.por_regiao.filter((l) => num(l.peso)).map((l) => [l.rotulo !== "Outros" ? l.rotulo : "Liquidez e outros", num(l.peso)]);
+      const reg = d.composicao.por_regiao.filter((l) => num(l.peso)).map((l) => [l.rotulo !== "Outros" ? l.rotulo : (num(d.resumo.liquidez_peso.valor) ? "Liquidez e outros" : "Outros"), num(l.peso)]);
       k.subtitulo(s, 4.65, 1.65, 4, "Região de investimento  (% da carteira)");
       if (reg.length) k.grafico_barras(s, 4.55, 2.0, 4.1, 3.3, reg.map((r) => r[0]), reg.map((r) => pyRound(r[1] * 100, 1)),
         this.C.primaria, { maximo: Math.max(...reg.map((r) => r[1])) * 100 * 1.3 });
@@ -540,7 +542,7 @@
         }
       }
       const g = conc.principal_gestora;
-      if (g.nome.valor) pts.push([`Uma gestora com ${mostrar(g.peso, (v) => pct(v, 0))}`, `${g.nome.valor} gere a maior parte dos fundos e ETF. Os ativos de fundos UCITS estão segregados dos da gestora.`]);
+      if (g.nome.valor) pts.push([`Uma gestora com ${mostrar(g.peso, (v) => pct(v, 0))}`, `${g.nome.valor} é a gestora com mais peso nos fundos e ETF. Os ativos de fundos UCITS estão segregados dos da gestora.`]);
       if (this.maior_emitente_txt()) pts.push(this.maior_emitente_txt());
       pts.slice(0, 3).forEach(([t, c], i) => k.ponto(s, i + 1, 7.45, 3.2 + i * 1.1, 5.4, t, c, { bh: 0.72 }));
       const extra = this.ranking_minimo() ? " Valores mínimos («≥»): há posições sem ISIN fora do ranking." : "";

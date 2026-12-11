@@ -283,3 +283,15 @@ def test_ytm_e_duration_com_contagens_diferentes(tmp_path):
     _, sl = textos(gerar(d, codigo="DEMO02", pasta=tmp_path))
     t = next(s for s in sl if "Análise de Carteira | Obrigações e Liquidez" in s)
     assert "(2 de 4 fundos) e duration de 6,8 anos (1 de 4); os restantes por confirmar." in t
+
+
+def test_c3_escolhida_sem_obrigacoes_diretas_nao_aparece(tmp_path):
+    """Teste no banco de 2026-12-11: C3 marcada numa carteira só de fundos dava «0 emissões, prazos entre
+    Infinity e −Infinity» no sumário e uma frase sobre obrigações diretas no stress."""
+    d = extrair(FIX / "SIMULACAO_ficticia_libreoffice.xlsx")
+    assert not any(p.get("instrumento") == "Obrigação" for p in d["posicoes"])
+    _, sl = textos(gerar(d, codigo="SIM001", pasta=tmp_path, incluir=["C3"]))
+    tudo = "\n".join(sl)
+    assert "Infinity" not in tudo and "Obrigações diretas" not in tudo
+    assert "obrigações diretas" not in tudo
+    assert "gere a maior parte" not in tudo

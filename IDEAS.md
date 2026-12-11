@@ -128,3 +128,8 @@ Global e Outros. Um instrumento com Japão ou China fica «Região por confirmar
 classificar». Hoje: usar Emergentes (China) e Outros (Japão). Opção futura (v11.4, com revalidação):
 acrescentar Japão e China à distribuição ou retirá-los da lista de validação.
 
+
+## Para a v11.4 do Excel (visto no teste de 2026-12-11)
+
+- Indicadores, «Peso por tipo de taxa»: numa carteira sem obrigações diretas mostra «Fixa 0» e «Variável PENDENTE»; deveria mostrar «Não aplicável», como os cupões.
+- Base Obrigações: as 7 linhas de exemplo do modelo ficam nos ficheiros dos clientes. Não entram nos cálculos (não estão na carteira), mas confundem quem abre a folha.

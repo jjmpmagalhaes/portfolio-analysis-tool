@@ -2,6 +2,13 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 (fim do dia) — correções do teste da simulação no banco
+
+- Relatório (Python e página): sem obrigações diretas, a secção C3 fica desligada mesmo que escolhida. Evita «0 emissões, prazos entre Infinity e −Infinity» no sumário e a frase sobre obrigações diretas no stress. Teste novo em RELATORIO/tests/test_gerar_pptx.py.
+- Relatório: «X gere a maior parte dos fundos» passa a «X é a gestora com mais peso nos fundos e ETF».
+- Relatório: região «Outros» só se chama «Liquidez e outros» quando há liquidez.
+- Relatório: no sumário, «Moeda sem cobertura» quando há mais de uma moeda (antes «USD sem cobertura» com o total de todas).
+
 ## 2026-12-11 (tarde)
 
 - Página, dados das factsheets: linhas com valores mas sem data nem link da factsheet ficam assinaladas na pré-visualização («confirmar antes de usar com o cliente»). Testado com uma resposta real do Copilot.
