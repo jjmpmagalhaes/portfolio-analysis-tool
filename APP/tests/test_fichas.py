@@ -81,6 +81,7 @@ async def main():
             prompt = await page.input_value("#fichas-prompt")
             ver("IE00BH04GL39" in prompt and "nunca uses valores" in prompt, "pedido para a IA com a lista dos fundos")
             await page.click("#fichas-copiar")
+            await page.wait_for_function("document.getElementById('fichas-copiado').textContent.length > 0", timeout=5000)
             ver(bool(await page.inner_text("#fichas-copiado")), "botão de copiar responde")
 
             await page.fill("#fichas-tabela", TABELA)

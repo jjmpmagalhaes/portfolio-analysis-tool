@@ -1549,7 +1549,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         const dd = data ? data.split("-").reverse().join("/") : "data por indicar";
         r.valores.fonte = `Factsheet de ${dd}${link ? ": " + link[0] : " (sem link)"}${ytw && r.valores.ytm !== undefined ? "; YTM = yield to worst" : ""}`
           + "; tabela colada na página";
-      } else if (!Object.keys(r.valores).length && !r.avisos.length) r.avisos.push("sem valores");
+      } else if (Object.keys(r.valores).length) r.avisos.push("sem data nem link da factsheet: confirmar antes de usar com o cliente");
+      else if (!r.avisos.length) r.avisos.push("sem valores");
       registos.push(r);
     }
     if (!registos.length && !avisos.length) avisos.push("A tabela não tem linhas com ISIN.");
@@ -3790,7 +3791,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   $("fichas-copiar").addEventListener("click", async () => {
     const t = $("fichas-prompt");
     try {
-      await navigator.clipboard.writeText(t.value);
+      // Alguns browsers ficam à espera de autorização sem responder: ao fim de 1,5 s, mostrar o texto.
+      await Promise.race([navigator.clipboard.writeText(t.value),
+        new Promise((_, nao) => setTimeout(() => nao(new Error("sem resposta")), 1500))]);
       $("fichas-copiado").textContent = "Copiado. Cole na conversa do Copilot.";
     } catch {
       // Sem acesso à área de transferência (ficheiro local em alguns browsers): mostrar para copiar à mão.

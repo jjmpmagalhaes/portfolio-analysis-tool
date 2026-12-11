@@ -140,7 +140,8 @@
         const dd = data ? data.split("-").reverse().join("/") : "data por indicar";
         r.valores.fonte = `Factsheet de ${dd}${link ? ": " + link[0] : " (sem link)"}${ytw && r.valores.ytm !== undefined ? "; YTM = yield to worst" : ""}`
           + "; tabela colada na página";
-      } else if (!Object.keys(r.valores).length && !r.avisos.length) r.avisos.push("sem valores");
+      } else if (Object.keys(r.valores).length) r.avisos.push("sem data nem link da factsheet: confirmar antes de usar com o cliente");
+      else if (!r.avisos.length) r.avisos.push("sem valores");
       registos.push(r);
     }
     if (!registos.length && !avisos.length) avisos.push("A tabela não tem linhas com ISIN.");

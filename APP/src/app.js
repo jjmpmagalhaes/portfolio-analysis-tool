@@ -589,7 +589,9 @@
   $("fichas-copiar").addEventListener("click", async () => {
     const t = $("fichas-prompt");
     try {
-      await navigator.clipboard.writeText(t.value);
+      // Alguns browsers ficam à espera de autorização sem responder: ao fim de 1,5 s, mostrar o texto.
+      await Promise.race([navigator.clipboard.writeText(t.value),
+        new Promise((_, nao) => setTimeout(() => nao(new Error("sem resposta")), 1500))]);
       $("fichas-copiado").textContent = "Copiado. Cole na conversa do Copilot.";
     } catch {
       // Sem acesso à área de transferência (ficheiro local em alguns browsers): mostrar para copiar à mão.

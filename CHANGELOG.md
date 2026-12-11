@@ -2,6 +2,11 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 (tarde)
+
+- Página, dados das factsheets: linhas com valores mas sem data nem link da factsheet ficam assinaladas na pré-visualização («confirmar antes de usar com o cliente»). Testado com uma resposta real do Copilot.
+- Página: o botão «Copiar o pedido para a IA» mostra o texto selecionado ao fim de 1,5 s se o browser não responder à cópia.
+
 ## 2026-12-11 — Página: dados das factsheets dos fundos (pedido gerado e tabela colada)
 
 ### Adicionado
