@@ -35,6 +35,15 @@
     return x < 0 ? -v : v;
   }
   const soma = (xs) => xs.reduce((a, b) => a + b, 0);
+  // Tipo de risco de um fundo de obrigações pela categoria (a IA escreve em português ou inglês). Igual a tipo_risco do Python.
+  function tipoRisco(classe, cat) {
+    const tem = (...ps) => ps.some((x) => cat.includes(x));
+    if (classe !== "Obrigações" || tem("monet", "money market")) return "Monetário";
+    if (tem("soberan", "government", "governo", "dívida pública", "divida publica")) return "Dívida pública";
+    if (tem("high yield")) return "High yield";
+    if (tem("corporate", "corporativ", "crédito", "credito", "credit")) return "Crédito investment grade";
+    return "Flexível / outro";
+  }
   const maxPor = (xs, f) => xs.reduce((a, b) => (f(b) > f(a) ? b : a));
   const ordenarDesc = (xs, f) => [...xs].sort((a, b) => f(b) - f(a));
 
@@ -587,8 +596,11 @@
       if (ytm === null && dur === null)
         return ["YTM e duration médias dos fundos por confirmar nas fichas.", "YTM e duration dos fundos só quando documentadas."];
       const partes = [...(ytm !== null ? [`YTM média ponderada de ${pct(ytm, 2)}`] : []), ...(dur !== null ? [`duration de ${nf(dur, 1)} anos`] : [])];
-      const n = Math.max(nY, nD);
-      const txt = partes.join(" e ") + (n < bf.length ? `, em ${n} de ${bf.length} fundos com ficha (os restantes por confirmar).` : ".");
+      const m = bf.length;
+      let txt;
+      if ((nY === m && (nD === 0 || nD === m)) || (nD === m && nY === 0)) txt = partes.join(" e ") + ".";
+      else if (ytm === null || dur === null || nY === nD) txt = partes.join(" e ") + `, em ${Math.max(nY, nD)} de ${m} fundos com ficha (os restantes por confirmar).`;
+      else txt = `${partes[0]} (${nY} de ${m} fundos) e ${partes[1]} (${nD} de ${m}); os restantes por confirmar.`;
       const datas = bf.filter((p) => num((f[p.isin] || {}).ytm_media) !== null || num((f[p.isin] || {}).duration) !== null)
         .map((p) => (f[p.isin] || {}).data_fonte).filter(Boolean).sort();
       const nota = "YTM e duration das fichas das gestoras"
@@ -625,8 +637,7 @@
       const tipos = {};
       for (const p of bf) {
         const cat = ((f[p.isin] || {}).categoria || "").toLowerCase();
-        const t = p.classe !== "Obrigações" || cat.includes("monet") ? "Monetário" : cat.includes("soberan") ? "Dívida pública"
-          : cat.includes("high yield") ? "High yield" : cat.includes("corporate") ? "Crédito investment grade" : "Flexível / outro";
+        const t = tipoRisco(p.classe, cat);
         tipos[t] = (tipos[t] || 0) + p.valor;
       }
       const tiposTxt = ordenarDesc(Object.entries(tipos), (kv) => kv[1]).map(([t, v]) => `${t} ${pct(v / totalBf, 0)}`).join(", ");

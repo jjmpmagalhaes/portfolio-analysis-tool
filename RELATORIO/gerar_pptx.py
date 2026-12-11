@@ -901,8 +901,13 @@ class Relatorio:
             return "YTM e duration médias dos fundos por confirmar nas fichas.", "YTM e duration dos fundos só quando documentadas."
         partes = ([f"YTM média ponderada de {pct(ytm, 2)}"] if ytm is not None else []) + \
                  ([f"duration de {nf(dur, 1)} anos"] if dur is not None else [])
-        n = max(n_y, n_d)
-        txt = " e ".join(partes) + (f", em {n} de {len(bf)} fundos com ficha (os restantes por confirmar)." if n < len(bf) else ".")
+        m = len(bf)
+        if n_y == m and n_d in (0, m) or n_d == m and n_y == 0:
+            txt = " e ".join(partes) + "."
+        elif ytm is None or dur is None or n_y == n_d:
+            txt = " e ".join(partes) + f", em {max(n_y, n_d)} de {m} fundos com ficha (os restantes por confirmar)."
+        else:  # contagens diferentes: cada medida diz em quantos fundos foi calculada
+            txt = f"{partes[0]} ({n_y} de {m} fundos) e {partes[1]} ({n_d} de {m}); os restantes por confirmar."
         datas = sorted(d for d in ((f.get(p["isin"]) or {}).get("data_fonte") for p in bf
                                    if num((f.get(p["isin"]) or {}).get("ytm_media")) is not None
                                    or num((f.get(p["isin"]) or {}).get("duration")) is not None) if d)
@@ -945,10 +950,7 @@ class Relatorio:
         tipos = {}
         for p in bf:
             cat = ((f.get(p["isin"]) or {}).get("categoria") or "").lower()
-            if p.get("classe") != "Obrigações" or "monet" in cat:
-                t = "Monetário"
-            else:
-                t = "Dívida pública" if "soberan" in cat else "High yield" if "high yield" in cat else "Crédito investment grade" if "corporate" in cat else "Flexível / outro"
+            t = tipo_risco(p.get("classe"), cat)
             tipos[t] = tipos.get(t, 0) + p["valor"]
         tipos_txt = ", ".join(f"{t} {pct(v / total_bf, 0)}" for t, v in sorted(tipos.items(), key=lambda kv: -kv[1]))
         k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", f"{tipos_txt} dos fundos de obrigações e monetário.", bh=0.8)
@@ -1349,6 +1351,20 @@ class Relatorio:
 
 
 MOEDAS_CLIENTE = {"GBX": "GBP", "GBp": "GBP"}  # pence de libra: cotação, não moeda
+
+
+def tipo_risco(classe, cat: str) -> str:
+    """Tipo de risco de um fundo de obrigações pela categoria (a IA escreve em português ou inglês)."""
+    tem = lambda *ps: any(x in cat for x in ps)  # noqa: E731
+    if classe != "Obrigações" or tem("monet", "money market"):
+        return "Monetário"
+    if tem("soberan", "government", "governo", "dívida pública", "divida publica"):
+        return "Dívida pública"
+    if tem("high yield"):
+        return "High yield"
+    if tem("corporate", "corporativ", "crédito", "credito", "credit"):
+        return "Crédito investment grade"
+    return "Flexível / outro"
 
 
 def moeda_cliente(m: str) -> str:

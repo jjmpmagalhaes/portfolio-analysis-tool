@@ -2,6 +2,24 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 — Correções do teste do prompt com factsheets
+
+### Corrigido
+
+- C2 «Tipo de risco de crédito»: categorias em português («crédito corporativo», «governo») passam
+  a ser reconhecidas (antes «Flexível / outro»). Regra única `tipo_risco` / `tipoRisco`.
+- C2 «Risco e prazo»: quando a YTM e a duration vêm de números diferentes de fundos, cada medida diz
+  em quantos fundos foi calculada.
+- Página: o código de cliente é preenchido a partir de Instruções!D5 quando o campo está vazio (o
+  PowerPoint deixa de sair como CÓDIGO_CLIENTE se o modelo tiver o código).
+- Prompt (A40): um fundo monetário tem subtipo «Outro» (a IA escreveu «Fundo monetário», fora da lista).
+- Prompt das factsheets à parte, para a conversa com pesquisa (DOCS/INSTRUCOES_IA_PREENCHER_MODELO.md).
+
+### Verificado
+
+- `pytest RELATORIO/tests` (24), `comparar_pptx.py` com o caso «YTM sem duration num fundo e categorias
+  em português», testes da página; código preenchido a partir de D5 (SIM001) e não inventado (TC01).
+
 ## 2026-12-11 — YTM e duration dos fundos pelas factsheets
 
 ### Adicionado

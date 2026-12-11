@@ -84,6 +84,9 @@
       d.meta.extraido_em = new Date().toISOString().slice(0, 19);
       dados = d;
       perf = null;
+      // Código de cliente a partir da referência do modelo (ex.: «DG706262 · …»), só se o campo estiver vazio.
+      const codRef = String(d.meta.referencia.valor || "").split("·")[0].trim().toUpperCase();
+      if (!$("codigo").value && /^[A-Z]{1,4}\d{3,}[A-Z0-9*]*$/.test(codRef)) { $("codigo").value = codRef; $("codigo").dispatchEvent(new Event("input")); }
       escolhas = R.seccoesSugeridas(dados, externosBase());
       temas = R.temasSugeridos(dados, escolhas);
       mostrarCarteira(ficheiro.name);

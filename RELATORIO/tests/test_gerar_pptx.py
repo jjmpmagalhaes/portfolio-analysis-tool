@@ -263,3 +263,23 @@ def test_ytm_e_duration_dos_fundos_com_factsheet(tmp_path):
     assert f"YTM média ponderada de {ytm * 100:.2f}".replace(".", ",") in t
     assert f"em {len(com)} de {len(bf)} fundos com ficha" in t
     assert "ficha mais antiga de 31/10/2026" in t and "2,65%" in t and "6,8" in t
+
+
+def test_tipo_de_risco_pela_categoria_em_portugues_e_ingles():
+    from RELATORIO.gerar_pptx import tipo_risco
+    assert tipo_risco("Obrigações", "crédito corporativo eur") == "Crédito investment grade"
+    assert tipo_risco("Obrigações", "obrigações corporate eur") == "Crédito investment grade"
+    assert tipo_risco("Obrigações", "high yield europeu curta duração") == "High yield"
+    assert tipo_risco("Obrigações", "obrigações soberanas zona euro") == "Dívida pública"
+    assert tipo_risco("Liquidez", "mercado monetário eur") == "Monetário"
+    assert tipo_risco("Obrigações", "obrigações flexíveis globais") == "Flexível / outro"
+
+
+def test_ytm_e_duration_com_contagens_diferentes(tmp_path):
+    """Um fundo só com YTM (ex.: yield to worst sem duration): cada medida diz em quantos fundos foi calculada."""
+    from RELATORIO.tests.casos_sinteticos import fundos_com_ficha
+    d = fundos_com_ficha()
+    next(f for f in d["fundos"] if f["isin"] == "LU0119099819")["duration"] = None
+    _, sl = textos(gerar(d, codigo="DEMO02", pasta=tmp_path))
+    t = next(s for s in sl if "Análise de Carteira | Obrigações e Liquidez" in s)
+    assert "(2 de 4 fundos) e duration de 6,8 anos (1 de 4); os restantes por confirmar." in t

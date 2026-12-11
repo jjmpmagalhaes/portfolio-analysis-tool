@@ -59,6 +59,16 @@ def fundos_com_ficha():
     return d
 
 
+def ytm_sem_duration():
+    """Um fundo com YTM mas sem duration (contagens diferentes) e categorias escritas em português."""
+    d = fundos_com_ficha()
+    for f in d["fundos"]:
+        if f["isin"] == "LU0119099819":
+            f.update(duration=None, categoria="Crédito corporativo EUR")
+    return d
+
+
 CASOS = {"sintético: ações diretas, GBX e liquidez a zero": acoes_diretas,
          "sintético: maior emitente é uma ação": emitente_acao,
-         "sintético: fundos de obrigações com factsheet": fundos_com_ficha}
+         "sintético: fundos de obrigações com factsheet": fundos_com_ficha,
+         "sintético: YTM sem duration num fundo e categorias em português": ytm_sem_duration}
