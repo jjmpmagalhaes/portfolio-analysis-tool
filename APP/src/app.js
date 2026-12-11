@@ -210,10 +210,15 @@
     $("bloco-integridade").hidden = !avisos.length && !ia.length;
     $("avisos-integridade").replaceChildren(...avisos.map((t) => el("p", {}, el("span", { class: "pendente", text: t }))));
     $("lista-ia").hidden = !ia.length;
+    // Numa simulação, os fundos das carteiras-modelo vêm da configuração do banco (já revista), não da IA.
+    const sim = Boolean(dados && dados.derivados && dados.derivados.simulacao && dados.derivados.simulacao.ativa);
+    $("lista-ia-texto").textContent = sim
+      ? "Simulação: instrumentos classificados a partir da configuração das carteiras-modelo do banco."
+      : "Instrumentos classificados por IA, a confirmar antes da reunião:";
     $("linhas-ia").replaceChildren(...ia.map((l) => el("tr", {},
       el("td", { text: l.nome || l.isin }), el("td", { text: l.tipo || "—" }), el("td", { text: l.classe || "—" }),
       el("td", { text: l.setor || "—" }), el("td", { text: l.regiao || "—" }), el("td", { text: l.pais || "—" }),
-      el("td", {}, el("span", { class: l.problemas.length ? "pendente" : "bem", text: l.problemas.length ? l.problemas.join("; ") : "Rever" })),
+      el("td", {}, el("span", { class: l.problemas.length ? "pendente" : "bem", text: l.problemas.length ? l.problemas.join("; ") : sim ? "Configuração" : "Rever" })),
     )));
   }
 

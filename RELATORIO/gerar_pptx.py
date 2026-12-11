@@ -532,12 +532,13 @@ class Relatorio:
         return partes
 
     def frase_cambial(self):
-        """Ex.: «80% da carteira depende do USD sem cobertura cambial, em títulos cotados em USD.»"""
+        """Ex.: «40% da carteira exposta ao USD sem cobertura cambial, em fundos e ETF com moeda-base USD.»
+        A moeda-base é uma aproximação: um fundo global em USD tem por dentro outras moedas."""
         m, v = max(self.exposicao_cambial().items(), key=lambda kv: kv[1])
-        desc = {"titulos": f"em títulos cotados em {m}", "fundos": "através de fundos e ETF",
+        desc = {"titulos": f"em títulos cotados em {m}", "fundos": f"em fundos e ETF com moeda-base {m}",
                 "liquidez": f"em contas de liquidez em {m}"}
         origens = [(peso, desc[k]) for k, peso in self.origem_cambial(m).items() if peso > 0.0005]
-        base = f"{pct(v, 0)} da carteira depende do {m} sem cobertura cambial"
+        base = f"{pct(v, 0)} da carteira exposta ao {m} sem cobertura cambial"
         if len(origens) == 1:
             return f"{base}, {origens[0][1]}."
         return f"{base}: " + juntar([f"{pct(peso, 0)} {d}" for peso, d in origens]) + "."
@@ -560,8 +561,13 @@ class Relatorio:
         mp_nome, mp_peso = conc["maior_posicao"]["nome"]["valor"], conc["maior_posicao"]["peso"]
         # Usa a maior posição do ranking por ISIN (validado), com «≥» quando é um mínimo.
         if self.sec.get("C4") and mp_nome and num(mp_peso["valor"]) is not None:
-            temas.append(["↔", f"Rever o peso de {curto(mp_nome)} ({mostrar(mp_peso, lambda v: pct(v, 0))}) "
-                               "e a diversificação das maiores posições"])
+            mp_pos = next((p for p in self.pos if p.get("nome") == mp_nome), None)
+            if mp_pos and mp_pos.get("instrumento") in ("Fundo", "ETF") and mp_pos.get("classe") in ("Liquidez", "Monetário"):
+                temas.append(["↔", f"Confirmar a liquidez necessária face aos {mostrar(mp_peso, lambda v: pct(v, 0))} "
+                                   f"em {curto(mp_nome)} (monetário)"])
+            else:
+                temas.append(["↔", f"Rever o peso de {curto(mp_nome)} ({mostrar(mp_peso, lambda v: pct(v, 0))}) "
+                                   "e a diversificação das maiores posições"])
         fx = self.exposicao_cambial() if self.fx_relevante() else {}
         if fx:
             m, v = max(fx.items(), key=lambda kv: kv[1])
@@ -919,6 +925,22 @@ class Relatorio:
                ", ponderadas pelo valor: indicativas, mudam todos os meses."
         return txt[0].upper() + txt[1:], nota
 
+    def metricas_c2(self, bf, f):
+        """Médias dos fundos de obrigações sem os monetários (duration quase zero desequilibrava a média);
+        o monetário aparece à parte, com a sua YTM quando documentada."""
+        tipo = lambda p: tipo_risco(p.get("classe"), ((f.get(p["isin"]) or {}).get("categoria") or "").lower())  # noqa: E731
+        ob, mon = [p for p in bf if tipo(p) != "Monetário"], [p for p in bf if tipo(p) == "Monetário"]
+        if not ob or not mon:
+            return self.metricas_fundos(bf, f)
+        txt, nota = self.metricas_fundos(ob, f)
+        txt = "Fundos de obrigações: " + (txt if txt.startswith("YTM") else txt[0].lower() + txt[1:])
+        com = [(p["valor"], num((f.get(p["isin"]) or {}).get("ytm_media"))) for p in mon]
+        com = [(v, x) for v, x in com if x is not None]
+        peso = sum(p["valor"] for p in mon) / self.total
+        txt += f" Monetário à parte ({pct(peso, 0)} da carteira" + \
+               (f", YTM de {pct(sum(v * x for v, x in com) / sum(v for v, _ in com), 2)})." if com else ").")
+        return txt, nota.replace(", ponderadas pelo valor", ", ponderadas pelo valor e sem os fundos monetários")
+
     def obrig_fundos(self):
         k, d = self.k, self.d
         f = self.fundos()
@@ -944,7 +966,7 @@ class Relatorio:
                 mc = "Por confirmar"
             ytm, dur = num(fi.get("ytm_media")), num(fi.get("duration"))
             linhas.append([curto(p["nome"]), fi.get("gestora") or "Por confirmar", mc, nf(p["valor"]), pct(p["peso"]),
-                           pct(ytm, 2) if ytm is not None else "Por confirmar", nf(dur, 1) if dur is not None else "Por confirmar"])
+                           pct(ytm, 2) if ytm is not None else "Por confirmar", nf(dur, 2 if dur < 0.1 else 1) if dur is not None else "Por confirmar"])
             for j in (1, 2, 5, 6):
                 if linhas[-1][j] == "Por confirmar":
                     cores[(i, j)] = self.C["cinza"]
@@ -958,12 +980,12 @@ class Relatorio:
         tipos_txt = ", ".join(f"{t} {pct(v / total_bf, 0)}" for t, v in sorted(tipos.items(), key=lambda kv: -kv[1]))
         k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", f"{tipos_txt} dos fundos de obrigações e monetário.", bh=0.8)
         hy = tipos.get("High yield", 0)
-        texto_m, nota_m = self.metricas_fundos(bf, f)
+        texto_m, nota_m = self.metricas_c2(bf, f)
         k.ponto(s, 2, 6.95, 2.85, 5.9, "Risco e prazo",
                 (f"High yield com {pct(hy / self.total, 0)} da carteira: maior rendimento e maior risco de crédito. " if hy else "") +
-                texto_m, bh=0.8)
+                texto_m, bh=1.05)
         k.nota(s, self.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. " + nota_m))
-        k.falar(s, "Secção C2: sugerida quando monetário e obrigações via fundos ≥ 40%.")
+        k.falar(s, "Secção C2: sugerida quando monetário e obrigações via fundos ≥ 40% (≥ 15% numa simulação).")
 
     def obrig_diretas(self):
         k, d = self.k, self.d

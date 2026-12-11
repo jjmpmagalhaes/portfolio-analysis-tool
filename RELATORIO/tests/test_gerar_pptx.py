@@ -117,7 +117,7 @@ def test_regras_moeda_emitente_e_liquidez_a_zero(tmp_path):
         return "\n".join(textos(caminho)[1])
 
     t = tudo(acoes_diretas())
-    assert "39% da carteira depende do USD sem cobertura cambial: 10% em títulos cotados em USD e 29% através de fundos e ETF." in t
+    assert "39% da carteira exposta ao USD sem cobertura cambial: 10% em títulos cotados em USD e 29% em fundos e ETF com moeda-base USD." in t
     assert "Cotação em EUR, USD e GBP." in t and "GBX" not in t
     assert "sobretudo através de fundos e ETF" not in t and "incluindo fundos e ETF cotados em EUR" not in t
     assert "Maior emitente direto" not in t                      # é a própria maior posição
@@ -129,7 +129,7 @@ def test_regras_moeda_emitente_e_liquidez_a_zero(tmp_path):
     assert "exposição de crédito" not in t2
 
     demo = tudo(json.loads((FIX / "DEMO_mista_contrato.json").read_text(encoding="utf-8")))
-    assert "29% da carteira depende do USD sem cobertura cambial, através de fundos e ETF." in demo
+    assert "29% da carteira exposta ao USD sem cobertura cambial, em fundos e ETF com moeda-base USD." in demo
     assert "The Goldman Sachs Group, Inc. é a maior exposição de crédito a um só emitente." in demo
     assert "Maior emitente de obrigações: The Goldman Sachs Group, Inc., com 14% da carteira." in demo
 
@@ -295,3 +295,30 @@ def test_c3_escolhida_sem_obrigacoes_diretas_nao_aparece(tmp_path):
     assert "Infinity" not in tudo and "Obrigações diretas" not in tudo
     assert "obrigações diretas" not in tudo
     assert "gere a maior parte" not in tudo
+
+
+def test_monetario_a_parte_nas_medias_e_tema_de_liquidez(tmp_path):
+    """Teste no banco de 2026-12-11: um fundo monetário com 50% da carteira e duration 0,01 puxava a
+    duration média para 0,6 anos; e o tema de concentração falava em «diversificação»."""
+    from RELATORIO.gerar_pptx import MARCA_NEUTRA, Relatorio
+    d = extrair(FIX / "SIMULACAO_ficticia_libreoffice.xlsx")
+    pos = [p for p in d["posicoes"] if p.get("instrumento") in ("Fundo", "ETF")]
+    mon = dict(pos[0], isin="XX0000000010", nome="Fundo Monetário Fictício", classe="Liquidez", valor=500.0)
+    obr = dict(pos[1], isin="XX0000000028", nome="Fundo Obrigações Fictício", classe="Obrigações", valor=500.0)
+    r = Relatorio(d, MARCA_NEUTRA, {}, "SIM001")
+    r.total = 1000.0
+    f = {"XX0000000010": {"categoria": "Monetário", "ytm_media": 0.02, "duration": 0.01},
+         "XX0000000028": {"categoria": "Crédito", "ytm_media": 0.05, "duration": 4.0, "data_fonte": "2026-10-31"}}
+    txt, nota = r.metricas_c2([mon, obr], f)
+    assert txt.startswith("Fundos de obrigações: YTM média ponderada de 5,00% e duration de 4,0 anos.")
+    assert "Monetário à parte (50% da carteira, YTM de 2,00%)." in txt
+    assert "sem os fundos monetários" in nota
+    so_obr, _ = r.metricas_c2([obr], f)
+    assert "Monetário" not in so_obr
+
+
+def test_c2_sugerida_numa_simulacao_a_partir_de_15_por_cento():
+    d = extrair(FIX / "SIMULACAO_ficticia_libreoffice.xlsx")
+    via = d["derivados"]["obrig_monetario_via_fundos"]
+    assert d["derivados"]["simulacao"]["ativa"]
+    assert d["derivados"]["seccoes_sugeridas"]["C2"] == (via >= 0.15)

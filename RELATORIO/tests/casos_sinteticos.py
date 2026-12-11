@@ -68,7 +68,24 @@ def ytm_sem_duration():
     return d
 
 
+def monetario_maior():
+    """O maior fundo passa a monetário (classe Liquidez, duration quase zero) e é a maior posição:
+    médias das obrigações sem o monetário e tema de concentração sobre liquidez."""
+    d = fundos_com_ficha()
+    bf = [p for p in d["posicoes"] if p.get("instrumento") in ("Fundo", "ETF") and p.get("classe") == "Obrigações"]
+    mp = max(bf, key=lambda p: p["valor"])
+    mp.update(classe="Liquidez")
+    for f in d["fundos"]:
+        if f["isin"] == mp["isin"]:
+            f.update(categoria="Monetário EUR", ytm_media=0.0205, duration=0.01, data_fonte="2026-10-30")
+    d["concentracao"]["maior_posicao"]["nome"]["valor"] = mp["nome"]
+    d["concentracao"]["maior_posicao"]["peso"]["valor"] = mp["peso"]
+    d["derivados"]["seccoes_sugeridas"]["C4"] = True
+    return d
+
+
 CASOS = {"sintético: ações diretas, GBX e liquidez a zero": acoes_diretas,
          "sintético: maior emitente é uma ação": emitente_acao,
          "sintético: fundos de obrigações com factsheet": fundos_com_ficha,
-         "sintético: YTM sem duration num fundo e categorias em português": ytm_sem_duration}
+         "sintético: YTM sem duration num fundo e categorias em português": ytm_sem_duration,
+         "sintético: fundo monetário como maior posição": monetario_maior}

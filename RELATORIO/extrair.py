@@ -175,7 +175,9 @@ def _derivados(out: dict, limiares: dict) -> dict:
     top3 = num(conc["top3"]["peso"]["valor"])
     seccoes = {
         "C1": classes.get("Ações", 0) >= limiares["C1_acoes_min"],
-        "C2": via_fundos >= limiares["C2_obrig_monetario_via_fundos_min"],
+        # Numa simulação, a componente de obrigações via fundos mostra-se a partir de 15% (o cliente escolhe os produtos).
+        "C2": via_fundos >= (limiares["C2_simulacao_min"] if _simulacao(out["meta"]["referencia"]["valor"])["ativa"]
+                             else limiares["C2_obrig_monetario_via_fundos_min"]),
         "C3": any(p.get("instrumento") == "Obrigação" for p in pos),
         "C4": maior >= limiares["C4_maior_posicao_min"] or top3 >= limiares["C4_top3_min"],
         "C5": False,  # ainda não existe campo de agrupamento por produto

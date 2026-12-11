@@ -2,6 +2,15 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 (noite) — ajustes do teste da carteira DG706262 e da simulação
+
+- Relatório (Python e página): a frase cambial passa a «X% da carteira exposta ao USD sem cobertura cambial, em fundos e ETF com moeda-base USD». Deixa claro que a moeda-base é uma aproximação; antes dizia «depende do USD».
+- Relatório, secção C2: a YTM e a duration médias contam só os fundos de obrigações. O monetário aparece à parte, com a sua YTM. Antes, um monetário com 50% da carteira e duration 0,01 puxava a duration média para 0,6 anos. Durations abaixo de 0,1 mostram 2 casas decimais (0,01 e não 0,0).
+- Temas: quando a maior posição é um fundo monetário, o tema passa a «Confirmar a liquidez necessária face aos X% em …», em vez de falar em diversificação.
+- Simulação: a secção C2 é sugerida a partir de 15% em obrigações e monetário via fundos (limiar `C2_simulacao_min` no contrato de dados). A regra geral continua nos 40%.
+- Página, simulação: a verificação do ficheiro diz que os instrumentos vêm da configuração das carteiras-modelo e não da IA.
+- Testes: dois testes novos no gerador e um caso sintético «fundo monetário como maior posição» na comparação página ↔ Python.
+
 ## 2026-12-11 (fim do dia) — correções do teste da simulação no banco
 
 - Relatório (Python e página): sem obrigações diretas, a secção C3 fica desligada mesmo que escolhida. Evita «0 emissões, prazos entre Infinity e −Infinity» no sumário e a frase sobre obrigações diretas no stress. Teste novo em RELATORIO/tests/test_gerar_pptx.py.

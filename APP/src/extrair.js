@@ -158,7 +158,8 @@
       obrig_monetario_via_fundos: viaFundos,
       seccoes_sugeridas: {
         C1: (classes["Ações"] || 0) >= lim.C1_acoes_min,
-        C2: viaFundos >= lim.C2_obrig_monetario_via_fundos_min,
+        // Numa simulação, a componente de obrigações via fundos mostra-se a partir de 15% (o cliente escolhe os produtos).
+        C2: viaFundos >= (simulacao(out.meta.referencia.valor).ativa ? lim.C2_simulacao_min : lim.C2_obrig_monetario_via_fundos_min),
         C3: pos.some((p) => p.instrumento === "Obrigação"),
         C4: maior >= lim.C4_maior_posicao_min || top3 >= lim.C4_top3_min,
         C5: false,

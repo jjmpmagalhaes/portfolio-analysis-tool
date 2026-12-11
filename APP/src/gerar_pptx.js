@@ -299,9 +299,10 @@
 
     frase_cambial() {
       const [m, v] = this.maiorFx();
-      const desc = { titulos: `em títulos cotados em ${m}`, fundos: "através de fundos e ETF", liquidez: `em contas de liquidez em ${m}` };
+      // A moeda-base é uma aproximação: um fundo global em USD tem por dentro outras moedas.
+      const desc = { titulos: `em títulos cotados em ${m}`, fundos: `em fundos e ETF com moeda-base ${m}`, liquidez: `em contas de liquidez em ${m}` };
       const origens = Object.entries(this.origem_cambial(m)).filter(([, peso]) => peso > 0.0005).map(([k, peso]) => [peso, desc[k]]);
-      const base = `${pct(v, 0)} da carteira depende do ${m} sem cobertura cambial`;
+      const base = `${pct(v, 0)} da carteira exposta ao ${m} sem cobertura cambial`;
       if (origens.length === 1) return `${base}, ${origens[0][1]}.`;
       return `${base}: ` + juntar(origens.map(([peso, d]) => `${pct(peso, 0)} ${d}`)) + ".";
     }
@@ -611,6 +612,20 @@
       return [txt[0].toUpperCase() + txt.slice(1), nota];
     }
 
+    metricas_c2(bf, f) {
+      // Médias dos fundos de obrigações sem os monetários; o monetário aparece à parte.
+      const tipo = (p) => tipoRisco(p.classe, ((f[p.isin] || {}).categoria || "").toLowerCase());
+      const ob = bf.filter((p) => tipo(p) !== "Monetário"), mon = bf.filter((p) => tipo(p) === "Monetário");
+      if (!ob.length || !mon.length) return this.metricas_fundos(bf, f);
+      let [txt, nota] = this.metricas_fundos(ob, f);
+      txt = "Fundos de obrigações: " + (txt.startsWith("YTM") ? txt : txt[0].toLowerCase() + txt.slice(1));
+      const com = mon.map((p) => [p.valor, num((f[p.isin] || {}).ytm_media)]).filter(([, x]) => x !== null);
+      const peso = soma(mon.map((p) => p.valor)) / this.total;
+      txt += ` Monetário à parte (${pct(peso, 0)} da carteira`
+        + (com.length ? `, YTM de ${pct(soma(com.map(([v, x]) => v * x)) / soma(com.map(([v]) => v)), 2)}).` : ").");
+      return [txt, nota.replace(", ponderadas pelo valor", ", ponderadas pelo valor e sem os fundos monetários")];
+    }
+
     obrig_fundos() {
       const k = this.k, d = this.d, f = this.fundos();
       let bf = this.pos.filter((p) => ["Fundo", "ETF"].includes(p.instrumento) && ["Obrigações", "Liquidez", "Monetário"].includes(p.classe));
@@ -631,7 +646,7 @@
         const ytm = num(fi.ytm_media), dur = num(fi.duration);
         const mc = fi.moeda_base || fi.cobertura_cambial ? `${fi.moeda_base || "Por confirmar"} · ${fi.cobertura_cambial || "por confirmar"}` : "Por confirmar";
         linhas.push([curto(p.nome), fi.gestora || "Por confirmar", mc, nf(p.valor), pct(p.peso),
-          ytm !== null ? pct(ytm, 2) : "Por confirmar", dur !== null ? nf(dur, 1) : "Por confirmar"]);
+          ytm !== null ? pct(ytm, 2) : "Por confirmar", dur !== null ? nf(dur, dur < 0.1 ? 2 : 1) : "Por confirmar"]);
         for (const j of [1, 2, 5, 6]) if (linhas[linhas.length - 1][j] === "Por confirmar") cores[`${i},${j}`] = this.C.cinza;
       });
       k.tabela(s, 0.6, 4.45, 12.2, ["Fundo / ETF", "Gestora", "Moeda-base · cobertura", "Valor (€)", "Peso", "YTM média", "Duration"],
@@ -645,12 +660,12 @@
       const tiposTxt = ordenarDesc(Object.entries(tipos), (kv) => kv[1]).map(([t, v]) => `${t} ${pct(v / totalBf, 0)}`).join(", ");
       k.ponto(s, 1, 6.95, 1.8, 5.9, "Tipo de risco de crédito", `${tiposTxt} dos fundos de obrigações e monetário.`, { bh: 0.8 });
       const hy = tipos["High yield"] || 0;
-      const [textoM, notaM] = this.metricas_fundos(bf, f);
+      const [textoM, notaM] = this.metricas_c2(bf, f);
       k.ponto(s, 2, 6.95, 2.85, 5.9, "Risco e prazo",
         (hy ? `High yield com ${pct(hy / this.total, 0)} da carteira: maior rendimento e maior risco de crédito. ` : "")
-        + textoM, { bh: 0.8 });
+        + textoM, { bh: 1.05 });
       k.nota(s, this.fonte("Categorias, moeda-base e cobertura segundo a base de fundos e ETF do modelo. " + notaM));
-      k.falar(s, "Secção C2: sugerida quando monetário e obrigações via fundos ≥ 40%.");
+      k.falar(s, "Secção C2: sugerida quando monetário e obrigações via fundos ≥ 40% (≥ 15% numa simulação).");
     }
 
     obrig_diretas() {

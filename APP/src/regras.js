@@ -56,7 +56,7 @@
   const SECCOES = [
     { cod: "C4", nome: "Concentração", regra: "Quando a maior posição pesa ≥ 20% ou o Top 3 ≥ 50%" },
     { cod: "C1", nome: "Componente acionista", regra: "Quando as ações pesam ≥ 20% da carteira" },
-    { cod: "C2", nome: "Obrigações e liquidez via fundos", regra: "Quando monetário e obrigações via fundos pesam ≥ 40%" },
+    { cod: "C2", nome: "Obrigações e liquidez via fundos", regra: "Quando monetário e obrigações via fundos pesam ≥ 40% (≥ 15% numa simulação)" },
     { cod: "C3", nome: "Obrigações diretas", regra: "Quando há obrigações diretas" },
     { cod: "C5", nome: "Produto agrupado", regra: "Precisa da lista de produtos agrupados", externo: "produtos" },
     { cod: "O2", nome: "Cenário de stress", regra: "Quando o stress do modelo está calculado" },
@@ -109,8 +109,13 @@
     const temas = [];
     // Usa a maior posição do ranking por ISIN (validado), com «≥» quando é um mínimo.
     const mp = d.concentracao.maior_posicao;
-    if (sec.C4 && mp.nome.valor && num(mp.peso.valor) !== null)
-      temas.push(["↔", `Rever o peso de ${curto(mp.nome.valor)} (${mostrar(mp.peso, (v) => pct(v, 0)).texto}) e a diversificação das maiores posições`]);
+    if (sec.C4 && mp.nome.valor && num(mp.peso.valor) !== null) {
+      const mpPos = d.posicoes.find((p) => p.instrumento !== "Liquidez" && p.nome === mp.nome.valor);
+      const peso = mostrar(mp.peso, (v) => pct(v, 0)).texto;
+      if (mpPos && ["Fundo", "ETF"].includes(mpPos.instrumento) && ["Liquidez", "Monetário"].includes(mpPos.classe))
+        temas.push(["↔", `Confirmar a liquidez necessária face aos ${peso} em ${curto(mp.nome.valor)} (monetário)`]);
+      else temas.push(["↔", `Rever o peso de ${curto(mp.nome.valor)} (${peso}) e a diversificação das maiores posições`]);
+    }
     // Tema cambial só com exposição sem cobertura relevante (≥ 10% da carteira), como no sumário.
     const fx = Object.entries(exposicaoCambial(d));
     if (fx.length && fx.reduce((a, [, v]) => a + v, 0) >= 0.10) {
