@@ -2,6 +2,26 @@
 
 Histórico resumido das alterações ao projeto.
 
+## 2026-12-11 — Página: dados das factsheets dos fundos (pedido gerado e tabela colada)
+
+### Adicionado
+
+- Bloco «Dados das factsheets dos fundos» (APP/src/fichas.js), depois de largar o Excel:
+  - lista os fundos e ETF sem moeda-base, cobertura, YTM ou duration;
+  - gera o pedido para a IA (conversa com pesquisa) já com os ISIN e nomes; botão «Copiar»;
+  - lê a tabela colada (Markdown com «|» ou tabulações; aceita a resposta inteira), normaliza
+    (5,90% → 0,059; «Hedged EUR» → «Coberta para EUR»; datas dd/mm/aaaa) e mostra o que vai escrever;
+  - rejeita ISIN inválidos, fundos fora da carteira e valores fora de intervalos plausíveis; sem
+    data da factsheet não escreve YTM, duration nem rating; célula vazia nunca apaga o que existe;
+  - escreve na Base Fundos ETF (só colunas de dados; Fonte com link e data; fórmulas intactas),
+    descarrega o Excel e atualiza logo o relatório, sem reabrir o ficheiro.
+
+### Verificado
+
+- `APP/tests/test_fichas.py` (valores fictícios): pré-visualização e avisos, Excel com valores nas
+  colunas certas e fórmulas intactas, recálculo sem erros, extrator Python lê os valores, diapositivo
+  de obrigações igual na página (memória) e no Python (Excel recalculado). Restantes testes sem alterações.
+
 ## 2026-12-11 — Correções do teste do prompt com factsheets
 
 ### Corrigido

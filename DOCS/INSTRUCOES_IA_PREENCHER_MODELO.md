@@ -44,8 +44,9 @@ Fundos:
 <ISIN — nome, um por linha>
 ```
 
-Os valores vão para a Base Fundos ETF: G, H, I, O (fração: 5,90% = 0,059), P, Q, R, W (data) e L
-(gestora, link e data). Melhoria proposta: a página lê esta tabela colada e escreve-a no modelo.
+Feito na página (2026-12-11): depois de largar o Excel, o bloco «Dados das factsheets dos fundos»
+gera este pedido com a lista dos fundos em falta, lê a tabela colada e escreve-a na Base Fundos ETF
+(G, H, I, O em fração, P, Q, R, W e L com link e data), atualizando logo o relatório. Ver APP/src/fichas.js.
 
 ## Como usar
 

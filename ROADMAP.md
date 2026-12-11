@@ -184,7 +184,11 @@ um PowerPoint sem pedidos à rede.
   - [ ] Moeda-base dos 12 fundos (ficha de cada fundo): sem ela a exposição cambial da simulação é um mínimo.
         Caminho: correr o prompt novo (factsheets) no ficheiro FUNDOS_MODELO e atualizar `bases` na configuração.
 - [x] Prompt da IA com factsheets dos fundos (YTM, duration, moeda-base, cobertura), 2026-12-11.
-  - [ ] Testar no banco numa carteira com fundos de obrigações.
+  - [x] Testado no banco (2026-12-11): a IA que edita o Excel não preencheu as factsheets.
+  - [x] Página: pedido gerado com os fundos em falta + tabela colada escrita no modelo e no relatório
+        (fichas.js, test_fichas.py), 2026-12-11.
+  - [ ] Testar no banco com a carteira DG706262 (Copilot em conversa com pesquisa).
+  - [ ] Guardar na configuração do banco as fichas dos 12 fundos das carteiras-modelo (moeda-base).
   - [ ] Confirmar com compliance o que o relatório da simulação pode mostrar.
   - [ ] Realocação (pedido do utilizador, 2026-12-10): botão «Importar carteira atual» no ecrã de
         simulação (posições coladas ou Excel do cliente); o colega muda %, acrescenta e retira ações,

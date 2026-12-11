@@ -181,6 +181,10 @@
   .seccoes li.bloqueada label { color: var(--tinta-suave); }
   .fixas { font-size: .85rem; color: var(--tinta-suave); margin: .5rem 0 0; }
 
+  #fichas-tabela, #fichas-prompt {
+    width: 100%; border: 1px solid var(--traco); border-radius: 2px; padding: .4rem .5rem; margin: .4rem 0; font-size: .85rem;
+  }
+  #fichas-previa .verificacoes { margin: .5rem 0 .75rem; }
   .temas { list-style: none; padding: 0; margin: 0 0 .5rem; }
   .temas li { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: .5rem; align-items: start; margin-bottom: .5rem; }
   .temas .sinal { font-family: var(--numeros); color: var(--caneta); text-align: center; padding-top: .3rem; }
@@ -322,6 +326,26 @@
       </div>
     </section>
 
+    <section class="bloco" id="bloco-fichas" hidden>
+      <h2>Dados das factsheets dos fundos</h2>
+      <p id="fichas-estado"></p>
+      <ol class="passos">
+        <li>
+          <p>Copie o pedido e cole-o numa conversa do Copilot <strong>com pesquisa na internet</strong> (não na edição do Excel).</p>
+          <button class="botao" type="button" id="fichas-copiar">Copiar o pedido para a IA</button>
+          <span class="ajuda" id="fichas-copiado" role="status"></span>
+          <textarea id="fichas-prompt" rows="4" readonly aria-label="Pedido para a IA" hidden></textarea>
+        </li>
+        <li>
+          <p>Cole aqui a tabela que a IA devolver (pode colar a resposta inteira).</p>
+          <textarea id="fichas-tabela" rows="4" placeholder="Clique aqui e cole (Ctrl+V)" aria-label="Tabela das factsheets"></textarea>
+          <div id="fichas-previa"></div>
+          <button class="botao principal" type="button" id="fichas-aplicar" hidden>Aplicar ao relatório e descarregar o Excel</button>
+          <p class="ajuda" id="fichas-final" role="status"></p>
+        </li>
+      </ol>
+    </section>
+
     <section class="bloco">
       <h2>Composição por classe</h2>
       <div class="barras" id="barras"></div>
@@ -399,6 +423,7 @@
 <!-- INLINE:regras.js -->
 <!-- INLINE:posicoes.js -->
 <!-- INLINE:simulacao.js -->
+<!-- INLINE:fichas.js -->
 <!-- INLINE:integridade.js -->
 <!-- INLINE:performance.js -->
 <!-- INLINE:gerar_pptx.js -->

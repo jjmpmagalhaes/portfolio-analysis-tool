@@ -12,6 +12,8 @@
   let temas = [];        // [sinal, texto]
   let integridade = null; // resultado do controlo do ficheiro
   let perf = null;       // leitura do PDF de performance (opcional)
+  let atual = null;      // { bytes, livro, nome } do Excel aberto (para escrever os dados das factsheets)
+  let fichasLidas = [];  // registos da tabela das factsheets colada
 
   // ---------- abrir ficheiro ----------
 
@@ -84,6 +86,7 @@
       d.meta.extraido_em = new Date().toISOString().slice(0, 19);
       dados = d;
       perf = null;
+      atual = { bytes, livro, nome: ficheiro.name };
       // Código de cliente a partir da referência do modelo (ex.: «DG706262 · …»), só se o campo estiver vazio.
       const codRef = String(d.meta.referencia.valor || "").split("·")[0].trim().toUpperCase();
       if (!$("codigo").value && /^[A-Z]{1,4}\d{3,}[A-Z0-9*]*$/.test(codRef)) { $("codigo").value = codRef; $("codigo").dispatchEvent(new Event("input")); }
@@ -185,6 +188,7 @@
       el("span", { class: "valor" }, valor({ valor: l.peso, estado: l.estado === "ok" ? "ok" : l.estado }, (v) => R.pct(v))),
     ]));
 
+    desenharFichas();
     $("resumo-pend").replaceChildren(valor(d.pendencias.resumo, (v) => v));
     const lista = d.pendencias.lista;
     $("pendencias").replaceChildren(...(lista.length ? lista.map((p) => el("li", {},
@@ -563,6 +567,88 @@
     }
   });
   iniciarSimulacao();
+
+  // ---------- dados das factsheets dos fundos (YTM, duration, moeda-base, cobertura) ----------
+  // A IA que edita o Excel pode não pesquisar na internet: o pedido vai para uma conversa com
+  // pesquisa e a tabela devolvida é escrita aqui no modelo e no relatório. Ver APP/src/fichas.js.
+
+  function desenharFichas() {
+    const f = Fichas.emFalta(dados);
+    const faltam = f.filter((x) => x.falta.length);
+    $("bloco-fichas").hidden = !f.length;
+    if (!f.length) return;
+    const obr = f.filter((x) => x.obrig), comMetricas = obr.filter((x) => !x.falta.includes("YTM") && !x.falta.includes("duration"));
+    $("fichas-estado").textContent = faltam.length
+      ? `${faltam.length} de ${f.length} fundos e ETF com dados por completar`
+        + (obr.length ? ` (YTM e duration em ${comMetricas.length} de ${obr.length} de obrigações e monetário)` : "") + ": "
+        + faltam.map((x) => `${R.curto(x.nome)} (${x.falta.join(", ")})`).join("; ") + "."
+      : `Os ${f.length} fundos e ETF têm moeda-base e cobertura` + (obr.length ? ", e os de obrigações têm YTM e duration." : ".");
+    $("fichas-prompt").value = Fichas.promptFichas((faltam.length ? faltam : f).map((x) => ({ isin: x.isin, nome: x.nome })));
+  }
+
+  $("fichas-copiar").addEventListener("click", async () => {
+    const t = $("fichas-prompt");
+    try {
+      await navigator.clipboard.writeText(t.value);
+      $("fichas-copiado").textContent = "Copiado. Cole na conversa do Copilot.";
+    } catch {
+      // Sem acesso à área de transferência (ficheiro local em alguns browsers): mostrar para copiar à mão.
+      t.hidden = false; t.select();
+      $("fichas-copiado").textContent = "Selecionado: prima Ctrl+C.";
+    }
+  });
+
+  $("fichas-tabela").addEventListener("input", () => {
+    const { registos, avisos } = Fichas.lerTabela($("fichas-tabela").value);
+    const naCarteira = new Set(dados.posicoes.map((p) => p.isin));
+    fichasLidas = registos.filter((r) => naCarteira.has(r.isin) && Object.keys(r.valores).length);
+    const fora = registos.filter((r) => !naCarteira.has(r.isin)).map((r) => r.isin);
+    const rotulos = { moeda_base: "moeda-base", cobertura: "cobertura", distribuicao: "acumulação", ytm: "YTM",
+      duration: "duration", tipo_duration: "tipo", rating: "rating", data: "data" };
+    const mostrar = (k, v) => (k === "ytm" ? R.pct(v, 2) : k === "duration" ? R.nf(v, 1) + " anos" : k === "data" ? v.split("-").reverse().join("/") : v);
+    $("fichas-previa").replaceChildren(
+      ...(registos.length ? [el("table", { class: "verificacoes" },
+        el("thead", {}, el("tr", {}, el("th", { text: "ISIN" }), el("th", { text: "O que vai ser escrito" }), el("th", { text: "Verificação" }))),
+        el("tbody", {}, ...registos.map((r) => el("tr", {},
+          el("td", { text: r.isin }),
+          el("td", { text: Object.entries(r.valores).filter(([k]) => k !== "fonte").map(([k, v]) => `${rotulos[k]} ${mostrar(k, v)}`).join(" · ") || "—" }),
+          el("td", {}, ...(naCarteira.has(r.isin) ? [] : [el("span", { class: "pendente", text: "não está na carteira " }) ]),
+            ...r.avisos.map((a) => el("span", { class: "pendente", text: a + " " })),
+            ...(naCarteira.has(r.isin) && !r.avisos.length ? [el("span", { class: "bem", text: "ok" })] : []))))))] : []),
+      ...avisos.map((a) => el("p", {}, el("span", { class: "pendente", text: a }))),
+      ...(fora.length ? [el("p", { class: "ajuda", text: `Ignorados por não estarem na carteira: ${fora.join(", ")}.` })] : []));
+    $("fichas-aplicar").hidden = !fichasLidas.length;
+    $("fichas-final").textContent = "";
+  });
+
+  $("fichas-aplicar").addEventListener("click", async () => {
+    if (!atual || !fichasLidas.length) return;
+    $("fichas-aplicar").disabled = true;
+    $("fichas-final").textContent = "A escrever no modelo…";
+    try {
+      const res = await Fichas.aplicarNoModelo(atual.bytes, fichasLidas, JSZip);
+      const nome = Posicoes.nomeModelo(codigoLimpo() || null);
+      descarregar(new Blob([res.bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), nome);
+      // O relatório usa já os valores novos: mesmos dados no livro lido e nova extração.
+      Fichas.aplicarNoLivro(atual.livro, fichasLidas, XLSX);
+      const d = Extrator.extrair(atual.livro, window.CONTRATO, XLSX);
+      Object.assign(d.meta, { ficheiro: dados.meta.ficheiro, ficheiro_sha256: await sha256(res.bytes), extraido_em: new Date().toISOString().slice(0, 19) });
+      dados = d;
+      atual.bytes = res.bytes;
+      mostrarCarteira(atual.nome);
+      $("fichas-tabela").value = "";
+      $("fichas-previa").replaceChildren();
+      $("fichas-aplicar").hidden = true;
+      $("fichas-final").textContent = `Escrito para ${res.escritos.length} fundo(s)`
+        + (res.semLinha.length ? `; sem linha na Base Fundos ETF: ${res.semLinha.join(", ")}` : "")
+        + `. O relatório já usa estes dados. Excel descarregado (${nome}): abra-o, deixe calcular e grave, para os guardar.`;
+    } catch (err) {
+      console.error(err);
+      $("fichas-final").textContent = "Não foi possível escrever no modelo: " + err.message;
+    } finally {
+      $("fichas-aplicar").disabled = false;
+    }
+  });
 
   // ---------- gerar e guardar ----------
 

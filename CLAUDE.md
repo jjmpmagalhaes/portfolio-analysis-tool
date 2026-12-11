@@ -149,5 +149,7 @@
   (Excel → página → PowerPoint). Relatório em modo simulação feito em 2026-12-11 (Python e página
   iguais), falta testar no banco. Correções ao Excel ficam juntas para uma v11.4 (IDEAS.md), não já.
   Prompt da IA alargado em 2026-12-11: factsheets dos fundos (YTM, duration, moeda-base, cobertura,
-  com URL e data); o relatório C2 mostra as médias ponderadas. Falta testar no banco.
+  com URL e data); o relatório C2 mostra as médias ponderadas. No banco a IA do Excel não as
+  preencheu: a página passou a gerar o pedido (conversa com pesquisa) e a escrever a tabela colada
+  no modelo e no relatório (APP/src/fichas.js, test_fichas.py). Falta testar no banco.
   Próximo: realocação a partir da carteira atual (ROADMAP).

@@ -88,6 +88,7 @@ node APP/build.js                      # cria dist/Relatorio_Carteira.html
 node APP/tests/comparar_extrator.js    # extrator da página = extrator Python
 python APP/tests/comparar_pptx.py      # PowerPoint da página = PowerPoint do Python
 python APP/tests/test_simular_ecra.py  # ecrã «Simular carteira» com a configuração fictícia
+python APP/tests/test_fichas.py        # dados das factsheets: pedido, tabela colada, Excel e relatório
 python APP/tests/test_pagina.py        # browser real, sem internet, incluindo o botão
 python APP/tests/test_posicoes.py      # colar posições: leitura, verificações e modelo preenchido
 python APP/tests/test_colar_ecra.py    # colar -> Excel -> recalcular -> página -> PowerPoint
