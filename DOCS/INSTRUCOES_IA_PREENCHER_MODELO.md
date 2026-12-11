@@ -22,6 +22,16 @@ Instruções!D8. A página avisa destes dois casos. Pedido de correção à mesm
 > classificação vier do teu conhecimento, escreve em L «Classificação por IA, a confirmar» e a data
 > de hoje. Em Instruções, muda D8 para «Saldos fornecidos». Não alteres mais nada e devolve o ficheiro.
 
+## Teste do prompt de 2026-12-11 (factsheets)
+
+No banco, com o modelo 11.31 (prompt com factsheets): a IA prolongou bem as fórmulas da Base Fundos
+ETF (correção que funcionou), mas **não preencheu nenhum dado das factsheets** (G, H, I, O, P, Q, W) e
+deixou Instruções!D5 vazia. No teste anterior, em conversa, o mesmo Copilot encontrou a factsheet com
+link. Hipótese: a IA que edita o Excel não pesquisa na internet; e o pedido está no meio de um ponto 4
+muito longo. Correção manual feita pelo Claude no ficheiro (fontes públicas, só o que tinha data).
+Próximo passo proposto: um segundo prompt curto, para a conversa com pesquisa, que devolve uma tabela
+(ISIN, YTM, duration, tipo, moeda-base, cobertura, acumulação, data, URL) para colar na Base Fundos ETF.
+
 ## Como usar
 
 1. Fazer uma cópia do modelo limpo `Modelo_Diagnostico_Carteira_v11.3_RevPromptIA.xlsx`.
