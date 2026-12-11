@@ -6,6 +6,7 @@ Histórico resumido das alterações ao projeto.
 
 - Página, dados das factsheets: linhas com valores mas sem data nem link da factsheet ficam assinaladas na pré-visualização («confirmar antes de usar com o cliente»). Testado com uma resposta real do Copilot.
 - Página: o botão «Copiar o pedido para a IA» mostra o texto selecionado ao fim de 1,5 s se o browser não responder à cópia.
+- Página, dados das factsheets: links em Markdown (formato do ChatGPT) passam a ficar na Fonte; o tipo de yield (YTM ou yield to worst) é lido de cada célula e não do cabeçalho; yield sem tipo fica assinalada. O pedido para a IA pede «YTM»/«YTW» junto ao número e o link completo.
 
 ## 2026-12-11 — Página: dados das factsheets dos fundos (pedido gerado e tabela colada)
 

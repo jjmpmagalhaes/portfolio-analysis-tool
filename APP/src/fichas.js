@@ -33,8 +33,8 @@
     return "Para cada fundo da lista abaixo, abre a factsheet mensal mais recente no site da gestora (usa a classe do ISIN indicado) "
       + "e devolve só uma tabela, uma linha por ISIN, com estas colunas por esta ordem: ISIN | Moeda-base do fundo | "
       + "Cobertura cambial da classe (Coberta para EUR, Não coberta ou Não aplicável) | Acumulação ou Distribuição | "
-      + "YTM média em % (ou yield to worst, dizendo qual) | Duration em anos | Tipo de duration (Efetiva ou Modificada) | "
-      + "Rating médio | Data da factsheet (dd/mm/aaaa) | Link da factsheet. Nos fundos de ações deixa YTM, duration e rating vazios. "
+      + "YTM média em % (ou yield to worst; escreve «YTM» ou «YTW» ao lado do número) | Duration em anos | Tipo de duration (Efetiva ou Modificada) | "
+      + "Rating médio | Data da factsheet (dd/mm/aaaa) | Link da factsheet (endereço completo, começado por https). Nos fundos de ações deixa YTM, duration e rating vazios. "
       + "Se não encontrares a factsheet ou um valor, deixa a célula vazia e escreve «não encontrado» no link: nunca uses valores "
       + "de memória nem de outra classe para moeda e cobertura. No fim, diz em que fundos tiveste dúvidas.\n\nFundos:\n"
       + fundos.map((f) => `${f.isin} — ${f.nome}`).join("\n");
@@ -49,7 +49,7 @@
       else if (/moeda/.test(t)) idx.moeda_base ??= i;
       else if (/cobert|hedg/.test(t)) idx.cobertura ??= i;
       else if (/acumul|distrib/.test(t)) idx.distribuicao ??= i;
-      else if (/ytm|yield|rendib|taxa/.test(t)) { idx.ytm ??= i; if (/worst|ytw/.test(t)) idx.ytw = true; }
+      else if (/ytm|yield|rendib|taxa/.test(t)) { idx.ytm ??= i; if (/worst|ytw/.test(t) && !/\bou\b|\bor\b/.test(t)) idx.ytw = true; }
       else if (/tipo/.test(t)) idx.tipo_duration ??= i;
       else if (/duration|duracao/.test(t)) idx.duration ??= i;
       else if (/rating/.test(t)) idx.rating ??= i;
@@ -111,8 +111,10 @@
         else r.avisos.push(`acumulação/distribuição «${v("distribuicao")}» não reconhecida`);
       }
       const data = dataISO(v("data"));
-      const link = /^https?:\/\/\S+/i.exec(String(v("link")).replace(/[<>()[\]]/g, " ").trim());
-      const ytw = idx.ytw || /worst|ytw/i.test(v("ytm"));
+      const link = /https?:\/\/[^\s<>()[\]|]+/i.exec(String(v("link")));
+      // O tipo de yield vem da célula; o cabeçalho só decide se for só «yield to worst».
+      const celY = String(v("ytm") || "");
+      const ytw = /worst|ytw/i.test(celY) ? true : /\bytm\b|maturity|maturidade/i.test(celY) ? false : idx.ytw ? true : null;
       const metricas = {};
       if (!vazio(v("ytm"))) {
         const y = numero(v("ytm"));
@@ -138,7 +140,7 @@
       if (Object.keys(r.valores).length && (data || link)) {
         if (data) r.valores.data = data;
         const dd = data ? data.split("-").reverse().join("/") : "data por indicar";
-        r.valores.fonte = `Factsheet de ${dd}${link ? ": " + link[0] : " (sem link)"}${ytw && r.valores.ytm !== undefined ? "; YTM = yield to worst" : ""}`
+        r.valores.fonte = `Factsheet de ${dd}${link ? ": " + link[0] : " (sem link)"}${r.valores.ytm === undefined ? "" : ytw === true ? "; YTM = yield to worst" : ytw === null ? "; tipo de yield não indicado" : ""}`
           + "; tabela colada na página";
       } else if (Object.keys(r.valores).length) r.avisos.push("sem data nem link da factsheet: confirmar antes de usar com o cliente");
       else if (!r.avisos.length) r.avisos.push("sem valores");

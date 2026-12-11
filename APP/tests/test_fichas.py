@@ -81,7 +81,10 @@ async def main():
             prompt = await page.input_value("#fichas-prompt")
             ver("IE00BH04GL39" in prompt and "nunca uses valores" in prompt, "pedido para a IA com a lista dos fundos")
             await page.click("#fichas-copiar")
-            await page.wait_for_function("document.getElementById('fichas-copiado').textContent.length > 0", timeout=5000)
+            for _ in range(50):  # até 5 s; a página pode esperar 1,5 s pela área de transferência
+                if await page.inner_text("#fichas-copiado"):
+                    break
+                await page.wait_for_timeout(100)
             ver(bool(await page.inner_text("#fichas-copiado")), "botão de copiar responde")
 
             await page.fill("#fichas-tabela", TABELA)
@@ -89,6 +92,21 @@ async def main():
             previa = await page.inner_text("#fichas-previa")
             ver("YTM 2,65%" in previa and "duration 6,8 anos" in previa, "pré-visualização com os valores")
             ver("ISIN inválido" in previa, "ISIN inválido assinalado")
+
+            # Formato do ChatGPT: links em Markdown com texto a seguir; o tipo de yield vem de cada célula.
+            md = ("| ISIN | Moeda-base | Cobertura | Acum./Dist. | YTM média em % (ou yield to worst) | Duration | Tipo | Rating | Data | Link |\n"
+                  "|---|---|---|---|---|---|---|---|---|---|\n"
+                  "| XX0000000010 | EUR | Não aplicável | Distribuição | 5,30% (YTM) | 4,40 | Efetiva | | 31/10/2026 | [Ficha](https://exemplo.test/a.pdf) · rating não encontrado |\n"
+                  "| XX0000000028 | EUR | Não aplicável | Distribuição | 6,17% (yield to worst) | 1,34 | | | 30/11/2026 | [Ficha](https://exemplo.test/b.pdf) |\n"
+                  "| XX0000000036 | EUR | | | 4,00% | 2,00 | | | 30/11/2026 | não encontrado |\n"
+                  "| XX0000000044 | | Coberta para EUR | Distribuição | | | | | | não encontrado |\n")
+            r = await page.evaluate("(t) => Fichas.lerTabela(t).registos", md)
+            f = {x["isin"]: x for x in r}
+            ver("https://exemplo.test/a.pdf" in f["XX0000000010"]["valores"]["fonte"]
+                and "worst" not in f["XX0000000010"]["valores"]["fonte"], "link em Markdown guardado e YTM não marcada como YTW")
+            ver("yield to worst" in f["XX0000000028"]["valores"]["fonte"], "YTW assinalada quando a célula o diz")
+            ver("tipo de yield não indicado" in f["XX0000000036"]["valores"]["fonte"], "yield sem tipo assinalada")
+            ver(any("sem data nem link" in a for a in f["XX0000000044"]["avisos"]), "valores sem data nem link assinalados")
             ver("falta a data da factsheet" in previa, "linha sem data: métricas ignoradas")
             ver("não está na carteira" in previa, "fundo fora da carteira assinalado")
             ver(await page.is_visible("#fichas-aplicar"), "botão aplicar visível")
